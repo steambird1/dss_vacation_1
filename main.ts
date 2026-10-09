@@ -1,0 +1,417 @@
+namespace SpriteKind {
+    export const TextDisplayer = SpriteKind.create();
+    export const ParadeWalker = SpriteKind.create();
+    export const Police = SpriteKind.create();
+    export const NormalCrowd = SpriteKind.create();
+    export const Introducer = SpriteKind.create();
+}
+
+enum ColorPalette {
+    Black = 15,
+    Blue = 8,
+    Red = 2
+}
+
+let eventAHandler: () => void = function() {};
+const eventBHandler: () => void = function() {};
+
+let moveLeftHandler: () => void = function() {};
+let moveRightHandler: () => void = function() {};
+
+// This class does NOT take over the control of users.
+class ColumnMover {
+
+    player: Sprite;
+    row: number;
+    rlimit: number;
+    current: number;
+    moveUnit: number;
+
+    constructor(player: Sprite, row: number, rlimit: number, moveUnit: number) {
+        this.player = player;
+        this.row = row;
+        this.rlimit = rlimit;
+        this.current = 0;
+        this.moveUnit = moveUnit;
+    }
+
+    repaint() {
+        // debug
+        // displayText(`Current: ${this.current}/${this.rlimit}`, 80, 30, ColorPalette.Red);
+        // end
+        this.player.setPosition(this.current * tileW, this.row * tileH);
+        scene.cameraFollowSprite(this.player);
+    }
+
+    moveLeft() {
+        const target = this.current - this.moveUnit;
+        if (target >= 0) {
+            this.current = target;
+            this.repaint();
+        }
+    }
+
+    moveRight() {
+        const target = this.current + this.moveUnit;
+        if (target < this.rlimit) {
+            this.current = target;
+            this.repaint();
+        }
+    }
+}
+
+namespace ParadeManager {
+    export class Parader {
+
+        mover: CombinedMotions.Mover;
+        y: number;
+        xFrom: number;
+        xTo: number;
+        xSpeed: number;
+        enabled: boolean = false;
+        boundHandler: () => void;
+        intervalHandle: number;
+
+        constructor(mover: CombinedMotions.Mover, y: number, xFrom: number, xTo: number, xSpeed: number) {
+            this.mover = mover;
+            this.y = y;
+            this.xFrom = xFrom;
+            this.xTo = xTo;
+            this.xSpeed = xSpeed;
+            this.intervalHandle = -1;
+            this.boundHandler = () => { this.mover.sprite.setPosition(this.xFrom, this.y); };
+
+        }
+
+        activate(xStart: number, changeVis: boolean = true) {
+            if (changeVis) {
+                this.mover.sprite.setFlag(SpriteFlag.Invisible, false);
+            }
+
+            this.mover.sprite.setPosition(xStart, this.y);
+            this.mover.sprite.setVelocity(this.xTo > this.xFrom ? this.xSpeed : -this.xSpeed, 0);
+            this.enabled = true;
+            this.intervalHandle = Equivalent.setInterval(() => this.update(), 1);
+        }
+
+        deactivate(changeVis: boolean = true) {
+            if (changeVis) {
+                this.mover.sprite.setFlag(SpriteFlag.Invisible, true);
+            }
+
+            this.enabled = false;
+            Equivalent.clearInterval(this.intervalHandle);
+            this.intervalHandle = -1;
+        }
+
+        // Updater is called by delegation handler; don't handle it on your own
+        update() {
+            if (this.enabled) {
+                if (this.mover.sprite.x <= this.xTo) {
+                    // debug...
+                    // game.showLongText("<Sprite returning>", DialogLayout.Center);
+                    // end.
+                    this.boundHandler();
+                }
+            }
+
+        }
+
+    }
+
+    // This function ALSO REGISTERS THEM as construction
+    export function loadParadeGroup(templates: (() => CombinedMotions.Mover)[], desc: string, xBase: number, yBase: number,
+        xFrom: number, xTo: number, xSpeed: number,
+        rowMargin: number, colMargin: number): Parader[] {
+        const result: Parader[] = [];
+        const lines = desc.split("\n");
+        for (let i = 0; i < lines.length; i++) {
+            const curLine = lines[i];
+            const yCoord = yBase + rowMargin * i;
+            for (let j = 0; j < curLine.length; j++) {
+                const curChar = curLine[j];
+                if (curChar == ' ') continue;
+
+                const xCoord = xBase + colMargin * j;
+                const instance = new Parader(templates[parseInt(curChar, 36)](), yCoord, xFrom, xTo, xSpeed);
+                instance.activate(xCoord, true);
+                result.push(instance);
+            }
+        }
+        return result;
+    }
+}
+
+// Initializers for globals begin
+
+Equivalent.init();
+CombinedMotions.load();
+Dialoger.load();
+
+// Globals begin
+
+// Unless for special tiles, let's have 16*16 tiles by default
+const tileW = 16, tileH = 16;
+
+const initBackground: Image = assets.image`lunarnewyear`;
+const timelineBackground: Image = assets.image`stage`;
+const emptyImage: Image = image.create(16, 16);
+
+const emptyTile: Image = myTiles.transparency16;
+const unlockedTile: Image = emptyTile;
+const lockedTile: Image = assets.tile`tileLocked`;
+const selectedTile: Image = assets.tile`tileSelected`;
+
+const emptyTilemap = tilemap`emptyTilemap`;
+const scaleTilemap = tilemap`levelScale`;
+// This is for the 1950s situation
+const squareTilemap = tilemap`levelSquare`;
+const scaleRow = 5;
+
+const policeStandingImage = assets.image`policeFace`;
+
+const timelines = ["1950", "1970", "1990", "2010"];
+//let currentSelection = 0;
+// no Moving right now
+/**
+ * Button registry reserved
+ */
+
+const normalCrowdFactory = () => CombinedMotions.builtins.villager3(SpriteKind.NormalCrowd, 30);
+
+const playerMover = CombinedMotions.builtins.villager3(SpriteKind.Player, 30);
+const playerSprite = playerMover.sprite;
+const currentMoving = new ColumnMover(playerSprite, 6, 24, 6);
+// A person will be indicating what is happening by standing in front of an area of every situation
+// (and waits for trigger)
+
+const emptySpeaker = new Dialoger.DialogText([], [], [], []);
+const speakerOfScenes: Dialoger.DialogText[] = [
+    new Dialoger.DialogText(
+        ["在那个时候...", "我们参加这样的盛大游行。", "很多学校都会参加。", "学校们会有自己的特色方阵。"],
+        [1500, 3000, 3000, 4000],
+        [1500, 1000, 1000, 9000],
+        [ColorPalette.Black, ColorPalette.Black, ColorPalette.Black, ColorPalette.Black]
+    )
+];
+
+const introSprite = sprites.create(Customized.images.fixedSpeaker, SpriteKind.Introducer);
+const introSpeaker = new Dialoger.DialogSprite(introSprite,
+    [playerSprite],
+    emptySpeaker,
+    3 * tileW, 5 * tileW);
+
+const sceneStatus = {
+    scene1950: {
+        firstDialogDone: false              // Used to unlock paschal ovum, if to be provided
+    }
+};
+
+const deferredCleans = new EventLoaders<EventLoader>();
+
+// The introduction should be invisible first
+introSprite.setFlag(SpriteFlag.Invisible, true);
+
+controller.A.onEvent(ControllerButtonEvent.Pressed, () => eventAHandler());
+controller.B.onEvent(ControllerButtonEvent.Pressed, () => eventBHandler());
+controller.left.onEvent(ControllerButtonEvent.Pressed, () => moveLeftHandler());
+controller.right.onEvent(ControllerButtonEvent.Pressed, () => moveRightHandler());
+// Crash logic - to be written later
+function crash () {
+
+}
+function clearText () {
+    sprites.destroyAllSpritesOfKind(SpriteKind.TextDisplayer);
+}
+function displayText(content: string, x: number, y: number, color: ColorPalette, fixed: boolean = true) {
+    const tmpSprite = sprites.create(emptyImage, SpriteKind.TextDisplayer);
+    tmpSprite.setPosition(x, y);
+    tmpSprite.sayText(content, undefined, undefined, color);
+    tmpSprite.setFlag(SpriteFlag.RelativeToCamera, fixed);
+    return tmpSprite;
+}
+
+// id must be in format of 1<<...
+function showIntroduction(id: number, content: string, subtitle: string) {
+    const introFlags = settings.readNumber("introFlags");
+    if ((introFlags !== undefined) && !(introFlags & id)) {
+        if (subtitle === "") {
+            game.splash(content);
+        } else {
+            game.splash(content, subtitle);
+        }
+        settings.writeNumber("introFlags", introFlags | id);
+    }
+}
+
+function showPages(pageName: string) {
+    deferredCleans.run();
+    deferredCleans.eventStack = [[]];
+    clearText();
+    playerMover.configButtons(false);
+    playerSprite.setFlag(SpriteFlag.Invisible, false);
+    switch (pageName) {
+        case "init": {
+            scene.setBackgroundImage(initBackground);
+            tiles.setCurrentTilemap(emptyTilemap);
+            playerSprite.setFlag(SpriteFlag.Invisible, true);
+            displayText("过节的变迁", 80, 60, ColorPalette.Black);
+            displayText("点击 [A] 启动", 70, 110, ColorPalette.Blue);
+            eventAHandler = () => {
+                showPages("timeline");
+            };
+        }
+            break;
+        case "timeline": {
+            scene.setBackgroundImage(timelineBackground);
+            tiles.setCurrentTilemap(scaleTilemap);
+            // displayText("选择时间...", 80, 60, ColorPalette.Black);
+            // Read unlock status...
+            const currentSel = settings.readNumber("currentSel");
+            let selectedId = -1;
+            if (currentSel !== undefined) {
+                selectedId = currentSel;
+                currentMoving.current = 1 + 6 * currentSel;
+            }
+            for (let i = 0; i < timelines.length; i++) {
+                const tileCol = 6 * i + 1;
+                const tileLoc = tiles.getTileLocation(tileCol, scaleRow + 1);
+                const unlockKey = `unlocked${i}`;
+                // Initialize also the labels...
+                displayText(timelines[i], tileCol * tileW, (scaleRow + 1) * tileH, ColorPalette.Black, false);
+                if (settings.readNumber(unlockKey) === 1) {
+                    // debug
+                    // displayText(`Tile-unlocked: ${i}`, 80, 100, ColorPalette.Red);
+                    tiles.setTileAt(tileLoc, unlockedTile);
+                } else {
+                    tiles.setTileAt(tileLoc, lockedTile);
+                }
+            }
+            currentMoving.repaint();
+            showIntroduction(1 << 0, "左右选择，然后按 [A] 进入场景。按 [A] 继续", "");
+            moveLeftHandler = () => {
+                currentMoving.moveLeft();
+            }
+            moveRightHandler = () => {
+                currentMoving.moveRight();
+            }
+            eventAHandler = () => {
+                // Prepare to enter somewhere else - simply by decoding...
+                const curXTile = Math.floor(currentMoving.player.x / tileW);
+                const curXId = Math.floor((curXTile - 1) / 6);
+                const unlockKey = `unlocked${curXId}`;
+                if (settings.readNumber(unlockKey) === 1) {
+                    showPages(`scene${timelines[curXId]}`);
+                }
+            };
+        }
+            break;
+        case "scene1950": {
+            // Before setting the scene, move the user
+            // TODO: Allow user move out of current tile map area (by enlarging the tilemap, maybe...)
+            // Then add a paschal ovum - when the person leaves the area, the display disappears
+
+            sceneStatus.scene1950.firstDialogDone = false;
+            const paraders = ParadeManager.loadParadeGroup(
+                // This is not well tested. Still, parade walkers are stuck somewhere...
+                [() => CombinedMotions.builtins.villager2(SpriteKind.ParadeWalker, -1)], `
+00  0  0000   0  00
+00  0  0  0   0  00
+00  0  0  0   0  00
+00  0  0000 0 0  00`, 0, 2 * tileH, 22 * tileW, 0.75 * tileW, 6, tileH, tileW);
+
+            const marineEffectId = TileAnimation.randomAnimation(36, 0, 39, 7, 1000, 0.5,
+                Customized.animations.marineTile(500)
+            );
+            deferredCleans.push(new EventLoader(() => {
+                Equivalent.clearInterval(marineEffectId);
+                sprites.destroyAllSpritesOfKind(SpriteKind.ParadeWalker);
+                sprites.destroyAllSpritesOfKind(SpriteKind.Police);
+                sprites.destroyAllSpritesOfKind(SpriteKind.NormalCrowd);
+            }))
+
+            const readyFurther = () => {
+                sceneStatus.scene1950.firstDialogDone = true;
+                tiles.setWallAt(tiles.getTileLocation(9, 7), false);    // Now allowed to leave
+                // Only then do we initialize police - and let the paraders go away by never re-initialize them
+                paraders.forEach(p => {
+                    p.boundHandler = () => {
+                        p.deactivate(true);
+                    };
+                });
+                // Initialize police and their event of reminding traffic control
+
+                const policeSprite = sprites.create(assets.image`policeFace`, SpriteKind.Police);
+                policeSprite.setPosition(27 * tileW, 3 * tileH);    // Don't place at the very top to display dialog!
+
+                let policeBarrierDist = 0;  // y coord.
+                let currentCrowd = 0;   // current number
+                const maxCrowdCount = 6;
+
+                const crowdCrossing = Equivalent.setInterval(() => {
+                  // The logic is, when the barrier is fully set and reaching max crowd
+                  // then exit
+
+                }, 1500);
+
+                policeSprite.setVelocity(0, 3);
+                const policeSetBarrier = Equivalent.setInterval(() => {
+                    let canProceed = true;
+                    const tileId = 28;
+
+                    while (policeSetBarrier <= 8
+                      && policeSprite.y >= policeSetBarrier * tileH) {
+                          const barrierSprite = sprites.create(assets.image`policeBarrier`, SpriteKind.Police);
+                          barrierSprite.setPosition(tileId * tileW, (policeSetBarrier * tileH) + (tileH >> 1));
+                          tiles.setWallAt(tiles.getTileLocation(tileId, policeSetBarrier), true);
+                          canProceed = false;
+                      }
+                    policeSprite.setVelocity(0, canProceed ? 3 : 0);
+                }, 500);
+
+                deferredCleans.push(new EventLoader(() => {
+                    Equivalent.clearInterval(crowdCrossing);
+                    Equivalent.clearInterval(policeSetBarrier);
+                }));
+            };
+
+            tiles.setCurrentTilemap(squareTilemap);
+            playerSprite.setPosition(1 * tileW, 7.5 * tileH);
+            introSprite.setPosition(5 * tileW, 7.5 * tileH);
+            introSprite.setFlag(SpriteFlag.Invisible, false);
+            introSpeaker.dialog = speakerOfScenes[0];
+            introSpeaker.onDialog = (id) => {
+                if (sceneStatus.scene1950.firstDialogDone) {
+                    introSpeaker.dialog = emptySpeaker;
+                } else if (id == speakerOfScenes[0].content.length - 1) {
+                    readyFurther();
+                }
+                return true;
+            };
+            tiles.setWallAt(tiles.getTileLocation(9, 7), true); // Leave allowed only after the dialog
+            controller.moveSprite(playerSprite, 30, 30);
+            scene.cameraFollowSprite(playerSprite);
+            showIntroduction(1 << 1, "靠近中间的人物了解该场景。", "");
+            moveLeftHandler = () => { };
+            moveRightHandler = () => { };
+        }
+
+            break;
+        default:
+            crash();
+    }
+}
+function init () {
+    const forcedOverride = true;
+
+    settings.writeNumber("unlocked0", 1);
+    if (!settings.exists("currentSel")) {
+        settings.writeNumber("currentSel", 0);
+    }
+    if (forcedOverride || !settings.exists("introFlags")) {
+        settings.writeNumber("introFlags", 0);
+    }
+    showPages("init");
+}
+
+init();

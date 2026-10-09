@@ -1,0 +1,126 @@
+namespace Dialoger {
+
+    export type Callback = () => void;
+    export type JudgmentCallback = () => boolean;
+
+    const dialogTrigger = new EventLoaders<EventLoader>();
+
+    enum DialogSpriteState {
+        Stopped,
+        Neutral,
+        Run
+    }
+
+    export class DialogText {
+        content: string[];
+        interval: number[];
+        intervalTotal: number[];
+        color: number[];
+
+        currentId: number;
+
+        constructor(content: string[], interval: number[], intervalTotal: number[], color: number[]) {
+            this.content = content;
+            this.interval = interval;
+            this.intervalTotal = intervalTotal;
+            this.color = color;
+            this.currentId = 0;
+        }
+
+        speak(sprite: Sprite) {
+            if (this.content.length <= 0) return;
+            sprite.sayText(this.content[this.currentId], this.interval[this.currentId], undefined, this.color[this.currentId]);
+            this.currentId++;
+            if (this.currentId >= this.content.length) this.reset();
+        }
+
+        reset() {
+            this.currentId = 0;
+        }
+    }
+
+    export class DialogSprite {
+        triggerSprites: Sprite[];
+        mySprite: Sprite;
+        distance: number;
+        stopDistance: number;
+        dialog: DialogText;
+        myEvent: EventLoader;
+
+        isSpeaking: boolean;
+        lastRun: number;
+        onDialog: (id: number) => boolean;
+
+        constructor(mySprite: Sprite, triggerSprites: Sprite[], dialog: DialogText,
+            distance: number, stopDistance: number
+        ) {
+            this.triggerSprites = triggerSprites;
+            this.mySprite = mySprite;
+            this.distance = distance;
+            this.stopDistance = stopDistance;
+            this.dialog = dialog;
+            this.isSpeaking = false;
+            this.lastRun = 0;
+            this.myEvent = new EventLoader(() => this.run(), true);
+            this.onDialog = (id) => true;
+            dialogTrigger.push(this.myEvent);
+        }
+
+        judge(): DialogSpriteState {
+            let state = DialogSpriteState.Neutral;
+            this.triggerSprites.forEach(s => {
+                if (state === DialogSpriteState.Run) return;
+                const dist = distance(this.mySprite.x, this.mySprite.y, s.x, s.y);
+                if (dist <= this.distance) {
+                    state = DialogSpriteState.Run;
+                } else if (dist >= this.stopDistance) {
+                    state = DialogSpriteState.Stopped;
+                }
+            });
+            // debug
+            //this.mySprite.sayText(`${state}`, 1000);
+            // end
+            return state;
+        }
+
+        // This function will be called every time when game is updated.
+        run() {
+            if (this.dialog.content.length <= 0) {
+                return;
+            }
+            switch (this.judge()) {
+                case DialogSpriteState.Run:
+                    this.isSpeaking = true;
+                    break;
+                case DialogSpriteState.Stopped:
+                    this.isSpeaking = false;
+                    this.mySprite.sayText("");
+                    this.dialog.reset();
+                    break;
+            }
+            if (this.isSpeaking) {
+                const currTime = game.runtime();
+                if (this.dialog.intervalTotal.length &&
+                    currTime > this.lastRun + this.dialog.intervalTotal[this.dialog.currentId]) {
+                    if (this.onDialog(this.dialog.currentId)) {
+                        this.dialog.speak(this.mySprite);
+                    }
+                    this.lastRun = currTime;
+                }
+            }
+        }
+
+        register(state: boolean = true) {
+            this.myEvent.enabled = state;
+        }
+
+    }
+
+    export function load() {
+        game.onUpdate(() => {
+            dialogTrigger.run();
+        });
+        game.addScenePushHandler(() => dialogTrigger.pushEvents());
+        game.addScenePopHandler(() => dialogTrigger.popEvents());
+    }
+}
