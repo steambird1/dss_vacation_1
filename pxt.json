@@ -17,6 +17,7 @@
         "commons.ts",
         "customized.ts",
         "dialoger.ts",
+        "simpleMotionAnimation.ts",
         "motionAnimation.ts",
         "motionInstances.ts",
         "spriteActions.ts"

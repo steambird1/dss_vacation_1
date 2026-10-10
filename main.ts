@@ -63,7 +63,7 @@ class ColumnMover {
 namespace ParadeManager {
     export class Parader {
 
-        mover: CombinedMotions.Mover;
+        mover: CombinedMotions.SimpleMover;
         y: number;
         xFrom: number;
         xTo: number;
@@ -72,7 +72,7 @@ namespace ParadeManager {
         boundHandler: () => void;
         intervalHandle: number;
 
-        constructor(mover: CombinedMotions.Mover, y: number, xFrom: number, xTo: number, xSpeed: number) {
+        constructor(mover: CombinedMotions.SimpleMover, y: number, xFrom: number, xTo: number, xSpeed: number) {
             this.mover = mover;
             this.y = y;
             this.xFrom = xFrom;
@@ -120,7 +120,7 @@ namespace ParadeManager {
     }
 
     // This function ALSO REGISTERS THEM as construction
-    export function loadParadeGroup(templates: (() => CombinedMotions.Mover)[], desc: string, xBase: number, yBase: number,
+    export function loadParadeGroup(templates: (() => CombinedMotions.SimpleMover)[], desc: string, xBase: number, yBase: number,
         xFrom: number, xTo: number, xSpeed: number,
         rowMargin: number, colMargin: number): Parader[] {
         const result: Parader[] = [];
@@ -177,8 +177,11 @@ const timelines = ["1950", "1970", "1990", "2010"];
  * Button registry reserved
  */
 
-const normalCrowdFactory = () => CombinedMotions.builtins.villager3(SpriteKind.NormalCrowd, 30);
+const normalCrowdFactory = () => {
 
+};
+
+// const playerMover = new CombinedMotions.SimpleMover(sprites.create(sprites.builtin.villager3WalkFront1, SpriteKind.Player), 30);
 const playerMover = CombinedMotions.builtins.villager3(SpriteKind.Player, 30);
 const playerSprite = playerMover.sprite;
 const currentMoving = new ColumnMover(playerSprite, 6, 24, 6);
@@ -314,11 +317,23 @@ function showPages(pageName: string) {
             sceneStatus.scene1950.firstDialogDone = false;
             const paraders = ParadeManager.loadParadeGroup(
                 // This is not well tested. Still, parade walkers are stuck somewhere...
-                [() => CombinedMotions.builtins.villager2(SpriteKind.ParadeWalker, -1)], `
+                [() => {
+                    const parader = new CombinedMotions.SimpleMover(
+                        sprites.create(sprites.builtin.villager2WalkFront1), -1
+                    );
+                    characterAnimations.loopFrames(parader.sprite,
+                        [
+                            sprites.builtin.villager2WalkLeft1,
+                            sprites.builtin.villager2WalkLeft2,
+                            sprites.builtin.villager2WalkLeft3
+                        ], 500, characterAnimations.rule(Predicate.MovingLeft)
+                    );
+                    return parader;
+                }], `
 00  0  0000   0  00
 00  0  0  0   0  00
 00  0  0  0   0  00
-00  0  0000 0 0  00`, 0, 2 * tileH, 22 * tileW, 0.75 * tileW, 6, tileH, tileW);
+00  0  0000 0 0  00`, 0, 1.5 * tileH, 22 * tileW, 0.75 * tileW, 6, tileH, tileW);
 
             const marineEffectId = TileAnimation.randomAnimation(36, 0, 39, 7, 1000, 0.5,
                 Customized.animations.marineTile(500)
@@ -345,26 +360,36 @@ function showPages(pageName: string) {
                 policeSprite.setPosition(27 * tileW, 3 * tileH);    // Don't place at the very top to display dialog!
 
                 let policeBarrierDist = 0;  // y coord.
-                let currentCrowd = 0;   // current number
+                let currentCrowd: CombinedMotions.SimpleMover[] = [];   // current number
                 const maxCrowdCount = 6;
 
                 const crowdCrossing = Equivalent.setInterval(() => {
-                  // The logic is, when the barrier is fully set and reaching max crowd
-                  // then exit
+                    // The logic is, when the barrier is fully set and reaching max crowd
+                    // then exit
+                    if (currentCrowd.length < maxCrowdCount) {
+                        // ...
+                        
+                        // currentCrowd.push(curMover);
+                    } else if (policeBarrierDist >= 7) {
+                        // TODO: Paschal ovum for player: if you cross BEFORE that time,
+                        // you will get a dialog of "be rush!"
 
+                    }
                 }, 1500);
 
                 policeSprite.setVelocity(0, 3);
+                let policeBarrierLoc = 0;
                 const policeSetBarrier = Equivalent.setInterval(() => {
                     let canProceed = true;
                     const tileId = 28;
 
-                    while (policeSetBarrier <= 8
-                      && policeSprite.y >= policeSetBarrier * tileH) {
-                          const barrierSprite = sprites.create(assets.image`policeBarrier`, SpriteKind.Police);
-                          barrierSprite.setPosition(tileId * tileW, (policeSetBarrier * tileH) + (tileH >> 1));
-                          tiles.setWallAt(tiles.getTileLocation(tileId, policeSetBarrier), true);
-                          canProceed = false;
+                    while (policeBarrierLoc <= 7
+                      && policeSprite.y >= policeBarrierLoc * tileH) {
+                            const barrierSprite = sprites.create(assets.image`policeBarrier`, SpriteKind.Police);
+                            barrierSprite.setPosition(tileId * tileW, (policeBarrierLoc * tileH) + (tileH >> 1));
+                            tiles.setWallAt(tiles.getTileLocation(tileId, policeBarrierLoc), true);
+                            canProceed = false;
+                            policeBarrierLoc++;
                       }
                     policeSprite.setVelocity(0, canProceed ? 3 : 0);
                 }, 500);
