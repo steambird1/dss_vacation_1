@@ -359,26 +359,49 @@ function showPages(pageName: string) {
                 const policeSprite = sprites.create(assets.image`policeFace`, SpriteKind.Police);
                 policeSprite.setPosition(27 * tileW, 3 * tileH);    // Don't place at the very top to display dialog!
 
-                let policeBarrierDist = 0;  // y coord.
-                let currentCrowd: CombinedMotions.SimpleMover[] = [];   // current number
+                const currentCrowd: CombinedMotions.SimpleMover[] = [];   // current number
+                let policeBarrierLoc = 0, lastSpawnCall = 0;
                 const maxCrowdCount = 6;
 
                 const crowdCrossing = Equivalent.setInterval(() => {
                     // The logic is, when the barrier is fully set and reaching max crowd
                     // then exit
-                    if (currentCrowd.length < maxCrowdCount) {
-                        // ...
-                        
+                    if (currentCrowd.length < maxCrowdCount && game.runtime() >= lastSpawnCall + 1500) {
+                        const newcomer = CombinedMotions.builtins.villager2(SpriteKind.NormalCrowd, -1);
+                        currentCrowd.push(newcomer);
+                        newcomer.sprite.setPosition((26.5 - currentCrowd.length * 0.3) * tileW, tileH);
+                        lastSpawnCall = game.runtime();
                         // currentCrowd.push(curMover);
-                    } else if (policeBarrierDist >= 7) {
-                        // TODO: Paschal ovum for player: if you cross BEFORE that time,
-                        // you will get a dialog of "be rush!"
-
                     }
-                }, 1500);
+                    // TODO: Paschal ovum for player: if you cross BEFORE that time,
+                    // you will get a dialog of "be rush!"
+                    for (let i = currentCrowd.length - 1; i >= 0; i--) {
+                        const crowd = currentCrowd[i];
+                        if (crowd.sprite.x >= 28 * tileW) {
+                            crowd.sprite.setVelocity(3, -15);
+                        } else if (policeBarrierLoc >= 7) {
+                            crowd.sprite.setVelocity(0, -10);
+                        } else {
+                            if (crowd.sprite.y < (policeBarrierLoc + 0.5) * tileH) {
+                                crowd.sprite.setVelocity(0, 25);
+                            } else {
+                                crowd.sprite.setVelocity(20, 0);
+                            }
+                        }
+                        if (crowd.sprite.y <= 0.5 * tileH) {
+                            sprites.destroy(crowd.sprite);
+                            crowd.sprite = null;
+                            currentCrowd.splice(i, 1);
+                        }
+                    }
+
+                    if (policeBarrierLoc >= 7 && currentCrowd.length === 0) {
+                        Equivalent.clearInterval(crowdCrossing);
+                    }
+                    
+                }, 100);
 
                 policeSprite.setVelocity(0, 3);
-                let policeBarrierLoc = 0;
                 const policeSetBarrier = Equivalent.setInterval(() => {
                     let canProceed = true;
                     const tileId = 28;
