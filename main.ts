@@ -4,6 +4,7 @@ namespace SpriteKind {
     export const Police = SpriteKind.create();
     export const NormalCrowd = SpriteKind.create();
     export const Introducer = SpriteKind.create();
+    export const Indicator = SpriteKind.create();
 }
 
 enum ColorPalette {
@@ -198,6 +199,10 @@ const speakerOfScenes: Dialoger.DialogText[] = [
     )
 ];
 
+// Special dialog for 1950 scene...
+// TODO: also consider a dialog for "after-that" (telling that there is a traffic control)
+const trafficRushText = new Dialoger.DialogText(["要走快点了。", "人太多的地方会有交通管制。"], [1200, 2200], [2000, 4000], [ColorPalette.Black]);
+
 const introSprite = sprites.create(Customized.images.fixedSpeaker, SpriteKind.Introducer);
 const introSpeaker = new Dialoger.DialogSprite(introSprite,
     [playerSprite],
@@ -206,7 +211,8 @@ const introSpeaker = new Dialoger.DialogSprite(introSprite,
 
 const sceneStatus = {
     scene1950: {
-        firstDialogDone: false              // Used to unlock paschal ovum, if to be provided
+        firstDialogDone: false,              // Used to unlock paschal ovum, if to be provided
+        requireRush: false
     }
 };
 
@@ -315,6 +321,8 @@ function showPages(pageName: string) {
             // Then add a paschal ovum - when the person leaves the area, the display disappears
 
             sceneStatus.scene1950.firstDialogDone = false;
+            sceneStatus.scene1950.requireRush = false;
+
             const paraders = ParadeManager.loadParadeGroup(
                 // This is not well tested. Still, parade walkers are stuck somewhere...
                 [() => {
@@ -343,6 +351,7 @@ function showPages(pageName: string) {
                 sprites.destroyAllSpritesOfKind(SpriteKind.ParadeWalker);
                 sprites.destroyAllSpritesOfKind(SpriteKind.Police);
                 sprites.destroyAllSpritesOfKind(SpriteKind.NormalCrowd);
+                sprites.destroyAllSpritesOfKind(SpriteKind.Indicator);
             }))
 
             const readyFurther = () => {
@@ -403,7 +412,7 @@ function showPages(pageName: string) {
 
                 policeSprite.setVelocity(0, 3);
                 const policeSetBarrier = Equivalent.setInterval(() => {
-                    let canProceed = true;
+                    let canProceed = policeBarrierLoc <= 7;
                     const tileId = 28;
 
                     while (policeBarrierLoc <= 7
@@ -413,13 +422,36 @@ function showPages(pageName: string) {
                             tiles.setWallAt(tiles.getTileLocation(tileId, policeBarrierLoc), true);
                             canProceed = false;
                             policeBarrierLoc++;
-                      }
+                    }
                     policeSprite.setVelocity(0, canProceed ? 3 : 0);
+
+                    if (policeBarrierLoc === 5) {
+                        sceneStatus.scene1950.requireRush = true;
+                        introSpeaker.dialog = trafficRushText;
+                        introSprite.follow(playerSprite, 40);
+                    }
                 }, 500);
+
+                const furtherIndication = sprites.create(assets.image`moveRightIndicator`, SpriteKind.Indicator);
+                furtherIndication.setFlag(SpriteFlag.RelativeToCamera, true);
+                furtherIndication.setPosition(110, 75);
+                const furtherNotifier = Equivalent.setInterval(() => {
+                    if (playerSprite.x > 105) {
+                        sprites.destroy(furtherIndication);
+                        Equivalent.setTimeout(() => {
+                            // TODO: The police shall set up the last barrier
+                        }, 2000);
+                        Equivalent.clearInterval(furtherNotifier);
+                    }
+                    if (playerSprite.x > 80) {
+                        introSprite.follow(playerSprite, 20);
+                    }
+                }, 1);
 
                 deferredCleans.push(new EventLoader(() => {
                     Equivalent.clearInterval(crowdCrossing);
                     Equivalent.clearInterval(policeSetBarrier);
+                    Equivalent.clearInterval(furtherNotifier);
                 }));
             };
 

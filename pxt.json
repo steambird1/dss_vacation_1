@@ -15,12 +15,12 @@
         "tilemap.g.jres",
         "tilemap.g.ts",
         "commons.ts",
-        "customized.ts",
         "dialoger.ts",
         "simpleMotionAnimation.ts",
         "motionAnimation.ts",
         "motionInstances.ts",
-        "spriteActions.ts"
+        "spriteActions.ts",
+        "customized.ts"
     ],
     "testFiles": [
         "test.ts"
