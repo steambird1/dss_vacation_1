@@ -212,7 +212,8 @@ const introSpeaker = new Dialoger.DialogSprite(introSprite,
 const sceneStatus = {
     scene1950: {
         firstDialogDone: false,              // Used to unlock paschal ovum, if to be provided
-        requireRush: false
+        requireRush: false,
+        fireworkReady: false
     }
 };
 
@@ -352,7 +353,10 @@ function showPages(pageName: string) {
                 sprites.destroyAllSpritesOfKind(SpriteKind.Police);
                 sprites.destroyAllSpritesOfKind(SpriteKind.NormalCrowd);
                 sprites.destroyAllSpritesOfKind(SpriteKind.Indicator);
-            }))
+            }));
+
+            let crowdLineupX = 28 * tileW;
+            let crowdLineupY = 1.5 * tileH;
 
             const readyFurther = () => {
                 sceneStatus.scene1950.firstDialogDone = true;
@@ -387,7 +391,18 @@ function showPages(pageName: string) {
                     for (let i = currentCrowd.length - 1; i >= 0; i--) {
                         const crowd = currentCrowd[i];
                         if (crowd.sprite.x >= 28 * tileW) {
-                            crowd.sprite.setVelocity(3, -15);
+                            // The crowd shall line up to watch firework play.
+                            if (crowdLineupY <= 4.5 * tileH) {
+                                new SpriteActions.MovementTask(crowdLineupX, crowdLineupY, 2, 20, crowd.sprite);
+                                crowdLineupX += 20;
+                                if (crowdLineupX >= 33 * tileW) {
+                                    crowdLineupX = 28 * tileW;
+                                    crowdLineupY += 20;
+                                }
+                                currentCrowd.splice(i, 1);
+                            } else {
+                                crowd.sprite.setVelocity(1, -15);   // Departing because there are too many
+                            }
                         } else if (policeBarrierLoc >= 7) {
                             crowd.sprite.setVelocity(0, -10);
                         } else {
@@ -411,11 +426,17 @@ function showPages(pageName: string) {
                 }, 100);
 
                 policeSprite.setVelocity(0, 3);
+                let policeBarrierMax = 7;
+
+                const fireworkWorker = Equivalent.setInterval(() => {
+
+                }, 4000);
+
                 const policeSetBarrier = Equivalent.setInterval(() => {
                     let canProceed = policeBarrierLoc <= 7;
                     const tileId = 28;
 
-                    while (policeBarrierLoc <= 7
+                    while (policeBarrierLoc <= policeBarrierMax
                       && policeSprite.y >= policeBarrierLoc * tileH) {
                             const barrierSprite = sprites.create(assets.image`policeBarrier`, SpriteKind.Police);
                             barrierSprite.setPosition(tileId * tileW, (policeBarrierLoc * tileH) + (tileH >> 1));
@@ -430,6 +451,10 @@ function showPages(pageName: string) {
                         introSpeaker.dialog = trafficRushText;
                         introSprite.follow(playerSprite, 40);
                     }
+                    if (policeBarrierMax === 8) {
+                        // TODO: If further plot requires, add removal of barriers
+                        Equivalent.clearInterval(policeSetBarrier);
+                    }
                 }, 500);
 
                 const furtherIndication = sprites.create(assets.image`moveRightIndicator`, SpriteKind.Indicator);
@@ -439,7 +464,7 @@ function showPages(pageName: string) {
                     if (playerSprite.x > 105) {
                         sprites.destroy(furtherIndication);
                         Equivalent.setTimeout(() => {
-                            // TODO: The police shall set up the last barrier
+                            policeBarrierMax = 8;
                         }, 2000);
                         Equivalent.clearInterval(furtherNotifier);
                     }

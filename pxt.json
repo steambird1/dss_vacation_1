@@ -20,6 +20,7 @@
         "motionAnimation.ts",
         "motionInstances.ts",
         "spriteActions.ts",
+        "firework.ts",
         "customized.ts"
     ],
     "testFiles": [

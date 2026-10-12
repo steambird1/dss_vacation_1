@@ -43,6 +43,12 @@ function distance(x1: number, y1: number, x2: number, y2: number): number {
     return Math.sqrt(Math.pow(x2 - x1, 2) + Math.pow(y2 - y1, 2));
 }
 
+function sgn(x: number) {
+    if (x > 0) return 1;
+    else if (x < 0) return -1;
+    return 0;
+}
+
 /**
  * This equivalent provides substitution of setTimeout / setInterval.
  * 
@@ -231,4 +237,53 @@ namespace TileAnimation {
         }, probEvery);
     }
 
+}
+
+
+namespace Fx8Math {
+    export const sinTable = [0.0, 0.015625, 0.03515625, 0.05078125, 0.0703125, 0.0859375, 0.10546875, 0.12109375, 0.140625, 0.15625, 0.171875, 0.19140625, 0.20703125, 0.2265625, 0.2421875, 0.2578125, 0.27734375, 0.29296875, 0.30859375, 0.32421875, 0.34375, 0.359375, 0.375, 0.390625, 0.40625, 0.421875, 0.4375, 0.453125, 0.46875, 0.484375, 0.5, 0.515625, 0.53125, 0.54296875, 0.55859375, 0.57421875, 0.5859375, 0.6015625, 0.6171875, 0.62890625, 0.64453125, 0.65625, 0.66796875, 0.68359375, 0.6953125, 0.70703125, 0.71875, 0.73046875, 0.7421875, 0.75390625, 0.765625, 0.77734375, 0.7890625, 0.796875, 0.80859375, 0.8203125, 0.828125, 0.83984375, 0.84765625, 0.85546875, 0.8671875, 0.875, 0.8828125, 0.890625, 0.8984375, 0.90625, 0.9140625, 0.921875, 0.92578125, 0.93359375, 0.94140625, 0.9453125, 0.94921875, 0.95703125, 0.9609375, 0.96484375, 0.96875, 0.97265625, 0.9765625, 0.98046875, 0.984375, 0.98828125, 0.9921875, 0.9921875, 0.99609375, 0.99609375, 0.99609375, 1.0, 1.0, 1.0];
+    export let sinFx8: Fx8[] = [];
+
+    // 将角度归一化到 0-359 度
+    function normalizeAngle(angle: number): number {
+        let a = Math.round(angle) % 360;
+        if (a < 0) a += 360;
+        return a;
+    }
+
+    /**
+     * 计算正弦值，输入角度（度），返回 Fx8 定点数
+     */
+    export function sin(angle: number): Fx8 {
+        let a = normalizeAngle(angle);
+        if (a <= 90) {
+            if (a === 90) return Fx8(1.0);
+            return sinFx8[a];
+        } else if (a <= 180) {
+            let idx = 180 - a;
+            if (idx === 90) return Fx8(1.0);
+            return sinFx8[idx];
+        } else if (a <= 270) {
+            let idx = a - 180;
+            if (idx === 90) return Fx8(-1.0);
+            return Fx.neg(sinFx8[idx]);
+        } else {
+            let idx = 360 - a;
+            if (idx === 90) return Fx8(-1.0);
+            return Fx.neg(sinFx8[idx]);
+            
+        }
+    }
+
+    /**
+     * 计算余弦值，输入角度（度），返回 Fx8 定点数
+     */
+    export function cos(angle: number): Fx8 {
+        return sin(angle + 90);
+    }
+}
+
+// On-load code
+for (let i = 0; i < 90; i++) {
+    Fx8Math.sinFx8[i] = Fx8(Fx8Math.sinTable[i]);
 }
