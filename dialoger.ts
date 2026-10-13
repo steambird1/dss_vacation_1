@@ -37,6 +37,17 @@ namespace Dialoger {
         reset() {
             this.currentId = 0;
         }
+
+        push(content: string, interval: number, intervalTotal: number, color: number) {
+          this.content.push(content);
+          this.interval.push(interval);
+          this.intervalTotal.push(intervalTotal);
+          this.color.push(color);
+        }
+
+        get length() {
+          return this.content.length;
+        }
     }
 
     export class DialogSprite {
@@ -114,7 +125,22 @@ namespace Dialoger {
             this.myEvent.enabled = state;
         }
 
+  }
+
+  // Multiple dialog, between multiple characters instead
+  export function createMultipart(
+    content: string[], interval: number[], intervalTotal: number[], color: number[],
+    dist: number, stopDist: number,
+    sprites: Sprite[], parts: number[]
+  ): DialogSprite[] {
+    const dialogParts: DialogText[] = sprites.map(spr => new DialogText([], [], [], []));
+    const spriteParts: DialogSprite[] = sprites.map((spr, idx) => new DialogSprite(spr, sprites.filter(spr2 => spr2 !== spr),
+        dialogParts[idx], dist, stopDist));
+    for (let i = 0; i < parts.length; i++) {
+      dialogParts[parts[i]].push(content[i], interval[i], intervalTotal[i], color[i]);
     }
+    return spriteParts;
+  }
 
     export function load() {
         game.onUpdate(() => {

@@ -25,7 +25,10 @@ namespace Customized {
         }
     }
 
-    export namespace images {
+  export namespace images {
+
+    export const gateImage: Image = img`.`;
+
         export const fixedSpeaker = img`
     . f f f . f f f f . f f f .
     f f f f f c c c c f f f f f
@@ -44,7 +47,7 @@ namespace Customized {
     . . . . f f f f f f . . . .
     . . . . f f . . f f . . . .
 `;
-        
+
         // TODO: Combined tiles of houses
         const houseTiles = new CombinedTiles(
             [
@@ -195,26 +198,26 @@ img`1 1 c 4 4 4 4 4 4 4 4 4 6 6 6 6
             ], 3, 3
         );
     }
-    
+
     export namespace animations {
 
         const intermediateSea = img`
-7 6 7 6 6 6 6 6 6 6 6 6 6 6 6 6 
-6 6 6 6 6 6 6 6 6 6 6 6 6 1 6 6 
-6 6 6 6 6 6 6 6 6 6 6 6 1 6 1 6 
-6 6 6 6 6 6 6 6 6 7 6 6 8 1 8 6 
-6 6 6 6 6 6 6 6 6 7 6 6 6 6 6 6 
-6 6 6 6 6 6 6 6 6 8 6 6 6 6 6 6 
-6 6 6 6 6 6 6 6 6 6 6 7 6 6 6 6 
-6 6 6 6 6 6 6 6 6 6 7 7 8 6 6 6 
-6 6 6 6 6 6 6 1 6 6 7 8 6 6 6 6 
-6 6 6 6 6 6 1 6 1 6 6 6 6 6 6 6 
-6 6 1 6 6 6 8 1 8 6 6 6 6 6 6 6 
-6 1 6 1 6 6 6 6 6 6 6 6 6 6 6 6 
-6 8 1 8 6 6 6 6 6 6 6 6 6 6 6 6 
-6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 
-6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 
-6 6 7 6 6 6 6 6 6 6 6 6 6 6 6 6 
+7 6 7 6 6 6 6 6 6 6 6 6 6 6 6 6
+6 6 6 6 6 6 6 6 6 6 6 6 6 1 6 6
+6 6 6 6 6 6 6 6 6 6 6 6 1 6 1 6
+6 6 6 6 6 6 6 6 6 7 6 6 8 1 8 6
+6 6 6 6 6 6 6 6 6 7 6 6 6 6 6 6
+6 6 6 6 6 6 6 6 6 8 6 6 6 6 6 6
+6 6 6 6 6 6 6 6 6 6 6 7 6 6 6 6
+6 6 6 6 6 6 6 6 6 6 7 7 8 6 6 6
+6 6 6 6 6 6 6 1 6 6 7 8 6 6 6 6
+6 6 6 6 6 6 1 6 1 6 6 6 6 6 6 6
+6 6 1 6 6 6 8 1 8 6 6 6 6 6 6 6
+6 1 6 1 6 6 6 6 6 6 6 6 6 6 6 6
+6 8 1 8 6 6 6 6 6 6 6 6 6 6 6 6
+6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6
+6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6
+6 6 7 6 6 6 6 6 6 6 6 6 6 6 6 6
 `;
 
         export const marineTile = (interval: number) => new TileAnimation.Animation(

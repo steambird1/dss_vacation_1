@@ -146,6 +146,7 @@ namespace ParadeManager {
 // Initializers for globals begin
 
 Equivalent.init();
+Equivalent.pushScene();
 CombinedMotions.load();
 Dialoger.load();
 
@@ -202,6 +203,12 @@ const speakerOfScenes: Dialoger.DialogText[] = [
 // Special dialog for 1950 scene...
 // TODO: also consider a dialog for "after-that" (telling that there is a traffic control)
 const trafficRushText = new Dialoger.DialogText(["要走快点了。", "人太多的地方会有交通管制。"], [1200, 2200], [2000, 4000], [ColorPalette.Black]);
+const policeSpeaking = new Dialoger.DialogText(["前面人很多！", "要交通管制了！"], [1400, 1800], [2500, 2400], [ColorPalette.Black, ColorPalette.Black]);
+const introIntroduceFirework = new Dialoger.DialogText(
+  ["这时候，会有烟花表演。", "许多人都会来看。", "尽管当时还是单休，", "大家都会这样享受这个假期"],
+  [1500, 1500, 2000, 2100],
+  [2200, 2200, 2600, 2600],
+  [ColorPalette.Black, ColorPalette.Black, ColorPalette.Black, ColorPalette.Black]);
 
 const introSprite = sprites.create(Customized.images.fixedSpeaker, SpriteKind.Introducer);
 const introSpeaker = new Dialoger.DialogSprite(introSprite,
@@ -260,6 +267,8 @@ function showPages(pageName: string) {
     clearText();
     playerMover.configButtons(false);
     playerSprite.setFlag(SpriteFlag.Invisible, false);
+    Equivalent.popScene();
+    Equivalent.pushScene();
     switch (pageName) {
         case "init": {
             scene.setBackgroundImage(initBackground);
@@ -323,6 +332,7 @@ function showPages(pageName: string) {
 
             sceneStatus.scene1950.firstDialogDone = false;
             sceneStatus.scene1950.requireRush = false;
+            sceneStatus.scene1950.fireworkReady = false;
 
             const paraders = ParadeManager.loadParadeGroup(
                 // This is not well tested. Still, parade walkers are stuck somewhere...
@@ -371,6 +381,8 @@ function showPages(pageName: string) {
 
                 const policeSprite = sprites.create(assets.image`policeFace`, SpriteKind.Police);
                 policeSprite.setPosition(27 * tileW, 3 * tileH);    // Don't place at the very top to display dialog!
+                const policeSpeaker = new Dialoger.DialogSprite(policeSprite, [playerSprite], policeSpeaking, 20, 60);
+                policeSpeaker.onDialog = (id) => false;
 
                 const currentCrowd: CombinedMotions.SimpleMover[] = [];   // current number
                 let policeBarrierLoc = 0, lastSpawnCall = 0;
@@ -422,25 +434,27 @@ function showPages(pageName: string) {
                     if (policeBarrierLoc >= 7 && currentCrowd.length === 0) {
                         Equivalent.clearInterval(crowdCrossing);
                     }
-                    
+
                 }, 100);
 
                 policeSprite.setVelocity(0, 3);
                 let policeBarrierMax = 7;
+                const policeSetTileId = 28;
 
                 const fireworkWorker = Equivalent.setInterval(() => {
-
-                }, 4000);
+	                if (sceneStatus.scene1950.fireworkReady) {
+	                  Firework.launch(34 * tileW, randint(10, 30) / 10 * tileH, randint(500, 1200));
+	                }
+                }, 1500);
 
                 const policeSetBarrier = Equivalent.setInterval(() => {
-                    let canProceed = policeBarrierLoc <= 7;
-                    const tileId = 28;
+                    let canProceed = policeBarrierLoc <= policeBarrierMax;
 
                     while (policeBarrierLoc <= policeBarrierMax
                       && policeSprite.y >= policeBarrierLoc * tileH) {
                             const barrierSprite = sprites.create(assets.image`policeBarrier`, SpriteKind.Police);
-                            barrierSprite.setPosition(tileId * tileW, (policeBarrierLoc * tileH) + (tileH >> 1));
-                            tiles.setWallAt(tiles.getTileLocation(tileId, policeBarrierLoc), true);
+                            barrierSprite.setPosition(policeSetTileId * tileW, (policeBarrierLoc * tileH) + (tileH >> 1));
+                            tiles.setWallAt(tiles.getTileLocation(policeSetTileId, policeBarrierLoc), true);
                             canProceed = false;
                             policeBarrierLoc++;
                     }
@@ -450,19 +464,43 @@ function showPages(pageName: string) {
                         sceneStatus.scene1950.requireRush = true;
                         introSpeaker.dialog = trafficRushText;
                         introSprite.follow(playerSprite, 40);
+                        policeSpeaker.onDialog = (id) => true;
                     }
-                    if (policeBarrierMax === 8) {
+                    if (policeBarrierLoc === 8) {
                         // TODO: If further plot requires, add removal of barriers
                         Equivalent.clearInterval(policeSetBarrier);
                     }
-                }, 500);
+                }, 2500);
 
                 const furtherIndication = sprites.create(assets.image`moveRightIndicator`, SpriteKind.Indicator);
                 furtherIndication.setFlag(SpriteFlag.RelativeToCamera, true);
-                furtherIndication.setPosition(110, 75);
+                furtherIndication.setPosition(110, 80);
+
                 const furtherNotifier = Equivalent.setInterval(() => {
-                    if (playerSprite.x > 105) {
+                    const thresholdX = policeSetTileId * tileW;
+                    if (playerSprite.x > thresholdX && introSprite.x > thresholdX) {
                         sprites.destroy(furtherIndication);
+                        sceneStatus.scene1950.fireworkReady = true;
+                        introSpeaker.dialog = introIntroduceFirework;
+                        introSpeaker.onDialog = (id) => {
+                          if (id === introSpeaker.dialog.length) {
+                            // TODO: Ready for departing to the next scene...
+                            // This requires asset for a door
+                            //
+                            // Indicator will be destoryed later normally
+                            const gateSprite = sprites.create(Customized.images.gateImage, SpriteKind.Indicator);
+                            gateSprite.setPosition((thresholdX + 2.5 * tileW), 8 * tileH);
+                            showIntroduction(1 << 2, "在门处按 [A] 退出此场景。", "");
+                            eventAHandler = () => {
+                              if (gateSprite.overlapsWith(playerSprite)) {
+                                // Exit scene through...
+                                settings.writeNumber("unlocked1", 1);
+                                showPages("timeline");
+                              }
+                            };
+                          }
+                          return true;
+                        }
                         Equivalent.setTimeout(() => {
                             policeBarrierMax = 8;
                         }, 2000);
@@ -472,12 +510,14 @@ function showPages(pageName: string) {
                         introSprite.follow(playerSprite, 20);
                     }
                 }, 1);
-
+                /*
                 deferredCleans.push(new EventLoader(() => {
                     Equivalent.clearInterval(crowdCrossing);
                     Equivalent.clearInterval(policeSetBarrier);
+                    Equivalent.clearInterval(fireworkWorker);
                     Equivalent.clearInterval(furtherNotifier);
                 }));
+                */
             };
 
             tiles.setCurrentTilemap(squareTilemap);
@@ -502,7 +542,11 @@ function showPages(pageName: string) {
         }
 
             break;
-        default:
+      case "scene1970": {
+
+      }
+        break;
+      default:
             crash();
     }
 }

@@ -27,10 +27,16 @@ class EventLoaders<EventType extends EventLoader> {
         this.eventStack.push([]);
     }
 
+    /**
+     * Popping the bottom means clearing the bottom, instead of providing nothing.
+     */
     popEvents() {
         if (this.eventStack.length) {
             this.eventStack.pop();
-        }
+      }
+      if (!this.eventStack.length) {
+        this.eventStack.push([]);
+      }
     }
 
     run() {
@@ -51,9 +57,9 @@ function sgn(x: number) {
 
 /**
  * This equivalent provides substitution of setTimeout / setInterval.
- * 
+ *
  * However, the principle is:
- * 
+ *
  *  - For timeout-like, i.e. once-only tasks, it is suitable to use setTimeout().
  *  - For interval-like, i.e. multi-run tasks, whether to use setInterval or to register
  *      independent handler must be weighed. If the task is about multiple
@@ -144,14 +150,23 @@ namespace Equivalent {
         clearTimeoutInt(id, true);
     }
 
+
+  export function pushScene() {
+    timeoutEvents.pushEvents();
+    intervalEvents.pushEvents();
+  }
+
+  export function popScene() {
+    timeoutEvents.popEvents();
+    intervalEvents.popEvents();
+  }
+
     export function init() {
         game.addScenePushHandler(() => {
-            timeoutEvents.pushEvents();
-            intervalEvents.pushEvents();
+          pushScene();
         });
         game.addScenePopHandler(() => {
-            timeoutEvents.popEvents();
-            intervalEvents.popEvents();
+          popScene();
         });
         game.onUpdate(() => {
             // TODO: Main service loop... (This will REMOVE timeouts, whenever necessary)
@@ -271,7 +286,7 @@ namespace Fx8Math {
             let idx = 360 - a;
             if (idx === 90) return Fx8(-1.0);
             return Fx.neg(sinFx8[idx]);
-            
+
         }
     }
 
