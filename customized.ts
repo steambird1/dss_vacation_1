@@ -27,7 +27,7 @@ namespace Customized {
 
   export namespace images {
 
-    export const gateImage: Image = img`.`;
+    export const gateImage: Image = assets.image`normalDoor`;
 
         export const fixedSpeaker = img`
     . f f f . f f f f . f f f .
@@ -48,7 +48,8 @@ namespace Customized {
     . . . . f f . . f f . . . .
 `;
 
-        // TODO: Combined tiles of houses
+      // TODO: Combined tiles of houses (THIS IS NOT USED RIGHT AWAY !!!)
+      // TODO: The detailed use is the modern city in 1950s and other scenes !
         const houseTiles = new CombinedTiles(
             [
 img`. . . . . . . . . . . . . . . .

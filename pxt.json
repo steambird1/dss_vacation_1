@@ -21,7 +21,8 @@
         "motionInstances.ts",
         "spriteActions.ts",
         "firework.ts",
-        "customized.ts"
+        "customized.ts",
+        "complexCustomized.ts"
     ],
     "testFiles": [
         "test.ts"

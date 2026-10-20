@@ -31,14 +31,6 @@
         "mimeType": "image/x-mkcd-f4",
         "displayName": "policeBarrier"
     },
-    "myImages.image6": {
-        "id": "myImages.image6",
-        "data": "hwQQABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-        "dataEncoding": "base64",
-        "namespace": "myImages.",
-        "mimeType": "image/x-mkcd-f4",
-        "displayName": "myImage1"
-    },
     "myImages.image3": {
         "id": "myImages.image3",
         "data": "hwQQABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABVVVVVBQAAAFBVVVUAAAAAAFVVBQAAAAAAUFUAAAAAAAAABQAAAA==",
@@ -46,5 +38,29 @@
         "namespace": "myImages.",
         "mimeType": "image/x-mkcd-f4",
         "displayName": "moveRightIndicator"
+    },
+    "myImages.image6": {
+        "id": "myImages.image6",
+        "data": "hwQQABAAAADMzMzMzMzMrLvdvN3d293Nu9283d3b3c273czMzMzMzLvdvLu7u7vLu928u7u7u8u73by7S7S7y7vd7O7u7u7Ou93s7u7u7s673by7S7S7y7vdvLu7u7vLu928u7u7u8u73czMzMzMzLvdvN3d293Nu9283d3b3c3MzMzMzMzMrA==",
+        "dataEncoding": "base64",
+        "namespace": "myImages.",
+        "mimeType": "image/x-mkcd-f4",
+        "displayName": "normalDoor"
+    },
+    "myImages.image7": {
+        "id": "myImages.image7",
+        "data": "hwQQABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+        "dataEncoding": "base64",
+        "namespace": "myImages.",
+        "mimeType": "image/x-mkcd-f4",
+        "displayName": "myImage"
+    },
+    "myImages.image8": {
+        "id": "myImages.image8",
+        "data": "hwQQABAAAAAAAAAAAAAAAAAAZmaIiAgAAGDMhoiI/wAAxmy4hoj/D2CZibuGiP8PYGaJu4aI/w9gZomIiIj4AGBmibv2/4gAYGaJu4b4iABgZom7hvj4AGBmhriGj/8PYMy8iPaI/w8AxsxriIj/DwBgmWlmiPgPAABmZtaGiAAAAG1m1o0IAA==",
+        "dataEncoding": "base64",
+        "namespace": "myImages.",
+        "mimeType": "image/x-mkcd-f4",
+        "displayName": "myImage1"
     }
 }

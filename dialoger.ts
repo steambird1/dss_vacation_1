@@ -27,11 +27,15 @@ namespace Dialoger {
             this.currentId = 0;
         }
 
-        speak(sprite: Sprite) {
-            if (this.content.length <= 0) return;
+        speak(sprite: Sprite): boolean {
+            if (this.content.length <= 0) return true;
             sprite.sayText(this.content[this.currentId], this.interval[this.currentId], undefined, this.color[this.currentId]);
             this.currentId++;
-            if (this.currentId >= this.content.length) this.reset();
+            if (this.currentId >= this.content.length) {
+                this.reset();
+                return true;
+            }
+            return false;
         }
 
         reset() {
@@ -50,48 +54,30 @@ namespace Dialoger {
         }
     }
 
-    export class DialogSprite {
-        triggerSprites: Sprite[];
+    export class DialogSpriteBase {
         mySprite: Sprite;
-        distance: number;
-        stopDistance: number;
         dialog: DialogText;
         myEvent: EventLoader;
-
         isSpeaking: boolean;
+        isActive: boolean;
         lastRun: number;
         onDialog: (id: number) => boolean;
+        onDialogFinish: () => void;
 
-        constructor(mySprite: Sprite, triggerSprites: Sprite[], dialog: DialogText,
-            distance: number, stopDistance: number
-        ) {
-            this.triggerSprites = triggerSprites;
+        constructor(mySprite: Sprite, dialog: DialogText) {
             this.mySprite = mySprite;
-            this.distance = distance;
-            this.stopDistance = stopDistance;
             this.dialog = dialog;
             this.isSpeaking = false;
             this.lastRun = 0;
             this.myEvent = new EventLoader(() => this.run(), true);
+            this.isActive = false;
             this.onDialog = (id) => true;
+            this.onDialogFinish = () => { };
             dialogTrigger.push(this.myEvent);
         }
 
         judge(): DialogSpriteState {
-            let state = DialogSpriteState.Neutral;
-            this.triggerSprites.forEach(s => {
-                if (state === DialogSpriteState.Run) return;
-                const dist = distance(this.mySprite.x, this.mySprite.y, s.x, s.y);
-                if (dist <= this.distance) {
-                    state = DialogSpriteState.Run;
-                } else if (dist >= this.stopDistance) {
-                    state = DialogSpriteState.Stopped;
-                }
-            });
-            // debug
-            //this.mySprite.sayText(`${state}`, 1000);
-            // end
-            return state;
+            return this.isActive ? DialogSpriteState.Run : DialogSpriteState.Stopped;
         }
 
         // This function will be called every time when game is updated.
@@ -114,7 +100,8 @@ namespace Dialoger {
                 if (this.dialog.intervalTotal.length &&
                     currTime > this.lastRun + this.dialog.intervalTotal[this.dialog.currentId]) {
                     if (this.onDialog(this.dialog.currentId)) {
-                        this.dialog.speak(this.mySprite);
+                        const result = this.dialog.speak(this.mySprite);
+                        if (result) this.onDialogFinish();
                     }
                     this.lastRun = currTime;
                 }
@@ -123,6 +110,40 @@ namespace Dialoger {
 
         register(state: boolean = true) {
             this.myEvent.enabled = state;
+        }
+    }
+
+    export class DialogSprite extends DialogSpriteBase {
+        triggerSprites: Sprite[];
+        
+        distance: number;
+        stopDistance: number;
+
+        constructor(mySprite: Sprite, triggerSprites: Sprite[], dialog: DialogText,
+            distance: number, stopDistance: number
+        ) {
+            super(mySprite, dialog);
+            this.triggerSprites = triggerSprites;
+            
+            this.distance = distance;
+            this.stopDistance = stopDistance;
+        }
+
+        judge(): DialogSpriteState {
+            let state = DialogSpriteState.Neutral;
+            this.triggerSprites.forEach(s => {
+                if (state === DialogSpriteState.Run) return;
+                const dist = distance(this.mySprite.x, this.mySprite.y, s.x, s.y);
+                if (dist <= this.distance) {
+                    state = DialogSpriteState.Run;
+                } else if (dist >= this.stopDistance) {
+                    state = DialogSpriteState.Stopped;
+                }
+            });
+            // debug
+            //this.mySprite.sayText(`${state}`, 1000);
+            // end
+            return state;
         }
 
   }

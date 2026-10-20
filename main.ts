@@ -209,7 +209,15 @@ const introIntroduceFirework = new Dialoger.DialogText(
   [1500, 1500, 2000, 2100],
   [2200, 2200, 2600, 2600],
   [ColorPalette.Black, ColorPalette.Black, ColorPalette.Black, ColorPalette.Black]);
+const narratorIntroduce1970 = new Dialoger.DialogText(
+    ["在这个时代，", "知识青年响应国家号召，", "前往边远地区支援建设。", "我的外婆在这个时期前往了东北。"],
+    [1400, 2000, 2000, 2400],
+    [2000, 2800, 4000, 4000],
+    [ColorPalette.Black, ColorPalette.Black, ColorPalette.Black, ColorPalette.Black]);
 
+/*
+Introducer is not displayed in certain scenes
+*/
 const introSprite = sprites.create(Customized.images.fixedSpeaker, SpriteKind.Introducer);
 const introSpeaker = new Dialoger.DialogSprite(introSprite,
     [playerSprite],
@@ -543,23 +551,72 @@ function showPages(pageName: string) {
 
             break;
       case "scene1970": {
-
-      }
-        break;
+            if (settings.readNumber("scene1970int") === 0) {
+                showPages("scene1970int");
+            } else {
+                
+            }
+        }
+            break;
+        case "scene1970int": {
+            let managedCars: Sprite[] = [];
+            const intSceneEnde = () => {
+                managedCars.forEach(sprite => {
+                    sprites.destroy(sprite);
+                });
+                managedCars = [];
+                // TODO: Exiting this scene towards scene1970
+                settings.writeNumber("scene1970int", 1);
+                showPages("scene1970");
+            };
+            const addCarSprite: (() => Sprite) = () => {
+                const curr = sprites.create(sprites.vehicle.carBlueRight);
+                managedCars.push(curr);
+                return curr;
+            };
+            let lastSprite = addCarSprite();
+            const carControl = Equivalent.setInterval(() => {
+                // This is a kind of crowd...
+                for (let i = managedCars.length - 1; i >= 0; i--) {
+                    const sprite = managedCars[i];
+                    if (sprite.x > screen.width) {
+                        sprites.destroy(sprite);
+                        managedCars.splice(i, 1);
+                    }
+                }
+                if (managedCars.length < 6) {
+                    lastSprite = addCarSprite();
+                    lastSprite.vx = 20;
+                }
+            }, 1000);
+            const pureSpeaker = sprites.create(img`.`, SpriteKind.TextDisplayer);
+            const pureDialog = new Dialoger.DialogSpriteBase(pureSpeaker, narratorIntroduce1970);
+            pureDialog.isActive = true;
+            pureDialog.onDialogFinish = () => {
+                intSceneEnde();
+            };
+        }
+            break;
       default:
             crash();
     }
 }
 function init () {
     const forcedOverride = true;
+    const setDefaultFor = (key: string) => {
+        if (forcedOverride || !settings.exists(key)) {
+            settings.writeNumber(key, 0);
+        }
+    };
 
     settings.writeNumber("unlocked0", 1);
     if (!settings.exists("currentSel")) {
         settings.writeNumber("currentSel", 0);
     }
-    if (forcedOverride || !settings.exists("introFlags")) {
-        settings.writeNumber("introFlags", 0);
-    }
+    ["introFlags", "scene1970int"].forEach(i => {
+        setDefaultFor(i);
+    });
+
     showPages("init");
 }
 
