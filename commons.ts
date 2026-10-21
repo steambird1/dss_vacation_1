@@ -302,3 +302,74 @@ namespace Fx8Math {
 for (let i = 0; i < 90; i++) {
     Fx8Math.sinFx8[i] = Fx8(Fx8Math.sinTable[i]);
 }
+
+class Rectangle {
+  x1: number;
+  y1: number;
+  x2: number;
+  y2: number;
+
+  constructor(x1: number, y1: number, x2: number, y2: number) {
+    this.x1 = x1;
+    this.x2 = x2;
+    this.y1 = y1;
+    this.y2 = y2;
+  }
+
+  forEach(action: (x: number, y: number) => void) {
+    for (let i = this.y1; i <= this.y2; i++) {
+      for (let j = this.x1; j <= this.x2; j++) {
+        action(j, i);
+      }
+    }
+  }
+}
+
+namespace Customized {
+  // WARNING: Tiles are NOT verified.
+  export class CombinedTiles {
+    tensor: Image[];
+    width: number;
+    height: number;
+
+      constructor(tensor: Image[], width: number, height: number) {
+          this.tensor = tensor;
+          this.width = width;
+          this.height = height;
+      }
+
+      outputTo(xLeft: number, yTop: number) {
+          const xEnd = xLeft + this.width, yEnd = yTop + this.height;
+          let blockId = 0;
+          for (let y = yTop; y < yEnd; y++) {
+              for (let x = xLeft; x < xEnd; x++) {
+                  tiles.setTileAt(tiles.getTileLocation(x, y), this.tensor[blockId]);
+                  blockId++;
+              }
+          }
+      }
+}
+
+  export class ComplexTiles extends CombinedTiles {
+    wallAreas: Rectangle[];
+
+    constructor(tensor: Image[], width: number, height: number) {
+      super(tensor, width, height);
+    }
+
+    outputTo(xLeft: number, yTop: number) {
+      super.outputTo(xLeft, yTop);
+      const xEnd = xLeft + this.width, yEnd = yTop + this.height;
+      for (let y = yTop; y < yEnd; y++) {
+        for (let x = xLeft; x < xEnd; x++) {
+          tiles.setWallAt(tiles.getTileLocation(x, y), false);
+        }
+      }
+      this.wallAreas.forEach(wall => {
+        wall.forEach((x, y) => {
+          tiles.setWallAt(tiles.getTileLocation(x, y), true);
+        });
+      });
+    }
+  }
+}

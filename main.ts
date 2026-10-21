@@ -191,29 +191,6 @@ const currentMoving = new ColumnMover(playerSprite, 6, 24, 6);
 // (and waits for trigger)
 
 const emptySpeaker = new Dialoger.DialogText([], [], [], []);
-const speakerOfScenes: Dialoger.DialogText[] = [
-    new Dialoger.DialogText(
-        ["在那个时候...", "我们参加这样的盛大游行。", "很多学校都会参加。", "学校们会有自己的特色方阵。"],
-        [1500, 3000, 3000, 4000],
-        [1500, 1000, 1000, 9000],
-        [ColorPalette.Black, ColorPalette.Black, ColorPalette.Black, ColorPalette.Black]
-    )
-];
-
-// Special dialog for 1950 scene...
-// TODO: also consider a dialog for "after-that" (telling that there is a traffic control)
-const trafficRushText = new Dialoger.DialogText(["要走快点了。", "人太多的地方会有交通管制。"], [1200, 2200], [2000, 4000], [ColorPalette.Black]);
-const policeSpeaking = new Dialoger.DialogText(["前面人很多！", "要交通管制了！"], [1400, 1800], [2500, 2400], [ColorPalette.Black, ColorPalette.Black]);
-const introIntroduceFirework = new Dialoger.DialogText(
-  ["这时候，会有烟花表演。", "许多人都会来看。", "尽管当时还是单休，", "大家都会这样享受这个假期"],
-  [1500, 1500, 2000, 2100],
-  [2200, 2200, 2600, 2600],
-  [ColorPalette.Black, ColorPalette.Black, ColorPalette.Black, ColorPalette.Black]);
-const narratorIntroduce1970 = new Dialoger.DialogText(
-    ["在这个时代，", "知识青年响应国家号召，", "前往边远地区支援建设。", "我的外婆在这个时期前往了东北。"],
-    [1400, 2000, 2000, 2400],
-    [2000, 2800, 4000, 4000],
-    [ColorPalette.Black, ColorPalette.Black, ColorPalette.Black, ColorPalette.Black]);
 
 /*
 Introducer is not displayed in certain scenes
@@ -338,6 +315,24 @@ function showPages(pageName: string) {
             // TODO: Allow user move out of current tile map area (by enlarging the tilemap, maybe...)
             // Then add a paschal ovum - when the person leaves the area, the display disappears
 
+            const dialog = {
+                entry: new Dialoger.DialogText(
+                    ["在那个时候...", "我们参加这样的盛大游行。", "很多学校都会参加。", "学校们会有自己的特色方阵。"],
+                    [1500, 3000, 3000, 4000],
+                    [1500, 1000, 1000, 9000],
+                    [ColorPalette.Black, ColorPalette.Black, ColorPalette.Black, ColorPalette.Black]
+                ),
+                // Special dialog for 1950 scene...
+                // TODO: also consider a dialog for "after-that" (telling that there is a traffic control)
+                traffic: new Dialoger.DialogText(["要走快点了。", "人太多的地方会有交通管制。"], [1200, 2200], [2000, 4000], [ColorPalette.Black]),
+                trafficPolice: new Dialoger.DialogText(["前面人很多！", "要交通管制了！"], [1400, 1800], [2500, 2400], [ColorPalette.Black, ColorPalette.Black]),
+                firework: new Dialoger.DialogText(
+                    ["这时候，会有烟花表演。", "许多人都会来看。", "尽管当时还是单休，", "大家都会这样享受这个假期"],
+                    [1500, 1500, 2000, 2100],
+                    [2200, 2200, 2600, 2600],
+                    [ColorPalette.Black, ColorPalette.Black, ColorPalette.Black, ColorPalette.Black])
+            };
+
             sceneStatus.scene1950.firstDialogDone = false;
             sceneStatus.scene1950.requireRush = false;
             sceneStatus.scene1950.fireworkReady = false;
@@ -389,7 +384,7 @@ function showPages(pageName: string) {
 
                 const policeSprite = sprites.create(assets.image`policeFace`, SpriteKind.Police);
                 policeSprite.setPosition(27 * tileW, 3 * tileH);    // Don't place at the very top to display dialog!
-                const policeSpeaker = new Dialoger.DialogSprite(policeSprite, [playerSprite], policeSpeaking, 20, 60);
+                const policeSpeaker = new Dialoger.DialogSprite(policeSprite, [playerSprite], dialog.trafficPolice, 20, 60);
                 policeSpeaker.onDialog = (id) => false;
 
                 const currentCrowd: CombinedMotions.SimpleMover[] = [];   // current number
@@ -470,7 +465,7 @@ function showPages(pageName: string) {
 
                     if (policeBarrierLoc === 5) {
                         sceneStatus.scene1950.requireRush = true;
-                        introSpeaker.dialog = trafficRushText;
+                        introSpeaker.dialog = dialog.traffic;
                         introSprite.follow(playerSprite, 40);
                         policeSpeaker.onDialog = (id) => true;
                     }
@@ -489,7 +484,7 @@ function showPages(pageName: string) {
                     if (playerSprite.x > thresholdX && introSprite.x > thresholdX) {
                         sprites.destroy(furtherIndication);
                         sceneStatus.scene1950.fireworkReady = true;
-                        introSpeaker.dialog = introIntroduceFirework;
+                        introSpeaker.dialog = dialog.firework;
                         introSpeaker.onDialog = (id) => {
                           if (id === introSpeaker.dialog.length) {
                             // TODO: Ready for departing to the next scene...
@@ -532,14 +527,10 @@ function showPages(pageName: string) {
             playerSprite.setPosition(1 * tileW, 7.5 * tileH);
             introSprite.setPosition(5 * tileW, 7.5 * tileH);
             introSprite.setFlag(SpriteFlag.Invisible, false);
-            introSpeaker.dialog = speakerOfScenes[0];
-            introSpeaker.onDialog = (id) => {
-                if (sceneStatus.scene1950.firstDialogDone) {
-                    introSpeaker.dialog = emptySpeaker;
-                } else if (id == speakerOfScenes[0].content.length - 1) {
-                    readyFurther();
-                }
-                return true;
+            introSpeaker.dialog = dialog.entry;
+            introSpeaker.onDialogFinish = () => {
+                introSpeaker.dialog = emptySpeaker;
+                readyFurther();
             };
             tiles.setWallAt(tiles.getTileLocation(9, 7), true); // Leave allowed only after the dialog
             controller.moveSprite(playerSprite, 30, 30);
@@ -554,11 +545,54 @@ function showPages(pageName: string) {
             if (settings.readNumber("scene1970int") === 0) {
                 showPages("scene1970int");
             } else {
-                
+                // Painting info
+                // Note: scene requirement: 10 tiles at the front to assembly; exiting from particular gate
+                const paintings = {
+                    introWriting: {
+                    x: 4 * tileW,
+                    y: 16 * tileH
+                    },
+                    introBook: {
+                    x: 5 * tileW,
+                    y: 16 * tileH
+                    }
+                };
+
+                // Consider rearrange dialog variables like this
+                const dialogs = {
+                    writing: new Dialoger.DialogText(
+                    ["在这个年代，", "我们自己在学校里编写剧本，", "然后向村民们演出。"],
+                    [1300, 2200, 2100],
+                    [1900, 2900, 2600],
+                    [ColorPalette.Black, ColorPalette.Black, ColorPalette.Black]
+                    )
+                };
+
+                Customized.school.result.outputTo(0, 0);  // Set the background
+                introSprite.setPosition(paintings.introWriting.x, paintings.introWriting.y);
+                introSpeaker.dialog = dialogs.writing;
+
+                // TODO: Outside, some are training. Let paraders go again
+
+                const bookIndication = sprites.create(Customized.book.result);
+                bookIndication.setPosition(paintings.introBook.x, paintings.introBook.y);
+
+                deferredCleans.push(new EventLoader(() => {
+                    sprites.destroy(bookIndication);
+                }));
             }
         }
             break;
         case "scene1970int": {
+
+            const dialogs = {
+                narration: new Dialoger.DialogText(
+                    ["在这个时代，", "知识青年响应国家号召，", "前往边远地区支援建设。", "我的外婆在这个时期前往了东北。"],
+                    [1400, 2000, 2000, 2400],
+                    [2000, 2800, 4000, 4000],
+                    [ColorPalette.Black, ColorPalette.Black, ColorPalette.Black, ColorPalette.Black])
+            };
+
             let managedCars: Sprite[] = [];
             const intSceneEnde = () => {
                 managedCars.forEach(sprite => {
@@ -590,7 +624,7 @@ function showPages(pageName: string) {
                 }
             }, 1000);
             const pureSpeaker = sprites.create(img`.`, SpriteKind.TextDisplayer);
-            const pureDialog = new Dialoger.DialogSpriteBase(pureSpeaker, narratorIntroduce1970);
+            const pureDialog = new Dialoger.DialogSpriteBase(pureSpeaker, dialogs.narration);
             pureDialog.isActive = true;
             pureDialog.onDialogFinish = () => {
                 intSceneEnde();
