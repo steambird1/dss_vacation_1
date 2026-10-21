@@ -4,5 +4,18 @@ namespace Customized {
     Prompts will be reserved here as well. Currently unhandled stuff will be left blank.
     */
     
+    /*
+    请生成一个乡下学校的教室，宽 10 tile，高 8 tile。
 
+    - 图中不包含人物；
+    - 应当合理复用 tiles；
+    - 教室外面在下雪（通过窗户外的景象合理体现）。
+    */
+    export namespace school {
+
+    }
+
+    /*
+    
+    */
 }
