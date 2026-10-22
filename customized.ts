@@ -1,33 +1,9 @@
 // Something that can be reused
 namespace Customized {
 
-    // WARNING: Tiles are NOT verified.
-    export class CombinedTiles {
-        tensor: Image[]
-        width: number
-        height: number
-
-        constructor(tensor: Image[], width: number, height: number) {
-            this.tensor = tensor;
-            this.width = width;
-            this.height = height;
-        }
-
-        outputTo(xLeft: number, yTop: number) {
-            const xEnd = xLeft + this.width, yEnd = yTop + this.height;
-            let blockId = 0;
-            for (let y = yTop; y < yEnd; y++) {
-                for (let x = xLeft; x < xEnd; x++) {
-                    tiles.setTileAt(tiles.getTileLocation(x, y), this.tensor[blockId]);
-                    blockId++;
-                }
-            }
-        }
-    }
-
   export namespace images {
 
-    export const gateImage: Image = assets.image`normalDoor`;
+    export const gateImage: Image = img`.`;
 
         export const fixedSpeaker = img`
     . f f f . f f f f . f f f .
@@ -48,8 +24,7 @@ namespace Customized {
     . . . . f f . . f f . . . .
 `;
 
-      // TODO: Combined tiles of houses (THIS IS NOT USED RIGHT AWAY !!!)
-      // TODO: The detailed use is the modern city in 1950s and other scenes !
+        // TODO: Combined tiles of houses
         const houseTiles = new CombinedTiles(
             [
 img`. . . . . . . . . . . . . . . .
