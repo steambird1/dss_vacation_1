@@ -3,14 +3,6 @@ These are TODO placeholders!
 */
 
 namespace Customized {
-  /*
-  Expect a school classroom (prompt written)
-
-  Modification needed: 教室上方增加一扇门。
-  */
-  export namespace school {
-    export const result = new CombinedTiles([], 0, 0);
-  }
 
   /*
   请生成一本书的图像（16 * 16 像素）。
