@@ -5,13 +5,6 @@ These are TODO placeholders!
 namespace Customized {
 
   /*
-  请生成一本书的图像（16 * 16 像素）。
-  */
-  export namespace book {
-    export const result = img`.`;
-  }
-
-  /*
   请生成一个东北风格的村庄，天气下雪（**不需要绘制落下的雪花，只需要绘制堆积的雪花**）。
   在画面中间不要绘制房屋，而是绘制一个 4 tiles * 3 tiles 的舞台。
 

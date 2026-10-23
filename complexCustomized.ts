@@ -516,7 +516,7 @@ namespace Customized {
       e e c d e e e e e e e e d c e e
       `;
 
-      export const result = new CombinedTiles([
+      const result = new CombinedTiles([
         tile1, tile1, tile1, tile1, tile1, tile1, tile1, tile1, tile1, tile1,
         tile2, tile3, tile4, tile2, tile3, tile5, tile6, tile7, tile7, tile7,
         tile8, tile9, tile10, tile8, tile9, tile11, tile12, tile13, tile14, tile7,
@@ -526,8 +526,34 @@ namespace Customized {
         tile23, tile24, tile23, tile24, tile23, tile24, tile23, tile24, tile23, tile23,
         tile23, tile23, tile23, tile23, tile23, tile23, tile23, tile23, tile23, tile23,
       ], 10, 8);
-    }
 
+      export const tilemap = result.outputTilemap();
+    }
+    
+    /*
+  请生成一本书的图像（16 * 16 像素）。
+  */
+  export namespace book {
+      export const result = img`
+  . . . . . . . . . . . . . . . .
+  . . . . . . . . . . . . . . . .
+  . . f f f f f f f f f f . . . .
+  . . f e e e e e e e e f 1 d . .
+  . . 5 e e e e e e e e f 1 d . .
+  . . f e e 5 5 5 5 e e f 1 d . .
+  . . f e e 5 e e 5 e e f 1 d . .
+  . . f e e 5 e e 5 e e f 1 d . .
+  . . f e e 5 5 5 5 e e f 1 d . .
+  . . 5 e e e e e e e e f 1 d . .
+  . . f e e e e e e e e f 1 d . .
+  . . f e e e e e e e e f 1 d . .
+  . . f f f f 5 f f f f f . . . .
+  . . . . . . 5 . . . . . . . . .
+  . . . . . . 5 . . . . . . . . .
+  . . . . . . . . . . . . . . . .
+  `;
+    }
+  
     /*
 
     */

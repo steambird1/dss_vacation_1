@@ -541,20 +541,23 @@ function showPages(pageName: string) {
         }
 
             break;
-      case "scene1970": {
-            if (settings.readNumber("scene1970int") === 0) {
-                showPages("scene1970int");
-            } else {
-                // Painting info
+        case "scene1970main": {
+            // Painting info
                 // Note: scene requirement: 10 tiles at the front to assembly; exiting from particular gate
+                // These are TEMPORARY values!
                 const paintings = {
                     introWriting: {
-                    x: 4 * tileW,
-                    y: 16 * tileH
+                        x: 4 * tileW,
+                        y: 16 * tileH
                     },
                     introBook: {
-                    x: 5 * tileW,
-                    y: 16 * tileH
+                        x: 5 * tileW,
+                        y: 16 * tileH
+                    },
+                    gateRange: new Rectangle(4 * tileW, 6 * tileH, 7 * tileW, 2 * tileH),
+                    gateIndication: {   // Must be adjusted
+                        x: 5 * tileW,
+                        y: 2 * tileH
                     }
                 };
 
@@ -568,11 +571,24 @@ function showPages(pageName: string) {
                     )
                 };
 
-                Customized.school.result.outputTo(0, 0);  // Set the background
+                tiles.setTilemap(Customized.school.tilemap);
                 introSprite.setPosition(paintings.introWriting.x, paintings.introWriting.y);
                 introSpeaker.dialog = dialogs.writing;
 
+                introSpeaker.onDialogFinish = () => {
+                    const exitHint = sprites.create(assets.image`moveRightIndicator`.rotated(-90), SpriteKind.Indicator);
+                    introSpeaker.dialog = emptySpeaker;
+                    eventAHandler = () => {
+                        sprites.destroy(exitHint);
+                        tiles.setCurrentTilemap(emptyTilemap);
+                        Equivalent.setTimeout(() => {
+                            showPages("scene1970outside");
+                        }, 1000);
+                    }
+                };
+
                 // TODO: Outside, some are training. Let paraders go again
+                // Instead of direct connection of scenes, load a "scene change" when exiting from door later
 
                 const bookIndication = sprites.create(Customized.book.result);
                 bookIndication.setPosition(paintings.introBook.x, paintings.introBook.y);
@@ -580,6 +596,17 @@ function showPages(pageName: string) {
                 deferredCleans.push(new EventLoader(() => {
                     sprites.destroy(bookIndication);
                 }));
+        }
+            break;
+        case "scene1970outside": {
+
+        }
+            break;
+      case "scene1970": {
+            if (settings.readNumber("scene1970int") === 0) {
+                showPages("scene1970int");
+            } else {
+                showPages("scene1970main");
             }
         }
             break;

@@ -348,6 +348,26 @@ namespace Customized {
               }
           }
       }
+
+    private uniqueTensors(): { uniques: Image[], mapping: Buffer } {
+        const uniqueTensors: Image[] = [];
+          const tmpBuffer = Buffer.create(this.width * this.height);
+          for (let i = 0; i < this.tensor.length; i++) {
+              if (uniqueTensors.indexOf(this.tensor[i]) === -1) {
+                  uniqueTensors.push(this.tensor[i]);
+                  tmpBuffer.setUint8(i, uniqueTensors.length - 1);
+              }
+        }
+        return { uniques: uniqueTensors, mapping: tmpBuffer };
+      }
+
+      outputTilemap(): tiles.TileMapData {
+          const result = this.uniqueTensors();  // Direct unpack not supported
+
+          return tiles.createTilemap(
+              result.mapping, image.create(this.width, this.height), result.uniques, TileScale.Sixteen
+          );
+      }
 }
 
   export class ComplexTiles extends CombinedTiles {
@@ -370,6 +390,16 @@ namespace Customized {
           tiles.setWallAt(tiles.getTileLocation(x, y), true);
         });
       });
-    }
+      }
+      
+      outputTilemap(): tiles.TileMapData {
+          const tilemap = super.outputTilemap();
+          this.wallAreas.forEach(wall => {
+              wall.forEach((x, y) => {
+                  tilemap.setWall(x, y, true);
+              });
+          });
+          return tilemap;
+      }
   }
 }
