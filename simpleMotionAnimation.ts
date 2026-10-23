@@ -60,6 +60,43 @@ namespace CombinedMotions {
         }
     }
 
+    export enum AnimationDirection {
+        Up = 0, Down = 1, Left = 2, Right = 3
+    }
+
+    const framePredicates = [
+        characterAnimations.rule(Predicate.MovingUp),
+        characterAnimations.rule(Predicate.MovingDown),
+        characterAnimations.rule(Predicate.MovingLeft),
+        characterAnimations.rule(Predicate.MovingRight)
+    ];
+    const faceSinglePredicates = [
+        Predicate.FacingUp,
+        Predicate.FacingDown,
+        Predicate.FacingLeft,
+        Predicate.FacingRight
+    ];
+
+    export class AnimatedMover {
+        sprite: Sprite;
+
+        constructor(sprite: Sprite) {
+            this.sprite = sprite;
+        }
+
+        loadAnimation(direction: AnimationDirection, frames: Image[], interval: number = 500) {
+            characterAnimations.loopFrames(this.sprite,
+                frames,
+                interval,
+            framePredicates[direction]);
+            characterAnimations.loopFrames(this.sprite,
+                [frames[0]],
+                interval,
+                characterAnimations.rule(faceSinglePredicates[direction], 
+                Predicate.NotMoving));
+        }
+    }
+
     export function load() {
         reload();
         for (let i = 0; i < buttonReferences.length; i++) {

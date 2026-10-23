@@ -246,6 +246,14 @@ function showIntroduction(id: number, content: string, subtitle: string) {
     }
 }
 
+function transferToPage(pageName: string, sleep: number = 1000) {
+    tiles.setCurrentTilemap(emptyTilemap);
+    scene.setBackgroundColor(ColorPalette.Black);
+    Equivalent.setTimeout(() => {
+        showPages(pageName);
+    }, sleep);
+}
+
 function showPages(pageName: string) {
     deferredCleans.run();
     deferredCleans.eventStack = [[]];
@@ -580,16 +588,12 @@ function showPages(pageName: string) {
                     introSpeaker.dialog = emptySpeaker;
                     eventAHandler = () => {
                         sprites.destroy(exitHint);
-                        tiles.setCurrentTilemap(emptyTilemap);
-                        Equivalent.setTimeout(() => {
-                            showPages("scene1970outside");
-                        }, 1000);
+                        transferToPage("scene1970outside");
                     }
                 };
 
-                // TODO: Outside, some are training. Let paraders go again
-                // Instead of direct connection of scenes, load a "scene change" when exiting from door later
-
+                // TODO: Consider loading outside scenes by rendering some characters in the window area
+            
                 const bookIndication = sprites.create(Customized.book.result);
                 bookIndication.setPosition(paintings.introBook.x, paintings.introBook.y);
 
@@ -600,6 +604,14 @@ function showPages(pageName: string) {
             break;
         case "scene1970outside": {
 
+            const paintings = {
+                performerArea: new Rectangle(3.5 * tileW, 2.5 * tileH, 6.5 * tileW, 2.5 * tileH)
+            };
+
+            tiles.setTilemap(Customized.village.tilemap);
+
+            // Generate random performer
+            
         }
             break;
       case "scene1970": {

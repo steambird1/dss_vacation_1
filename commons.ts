@@ -322,7 +322,8 @@ class Rectangle {
         action(j, i);
       }
     }
-  }
+    }
+
 }
 
 namespace Customized {
@@ -349,7 +350,7 @@ namespace Customized {
           }
       }
 
-    private uniqueTensors(): { uniques: Image[], mapping: Buffer } {
+    protected uniqueTensors(): { uniques: Image[], mapping: Buffer } {
         const uniqueTensors: Image[] = [];
           const tmpBuffer = Buffer.create(this.width * this.height);
           for (let i = 0; i < this.tensor.length; i++) {
@@ -393,13 +394,14 @@ namespace Customized {
       }
       
       outputTilemap(): tiles.TileMapData {
-          const tilemap = super.outputTilemap();
+          const result = this.uniqueTensors();  // Direct unpack not supported
+          const wallImage = image.create(this.width, this.height);
           this.wallAreas.forEach(wall => {
-              wall.forEach((x, y) => {
-                  tilemap.setWall(x, y, true);
-              });
+              wallImage.fillRect(wall.x1, wall.y1, wall.x2 - wall.x1 + 1, wall.y2 - wall.y1 + 1, 1);
           });
-          return tilemap;
+          return tiles.createTilemap(
+              result.mapping, wallImage, result.uniques, TileScale.Sixteen
+          );
       }
   }
 }

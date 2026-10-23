@@ -4,14 +4,17 @@ namespace CombinedMotions {
     function emptyFunction() {}
 
     export class Mover extends SimpleMover {
+        animationManager: AnimatedMover;
         
-        moveAnimations: Image[][];
-
         constructor(sprite: Sprite,
             moveAnimations: Image[][],
-            registerScale: number = 0) {
+            registerScale: number = 0,
+            interval: number = 500) {
             super(sprite, -1);
-            this.moveAnimations = moveAnimations;
+            this.animationManager = new AnimatedMover(this.sprite);
+            for (let i = 0; i < 4; i++) {
+                this.animationManager.loadAnimation(i, moveAnimations[i], interval);
+            }
             this.pressEvent = [];
             this.registerScale = registerScale;
             this.releaseEvent = [];
@@ -19,29 +22,6 @@ namespace CombinedMotions {
         }
 
         register(registerScale: number) {
-            const framePredicates = [
-                characterAnimations.rule(Predicate.MovingUp),
-                characterAnimations.rule(Predicate.MovingDown),
-                characterAnimations.rule(Predicate.MovingLeft),
-                characterAnimations.rule(Predicate.MovingRight)
-            ];
-            const faceSinglePredicates = [
-                Predicate.FacingUp,
-                Predicate.FacingDown,
-                Predicate.FacingLeft,
-                Predicate.FacingRight
-            ];
-            for (let i = 0; i < framePredicates.length; i++) {
-                characterAnimations.loopFrames(this.sprite,
-                    this.moveAnimations[i],
-                    500,
-                    framePredicates[i]);
-                characterAnimations.loopFrames(this.sprite,
-                    [this.moveAnimations[i][0]],
-                    500,
-                    characterAnimations.rule(faceSinglePredicates[i], 
-                    Predicate.NotMoving));
-            }
             super.register(registerScale);
         }
     }
