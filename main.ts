@@ -573,10 +573,10 @@ function showPages(pageName: string) {
                         x: 5 * tileW,
                         y: 16 * tileH
                     },
-                    gateRange: new Rectangle(4 * tileW, 6 * tileH, 7 * tileW, 2 * tileH),
+                    gateRange: new Rectangle(8 * tileW, 5 * tileH, 9 * tileW, 5 * tileH),
                     gateIndication: {   // Must be adjusted
-                        x: 5 * tileW,
-                        y: 2 * tileH
+                        x: 8.5 * tileW,
+                        y: 5.5 * tileH
                     }
                 };
 
@@ -620,10 +620,18 @@ function showPages(pageName: string) {
             };
 
             // Not ready right now, so commented to ensure compiler to work normally
-            // tiles.setTilemap(Customized.village.tilemap);
+            tiles.setTilemap(Customized.village.tilemap);
 
             // Generate random performer
-
+            const numberOfPerformer = 5;
+            for (let i = 0; i < numberOfPerformer; i++) {
+                const performer = CombinedMotions.builtins.villager3(SpriteKind.ParadeWalker, -1);
+                const initLocation = paintings.performerArea.pickRandom(2);
+                performer.sprite.setPosition(initLocation.x, initLocation.y);
+                
+                // TODO: To show that they are performing sth, 
+                // let them move in a small area (but CAN'T PASS THROUGH ANOTHER)
+            }
         }
             break;
       case "scene1970": {

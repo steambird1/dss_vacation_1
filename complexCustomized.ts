@@ -931,6 +931,7 @@ const result = new CombinedTiles([
     export const tilemap = result.outputTilemap();
   }
 
+  // Teleport gate
   export namespace teleportGate {
     const result1 = img`
 . . . 5 . . . . . . . . . . . .
@@ -950,23 +951,23 @@ const result = new CombinedTiles([
 . . . . . c c c c c c . . . . .
 . . . . . . . . . . . . 5 . . .
 `;
-    const result2 = img`
+  const result2 = img`
+. . . . . . . . 5 . . . . . . .
 . . . 5 . . . . . . . . . . . .
-. . . . . c c c c c c . . . . .
-. . . . c c a a a a c c . . . .
-. . . c a a 8 8 1 8 a a c . . .
-. . c a 8 8 6 6 6 1 8 8 a c . .
-9 c c a 8 6 a a a a 1 8 a c c .
-. c a 8 6 a a 9 9 a a 1 8 a c .
-. c a 8 6 a 9 1 1 9 a 6 8 a c .
-. c a 8 6 a 9 1 1 9 a 6 8 a c .
-. c a 8 9 a a 9 9 a a 6 8 a c .
-. c c a 8 9 a a a a 6 8 a c c 9
-. . c a 8 8 9 6 6 6 8 8 a c . .
-. . . c a a 8 9 8 8 a a c . . .
-. . . . c c a a a a c c . . . .
-. . . . . c c c c c c . . . . .
+. . . . . c c c c c c . . . 9 .
+. . . c c b b b b b b c c . . .
+. . c c b b 9 9 9 9 9 b c c . .
+. . c b 9 9 a a a a 9 9 b c . .
+9 c b 9 9 a 1 1 1 1 a 9 9 b c .
+. c b 9 a 1 1 1 1 1 1 a 9 b c .
+. c b 9 a 1 1 1 1 1 1 a 9 b c .
+. c b 9 9 a 1 1 1 1 a 9 9 b c 9
+. . c b 9 9 a a a a 9 9 b c . .
+. . c c b a a 9 9 9 b b c c . .
+. . . c c b b a a b b c c . . .
+. 9 . . . c c c c c c . . . . .
 . . . . . . . . . . . . 5 . . .
+. . . . . . . 5 . . . . . . . .
 `;
     export const animation = new TileAnimation.Animation(
       [result1, result2], 500

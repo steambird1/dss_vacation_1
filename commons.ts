@@ -324,6 +324,18 @@ class Rectangle {
     }
     }
 
+    pickRandom(precision: number = 1): { x: number, y: number } {
+
+        const power = Math.pow(10, precision);
+        const randomFloat = () => Math.floor(Math.random() * power) / power;
+
+        const xRange = this.x2 - this.x1 + 1;
+        const yRange = this.y2 - this.y1 + 1;
+        const xRandom = this.x1 + randomFloat() * xRange;
+        const yRandom = this.y1 + randomFloat() * yRange;
+        return { x: xRandom, y: yRandom };
+    }
+
 }
 
 namespace Customized {
