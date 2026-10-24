@@ -554,7 +554,380 @@ namespace Customized {
   `;
     }
   
-    /*
+    // Size: 10 * 8 tiles
+  /*
+  生成一片山脉（部分山顶有积雪），底部（大概保留 3 tiles 的空间）有一条土路。时间为白天，需要通过天空体现。
 
-    */
+  为节省 tiles，山峰可以做成相似或相同，且尽可能保证表达相似内容的多个 tiles（整张图会被划分为若干 16*16 像素的 tile 网格）相同。
+  */
+  export namespace villagePath {
+    // tile1: used 20 times
+
+const tile1 = img`
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+`;
+
+// tile2: used 3 times
+
+const tile2 = img`
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 c
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 1
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 c 1
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 1 1
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 1 1
+9 9 9 9 9 9 9 9 9 9 9 9 9 c 1 1
+`;
+
+// tile3: used 3 times
+
+const tile3 = img`
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+1 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+1 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+1 c 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+1 1 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+1 1 c 9 9 9 9 9 9 9 9 9 9 9 9 9
+1 1 1 9 9 9 9 9 9 9 9 9 9 9 9 9
+1 1 1 9 9 9 9 9 9 9 9 9 9 9 9 9
+1 1 1 c 9 9 9 9 9 9 9 9 9 9 9 9
+`;
+
+// tile4: used 2 times
+
+const tile4 = img`
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 c
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 c
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 c c
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 c c
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 c c
+9 9 9 9 9 9 9 9 9 9 9 9 9 c c c
+`;
+
+// tile5: used 2 times
+
+const tile5 = img`
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+c 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+c 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+c c 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+c c 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+c c c 9 9 9 9 9 9 9 9 9 9 9 9 9
+c c c 9 9 9 9 9 9 9 9 9 9 9 9 9
+c c c 9 9 9 9 9 9 9 9 9 9 9 9 9
+c c c c 9 9 9 9 9 9 9 9 9 9 9 9
+`;
+
+// tile6: used 3 times
+
+const tile6 = img`
+9 9 9 9 9 9 9 9 9 9 9 9 9 1 1 1
+9 9 9 9 9 9 9 9 9 9 9 9 c c c c
+9 9 9 9 9 9 9 9 9 9 9 9 c c c c
+9 9 9 9 9 9 9 9 9 9 9 9 c c c c
+9 9 9 9 9 9 9 9 9 9 9 c c c c c
+9 9 9 9 9 9 9 9 9 9 9 c c c c c
+9 9 9 9 9 9 9 9 9 9 c c c c c c
+9 9 9 9 9 9 9 9 9 9 c c c c c c
+9 9 9 9 9 9 9 9 9 9 c c c c c c
+9 9 9 9 9 9 9 9 9 c c c c c c c
+9 9 9 9 9 9 9 9 9 c c c c c c c
+9 9 9 9 9 9 9 9 c c c c c c c c
+9 9 9 9 9 9 9 9 c c c c c c c c
+9 9 9 9 9 9 9 9 c c c c c c c c
+9 9 9 9 9 9 9 c c c c c c c c c
+9 9 9 9 9 9 9 c c c c c c c c c
+`;
+
+// tile7: used 2 times
+
+const tile7 = img`
+1 1 1 1 9 9 9 9 9 9 9 9 9 9 9 9
+c c c c c 9 9 9 9 9 9 9 9 9 9 9
+c c c c c 9 9 9 9 9 9 9 9 9 9 9
+c c c c c 9 9 9 9 9 9 9 9 9 9 9
+c c c c c c 9 9 9 9 9 9 9 9 9 9
+c c c c c c 9 9 9 9 9 9 9 9 9 9
+c c c c c c c 9 9 9 9 9 9 9 9 9
+c c c c c c c 9 9 9 9 9 9 9 9 9
+c c c c c c c 9 9 9 9 9 9 9 9 9
+c c c c c c c c 9 9 9 9 9 9 9 9
+c c c c c c c c 9 9 9 9 9 9 9 9
+c c c c c c c c c 9 9 9 9 9 9 9
+c c c c c c c c c 9 9 9 9 9 9 9
+c c c c c c c c c 9 9 9 9 9 9 9
+c c c c c c c c c c 9 9 9 9 b b
+c c c c c c c c c c 9 9 9 9 9 9
+`;
+
+// tile8: used 2 times
+
+const tile8 = img`
+9 9 9 9 9 9 9 9 9 9 9 9 9 c c c
+9 9 9 9 9 9 9 9 9 9 9 9 c c c c
+9 9 9 9 9 9 9 9 9 9 9 9 c c c c
+9 9 9 9 9 9 9 9 9 9 9 9 c c c c
+9 9 9 9 9 9 9 9 9 9 9 c c c c c
+9 9 9 9 9 9 9 9 9 9 9 c c c c c
+9 9 9 9 9 9 9 9 9 9 c c c c c c
+9 9 9 9 9 9 9 9 9 9 c c c c c c
+9 9 9 9 9 9 9 9 9 9 c c c c c c
+9 9 9 9 9 9 9 9 9 c c c c c c c
+9 9 9 9 9 9 9 9 9 c c c c c c c
+9 9 9 9 9 9 9 9 c c c c c c c c
+b 9 9 9 9 9 9 9 c c c c c c c c
+9 9 9 9 9 9 9 9 c c c c c c c c
+b b b 9 9 9 9 c c c c c c c c c
+9 9 9 9 9 9 9 c c c c c c c c c
+`;
+
+// tile9: used 2 times
+
+const tile9 = img`
+c c c c 9 9 9 9 9 9 9 9 9 9 9 9
+c c c c c 9 9 9 9 9 9 9 9 9 9 9
+c c c c c 9 9 9 9 9 9 9 9 9 9 9
+c c c c c 9 9 9 9 9 9 9 9 9 9 9
+c c c c c c 9 9 9 9 9 9 9 9 9 9
+c c c c c c 9 9 9 9 9 9 9 9 9 9
+c c c c c c c 9 9 9 9 9 9 9 9 9
+c c c c c c c 9 9 9 9 9 9 9 9 9
+c c c c c c c 9 9 9 9 9 9 9 9 9
+c c c c c c c c 9 9 9 9 9 9 9 9
+c c c c c c c c 9 9 9 9 9 9 9 9
+c c c c c c c c c 9 9 9 9 9 9 9
+c c c c c c c c c 9 9 9 9 9 9 9
+c c c c c c c c c 9 9 9 9 9 9 9
+c c c c c c c c c c 9 9 9 9 9 9
+c c c c c c c c c c 9 9 9 9 9 9
+`;
+
+// tile10: used 1 time
+
+const tile10 = img`
+1 1 1 1 9 9 9 9 9 9 9 9 9 9 9 9
+c c c c 9 9 9 9 9 9 9 9 9 9 9 9
+c c c c c 9 9 9 9 9 9 9 9 9 9 9
+c c c c c 9 9 9 9 9 9 9 9 9 9 9
+c c c c c c 9 9 9 9 9 9 9 9 9 9
+c c c c c c 9 9 9 9 9 9 9 9 9 9
+c c c c c c 9 9 9 9 9 9 9 9 9 9
+c c c c c c c 9 9 9 9 9 9 9 9 9
+c c c c c c c 9 9 9 9 9 9 9 9 9
+c c c c c c c 9 9 9 9 9 9 9 9 9
+c c c c c c c c 9 9 9 9 9 9 9 9
+c c c c c c c c 9 9 9 9 9 9 9 9
+c c c c c c c c c 9 9 9 9 9 9 9
+c c c c c c c c c 9 9 9 9 9 9 9
+c c c c c c c c c 9 9 9 9 9 9 9
+c c c c c c c c c c 9 9 9 9 9 9
+`;
+
+// tile11: used 3 times
+
+const tile11 = img`
+9 9 9 9 9 9 c c c c c c c c c c
+9 9 9 9 9 9 c c c c c c c c c c
+9 9 9 9 9 9 c c c c c c c c c c
+9 9 9 9 9 c c c c c c c c c c c
+9 9 9 9 9 c c c c c c c c c c c
+9 9 9 9 c c c c c c c c c c c c
+9 9 9 9 c c c c c c c c c c c c
+9 9 9 9 c c c c c c c c c c c c
+9 9 9 c c c c c c c c c c c c c
+9 9 9 c c c c c c c c c c c c c
+9 9 c c c c c c c c c c c c c c
+9 9 c c c c c c c c c c c c c c
+9 9 c c c c c c c c c c c c c c
+9 c c c c c c c c c c c c c c c
+9 c c c c c c c c c c c c c c c
+c c c c c c c c c c c c c c c c
+`;
+
+// tile12: used 2 times
+
+const tile12 = img`
+c c c c c c c c c c c 9 9 b b b
+c c c c c c c c c c c 9 9 9 9 9
+c c c c c c c c c c c b b b b b
+c c c c c c c c c c c c 9 9 9 9
+c c c c c c c c c c c c b b b b
+c c c c c c c c c c c c c 9 9 9
+c c c c c c c c c c c c c b b b
+c c c c c c c c c c c c c 9 9 9
+c c c c c c c c c c c c c c b b
+c c c c c c c c c c c c c c 9 9
+c c c c c c c c c c c c c c c b
+c c c c c c c c c c c c c c c 9
+c c c c c c c c c c c c c c c b
+c c c c c c c c c c c c c c c c
+c c c c c c c c c c c c c c c c
+c c c c c c c c c c c c c c c c
+`;
+
+// tile13: used 2 times
+
+const tile13 = img`
+b b b b 9 9 c c c c c c c c c c
+9 9 9 9 9 9 c c c c c c c c c c
+b b b b b b c c c c c c c c c c
+9 9 9 9 9 c c c c c c c c c c c
+b b b b b c c c c c c c c c c c
+9 9 9 9 c c c c c c c c c c c c
+b b b b c c c c c c c c c c c c
+9 9 9 9 c c c c c c c c c c c c
+b b b c c c c c c c c c c c c c
+9 9 9 c c c c c c c c c c c c c
+b b c c c c c c c c c c c c c c
+9 9 c c c c c c c c c c c c c c
+b b c c c c c c c c c c c c c c
+9 c c c c c c c c c c c c c c c
+b c c c c c c c c c c c c c c c
+c c c c c c c c c c c c c c c c
+`;
+
+// tile14: used 2 times
+
+const tile14 = img`
+c c c c c c c c c c c 9 9 9 9 9
+c c c c c c c c c c c 9 9 9 9 9
+c c c c c c c c c c c 9 9 9 9 9
+c c c c c c c c c c c c 9 9 9 9
+c c c c c c c c c c c c 9 9 9 9
+c c c c c c c c c c c c c 9 9 9
+c c c c c c c c c c c c c 9 9 9
+c c c c c c c c c c c c c 9 9 9
+c c c c c c c c c c c c c c 9 9
+c c c c c c c c c c c c c c 9 9
+c c c c c c c c c c c c c c c 9
+c c c c c c c c c c c c c c c 9
+c c c c c c c c c c c c c c c 9
+c c c c c c c c c c c c c c c c
+c c c c c c c c c c c c c c c c
+c c c c c c c c c c c c c c c c
+`;
+
+// tile15: used 1 time
+
+const tile15 = img`
+c c c c c c c c c c 9 9 9 9 9 9
+c c c c c c c c c c 9 9 9 9 9 9
+c c c c c c c c c c c 9 9 9 9 9
+c c c c c c c c c c c 9 9 9 9 9
+c c c c c c c c c c c c 9 9 9 9
+c c c c c c c c c c c c 9 9 9 9
+c c c c c c c c c c c c 9 9 9 9
+c c c c c c c c c c c c c 9 9 9
+c c c c c c c c c c c c c 9 9 9
+c c c c c c c c c c c c c 9 9 9
+c c c c c c c c c c c c c c 9 9
+c c c c c c c c c c c c c c 9 9
+c c c c c c c c c c c c c c c 9
+c c c c c c c c c c c c c c c 9
+c c c c c c c c c c c c c c c 9
+c c c c c c c c c c c c c c c c
+`;
+
+// tile16: used 20 times
+
+const tile16 = img`
+7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7
+7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7
+7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7
+7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7
+7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7
+7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7
+7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7
+7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7
+7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7
+7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7
+7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7
+7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7
+7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7
+7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7
+7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7
+7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7
+`;
+
+// tile17: used 10 times
+
+const tile17 = img`
+e e e e e e e e e e e e e e e e
+d d d d d d d d d d d d d d d d
+d d d d d d d d d d d d d d d d
+d d d d d d d d d d d d d d d d
+d d d d d d d d d d d d d d d d
+d d d d d d d d d d d d d d d d
+d d d d d d d d d d d d d d d d
+d d d d d d d d d d d d d d d d
+d d d d d d d d e d d d d d d d
+d d d d d d d d d d d d d d d d
+d d d d d d d d d d d d d d d d
+d d d d d d d d d d d d d d d d
+d d d d d d d d d d d d d d d d
+d d d d d d d d d d d d d d d d
+d d d d d d d d d d d d d d d d
+e e e e e e e e e e e e e e e e
+`;
+
+const result = new CombinedTiles([
+  tile1, tile1, tile1, tile1, tile1, tile1, tile1, tile1, tile1, tile1,
+  tile1, tile1, tile1, tile1, tile1, tile1, tile1, tile1, tile1, tile1,
+  tile2, tile3, tile4, tile5, tile2, tile3, tile4, tile5, tile2, tile3,
+  tile6, tile7, tile8, tile9, tile6, tile7, tile8, tile9, tile6, tile10,
+  tile11, tile12, tile13, tile14, tile11, tile12, tile13, tile14, tile11, tile15,
+  tile16, tile16, tile16, tile16, tile16, tile16, tile16, tile16, tile16, tile16,
+  tile17, tile17, tile17, tile17, tile17, tile17, tile17, tile17, tile17, tile17,
+  tile16, tile16, tile16, tile16, tile16, tile16, tile16, tile16, tile16, tile16,
+], 10, 8);
+    export const tilemap = result.outputTilemap();
+  }
 }

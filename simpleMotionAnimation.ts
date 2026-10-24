@@ -6,6 +6,7 @@ namespace CombinedMotions {
         onRelease: EventLoaders<EventLoader>
     };
     export let buttonEvents: SingleButtonEvent[] = [];
+    let followerEvents: EventLoaders<EventLoader> = new EventLoaders<EventLoader>();
 
     export class SimpleMover {
         sprite: Sprite;
@@ -97,6 +98,41 @@ namespace CombinedMotions {
         }
     }
 
+    export class RestrictedFollower {
+        sprite: Sprite;
+        minDistance: number;
+        currentFollowing: Sprite;
+        myEvent: EventLoader;
+        speed: number;
+        turnRate: number;
+
+        constructor(sprite: Sprite, following: Sprite, minDistance: number, speed: number = 40, turnRate: number = 100) {
+            this.currentFollowing = following;
+            this.sprite = sprite;
+            this.minDistance = minDistance;
+            this.currentFollowing = following;
+            this.speed = speed;
+            this.turnRate = turnRate;
+            this.myEvent = new EventLoader(() => {
+                if (distance(this.sprite.x, this.sprite.y, this.currentFollowing.x, this.currentFollowing.y) < this.minDistance) {
+                    this.sprite.unfollow();
+                } else {
+                    this.sprite.follow(this.currentFollowing, this.speed, this.turnRate);
+                }
+            }, false);
+            followerEvents.push(this.myEvent);
+        }
+
+        follow() {
+            this.myEvent.enabled = true;
+        }
+
+        unfollow() {
+            this.sprite.unfollow();
+            this.myEvent.enabled = false;
+        }
+    }
+
     export function load() {
         reload();
         for (let i = 0; i < buttonReferences.length; i++) {
@@ -109,8 +145,15 @@ namespace CombinedMotions {
             });
             
         }
-        game.addScenePushHandler(() => CombinedMotions.pushMotions());
-        game.addScenePopHandler(() => CombinedMotions.popMotions());
+        game.addScenePushHandler(() => {
+            CombinedMotions.pushMotions();
+        });
+        game.addScenePopHandler(() => {
+            CombinedMotions.popMotions();
+        });
+        game.onUpdate(() => {
+            followerEvents.run();
+        });
     }
 
     function reload() {
@@ -121,7 +164,7 @@ namespace CombinedMotions {
                 onRelease: new EventLoaders<EventLoader>()
             });
         }
-        
+        followerEvents = new EventLoaders<EventLoader>();
     }
 
     export function pushMotions() {
@@ -129,6 +172,8 @@ namespace CombinedMotions {
             events.onPress.pushEvents();
             events.onRelease.pushEvents();
         });
+        
+        followerEvents.pushEvents();
     }
 
     export function popMotions() {
@@ -136,6 +181,8 @@ namespace CombinedMotions {
             events.onPress.popEvents();
             events.onRelease.popEvents();
         });
+        
+        followerEvents.popEvents();
     }
 
 }

@@ -179,9 +179,6 @@ const timelines = ["1950", "1970", "1990", "2010"];
  * Button registry reserved
  */
 
-const normalCrowdFactory = () => {
-
-};
 
 // const playerMover = new CombinedMotions.SimpleMover(sprites.create(sprites.builtin.villager3WalkFront1, SpriteKind.Player), 30);
 const playerMover = CombinedMotions.builtins.villager3(SpriteKind.Player, 30);
@@ -200,6 +197,7 @@ const introSpeaker = new Dialoger.DialogSprite(introSprite,
     [playerSprite],
     emptySpeaker,
     3 * tileW, 5 * tileW);
+const introFollower = new CombinedMotions.RestrictedFollower(introSprite, playerSprite, 20);
 
 const sceneStatus = {
     scene1950: {
@@ -255,15 +253,22 @@ function transferToPage(pageName: string, sleep: number = 1000) {
 }
 
 function showPages(pageName: string) {
+
+    const normalPlayerConfig = (state: boolean) => {
+        playerMover.configButtons(state);
+        playerSprite.setFlag(SpriteFlag.Invisible, !state);
+    };
+
     deferredCleans.run();
     deferredCleans.eventStack = [[]];
     clearText();
-    playerMover.configButtons(false);
-    playerSprite.setFlag(SpriteFlag.Invisible, false);
+    normalPlayerConfig(true);
     Equivalent.popScene();
     Equivalent.pushScene();
+    introFollower.unfollow();
     switch (pageName) {
         case "init": {
+            normalPlayerConfig(false);
             scene.setBackgroundImage(initBackground);
             tiles.setCurrentTilemap(emptyTilemap);
             playerSprite.setFlag(SpriteFlag.Invisible, true);
@@ -275,6 +280,8 @@ function showPages(pageName: string) {
         }
             break;
         case "timeline": {
+            normalPlayerConfig(false);
+            playerSprite.setFlag(SpriteFlag.Invisible, false);
             scene.setBackgroundImage(timelineBackground);
             tiles.setCurrentTilemap(scaleTilemap);
             // displayText("选择时间...", 80, 60, ColorPalette.Black);
@@ -378,8 +385,13 @@ function showPages(pageName: string) {
 
             let crowdLineupX = 28 * tileW;
             let crowdLineupY = 1.5 * tileH;
+            let furtherDone = false;
 
             const readyFurther = () => {
+                // Trigger only once
+                if (furtherDone) return;
+                furtherDone = true;
+
                 sceneStatus.scene1950.firstDialogDone = true;
                 tiles.setWallAt(tiles.getTileLocation(9, 7), false);    // Now allowed to leave
                 // Only then do we initialize police - and let the paraders go away by never re-initialize them
@@ -398,11 +410,12 @@ function showPages(pageName: string) {
                 const currentCrowd: CombinedMotions.SimpleMover[] = [];   // current number
                 let policeBarrierLoc = 0, lastSpawnCall = 0;
                 const maxCrowdCount = 6;
+                const spawnTimeLimit = 600;
 
                 const crowdCrossing = Equivalent.setInterval(() => {
                     // The logic is, when the barrier is fully set and reaching max crowd
                     // then exit
-                    if (currentCrowd.length < maxCrowdCount && game.runtime() >= lastSpawnCall + 1500) {
+                    if (currentCrowd.length < maxCrowdCount && game.runtime() >= lastSpawnCall + spawnTimeLimit) {
                         const newcomer = CombinedMotions.builtins.villager2(SpriteKind.NormalCrowd, -1);
                         currentCrowd.push(newcomer);
                         newcomer.sprite.setPosition((26.5 - currentCrowd.length * 0.3) * tileW, tileH);
@@ -454,7 +467,7 @@ function showPages(pageName: string) {
 
                 const fireworkWorker = Equivalent.setInterval(() => {
 	                if (sceneStatus.scene1950.fireworkReady) {
-	                  Firework.launch(34 * tileW, randint(10, 30) / 10 * tileH, randint(500, 1200));
+	                  Firework.launch(36 * tileW, randint(10, 30) / 10 * tileH, randint(500, 1200));
 	                }
                 }, 1500);
 
@@ -474,7 +487,7 @@ function showPages(pageName: string) {
                     if (policeBarrierLoc === 5) {
                         sceneStatus.scene1950.requireRush = true;
                         introSpeaker.dialog = dialog.traffic;
-                        introSprite.follow(playerSprite, 40);
+                        introFollower.follow();
                         policeSpeaker.onDialog = (id) => true;
                     }
                     if (policeBarrierLoc === 8) {
@@ -485,7 +498,7 @@ function showPages(pageName: string) {
 
                 const furtherIndication = sprites.create(assets.image`moveRightIndicator`, SpriteKind.Indicator);
                 furtherIndication.setFlag(SpriteFlag.RelativeToCamera, true);
-                furtherIndication.setPosition(110, 80);
+                furtherIndication.setPosition(110, 100);
 
                 const furtherNotifier = Equivalent.setInterval(() => {
                     const thresholdX = policeSetTileId * tileW;
@@ -493,25 +506,23 @@ function showPages(pageName: string) {
                         sprites.destroy(furtherIndication);
                         sceneStatus.scene1950.fireworkReady = true;
                         introSpeaker.dialog = dialog.firework;
-                        introSpeaker.onDialog = (id) => {
-                          if (id === introSpeaker.dialog.length) {
+                        introSpeaker.onDialogFinish = () => {
                             // TODO: Ready for departing to the next scene...
                             // This requires asset for a door
                             //
                             // Indicator will be destoryed later normally
                             const gateSprite = sprites.create(Customized.images.gateImage, SpriteKind.Indicator);
-                            gateSprite.setPosition((thresholdX + 2.5 * tileW), 8 * tileH);
+                            gateSprite.setPosition(30.5 * tileW, 2.5 * tileH);
                             showIntroduction(1 << 2, "在门处按 [A] 退出此场景。", "");
                             eventAHandler = () => {
-                              if (gateSprite.overlapsWith(playerSprite)) {
-                                // Exit scene through...
-                                settings.writeNumber("unlocked1", 1);
-                                showPages("timeline");
-                              }
+                                if (gateSprite.overlapsWith(playerSprite)) {
+                                    // Exit scene through...
+                                    settings.writeNumber("unlocked1", 1);
+                                    showPages("timeline");
+                                }
                             };
-                          }
-                          return true;
-                        }
+                          
+                        };
                         Equivalent.setTimeout(() => {
                             policeBarrierMax = 8;
                         }, 2000);
@@ -608,10 +619,11 @@ function showPages(pageName: string) {
                 performerArea: new Rectangle(3.5 * tileW, 2.5 * tileH, 6.5 * tileW, 2.5 * tileH)
             };
 
-            tiles.setTilemap(Customized.village.tilemap);
+            // Not ready right now, so commented to ensure compiler to work normally
+            // tiles.setTilemap(Customized.village.tilemap);
 
             // Generate random performer
-            
+
         }
             break;
       case "scene1970": {
