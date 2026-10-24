@@ -3,6 +3,8 @@ namespace Customized {
 
   export namespace images {
 
+    // The old "gate image" is reserved, because we need normal doors.
+    // For "teleport" see complexCustomized.ts
     export const gateImage: Image = img`.`;
 
         export const fixedSpeaker = img`
