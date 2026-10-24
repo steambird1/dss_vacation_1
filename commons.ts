@@ -304,25 +304,30 @@ for (let i = 0; i < 90; i++) {
 }
 
 class Rectangle {
-  x1: number;
-  y1: number;
-  x2: number;
-  y2: number;
+    x1: number;
+    y1: number;
+    x2: number;
+    y2: number;
 
-  constructor(x1: number, y1: number, x2: number, y2: number) {
-    this.x1 = x1;
-    this.x2 = x2;
-    this.y1 = y1;
-    this.y2 = y2;
-  }
-
-  forEach(action: (x: number, y: number) => void) {
-    for (let i = this.y1; i <= this.y2; i++) {
-      for (let j = this.x1; j <= this.x2; j++) {
-        action(j, i);
-      }
+    constructor(x1: number, y1: number, x2: number, y2: number) {
+        this.x1 = x1;
+        this.x2 = x2;
+        this.y1 = y1;
+        this.y2 = y2;
     }
-  }
+
+    forEach(action: (x: number, y: number) => void) {
+        for (let i = this.y1; i <= this.y2; i++) {
+            for (let j = this.x1; j <= this.x2; j++) {
+            action(j, i);
+            }
+        }
+    }
+    
+    within(x: number, y: number) {
+        return x >= this.x1 && x <= this.x2 && y >= this.y1 && y <= this.y2;
+    }
+
 }
 
 namespace Customized {

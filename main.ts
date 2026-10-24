@@ -245,6 +245,14 @@ function showIntroduction(id: number, content: string, subtitle: string) {
         settings.writeNumber("introFlags", introFlags | id);
     }
 }
+function moveIndicator(degree: number) {
+    const img = assets.image`moveRightIndicator`;
+    if (degree === 90) {
+        return img;
+    } else {
+        return img.rotated(degree - 90);
+    }
+}
 
 function showPages(pageName: string) {
     deferredCleans.run();
@@ -475,7 +483,7 @@ function showPages(pageName: string) {
                     }
                 }, 2500);
 
-                const furtherIndication = sprites.create(assets.image`moveRightIndicator`, SpriteKind.Indicator);
+                const furtherIndication = sprites.create(moveIndicator(90), SpriteKind.Indicator);
                 furtherIndication.setFlag(SpriteFlag.RelativeToCamera, true);
                 furtherIndication.setPosition(110, 80);
 
@@ -547,30 +555,36 @@ function showPages(pageName: string) {
             } else {
                 // Painting info
                 // Note: scene requirement: 10 tiles at the front to assembly; exiting from particular gate
+                // These must be adjusted in accordance with the actual circumstances!
                 const paintings = {
                     introWriting: {
-                    x: 4 * tileW,
-                    y: 16 * tileH
+                        x: 4 * tileW,
+                        y: 16 * tileH
                     },
                     introBook: {
-                    x: 5 * tileW,
-                    y: 16 * tileH
-                    }
+                        x: 5 * tileW,
+                        y: 16 * tileH
+                    },
+                    gate: new Rectangle(7 * tileW, 6 * tileH, 9 * tileW, 7 * tileH)
                 };
 
                 // Consider rearrange dialog variables like this
                 const dialogs = {
                     writing: new Dialoger.DialogText(
-                    ["在这个年代，", "我们自己在学校里编写剧本，", "然后向村民们演出。"],
-                    [1300, 2200, 2100],
-                    [1900, 2900, 2600],
-                    [ColorPalette.Black, ColorPalette.Black, ColorPalette.Black]
-                    )
+                        ["在这个年代，", "我们自己在学校里编写剧本，", "然后向村民们演出。"],
+                        [1300, 2200, 2100],
+                        [1900, 2900, 2600],
+                        [ColorPalette.Black, ColorPalette.Black, ColorPalette.Black]
+                        )
                 };
 
                 Customized.school.result.outputTo(0, 0);  // Set the background
                 introSprite.setPosition(paintings.introWriting.x, paintings.introWriting.y);
                 introSpeaker.dialog = dialogs.writing;
+                introSpeaker.onDialogFinish = () => {
+                    // Place indicator
+                    // const indication = sprites.create()
+                };
 
                 // TODO: Outside, some are training. Let paraders go again
 

@@ -516,7 +516,7 @@ namespace Customized {
       e e c d e e e e e e e e d c e e
       `;
 
-      export const result = new CombinedTiles([
+      export const result = new ComplexTiles([
         tile1, tile1, tile1, tile1, tile1, tile1, tile1, tile1, tile1, tile1,
         tile2, tile3, tile4, tile2, tile3, tile5, tile6, tile7, tile7, tile7,
         tile8, tile9, tile10, tile8, tile9, tile11, tile12, tile13, tile14, tile7,
@@ -532,3 +532,6 @@ namespace Customized {
 
     */
 }
+
+// Initialize complex tiles...
+// TODO: Customized.school.result should have some walls
