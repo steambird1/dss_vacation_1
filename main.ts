@@ -14,7 +14,7 @@ enum ColorPalette {
 }
 
 let eventAHandler: () => void = function() {};
-const eventBHandler: () => void = function() {};
+let eventBHandler: () => void = function() {};
 
 let moveLeftHandler: () => void = function() {};
 let moveRightHandler: () => void = function() {};
@@ -251,13 +251,29 @@ function transferToPage(pageName: string, sleep: number = 1000) {
         showPages(pageName);
     }, sleep);
 }
-function moveIndicator(degree: number) {
-    const img = assets.image`moveRightIndicator`;
-    if (degree === 90) {
-        return img;
-    } else {
-        return img.rotated(degree - 90);
+function createIndication(predicate: () => boolean,
+    direction: number, locationX: number, locationY: number): number {
+    
+    function moveIndicator(degree: number) {
+        const img = assets.image`moveRightIndicator`;
+        if (degree === 90) {
+            return img;
+        } else {
+            return img.rotated(degree - 90);
+        }
     }
+    
+    const indicationSprite = sprites.create(moveIndicator(direction), SpriteKind.Indicator);
+    indicationSprite.setPosition(locationX, locationY);
+    indicationSprite.setFlag(SpriteFlag.RelativeToCamera, true);
+    indicationSprite.setFlag(SpriteFlag.Ghost, true);
+    const taskId = Equivalent.setInterval(() => {
+        if (predicate()) {
+            sprites.destroy(indicationSprite);
+            Equivalent.clearInterval(taskId);
+        }
+    }, 1);
+    return taskId;
 }
 
 function showPages(pageName: string) {
@@ -267,6 +283,8 @@ function showPages(pageName: string) {
         playerSprite.setFlag(SpriteFlag.Invisible, !state);
     };
 
+    sprites.destroyAllSpritesOfKind(SpriteKind.Indicator);
+
     deferredCleans.run();
     deferredCleans.eventStack = [[]];
     clearText();
@@ -274,6 +292,13 @@ function showPages(pageName: string) {
     Equivalent.popScene();
     Equivalent.pushScene();
     introFollower.unfollow();
+    introSpeaker.onDialogFinish = () => { };
+
+    moveLeftHandler = () => { };
+    moveRightHandler = () => { };
+    eventAHandler = () => { };
+    eventBHandler = () => { };
+
     switch (pageName) {
         case "init": {
             normalPlayerConfig(false);
@@ -388,7 +413,6 @@ function showPages(pageName: string) {
                 sprites.destroyAllSpritesOfKind(SpriteKind.ParadeWalker);
                 sprites.destroyAllSpritesOfKind(SpriteKind.Police);
                 sprites.destroyAllSpritesOfKind(SpriteKind.NormalCrowd);
-                sprites.destroyAllSpritesOfKind(SpriteKind.Indicator);
             }));
 
             let crowdLineupX = 28 * tileW;
@@ -399,6 +423,7 @@ function showPages(pageName: string) {
                 // Trigger only once
                 if (furtherDone) return;
                 furtherDone = true;
+                introSpeaker.onDialogFinish = () => { };            // Now speak over and over again
 
                 sceneStatus.scene1950.firstDialogDone = true;
                 tiles.setWallAt(tiles.getTileLocation(9, 7), false);    // Now allowed to leave
@@ -503,15 +528,11 @@ function showPages(pageName: string) {
                         Equivalent.clearInterval(policeSetBarrier);
                     }
                 }, 2500);
-
-                const furtherIndication = sprites.create(moveIndicator(90), SpriteKind.Indicator);
-                furtherIndication.setFlag(SpriteFlag.RelativeToCamera, true);
-                furtherIndication.setPosition(110, 100);
-
+                const thresholdX = policeSetTileId * tileW;
+                createIndication(() => (playerSprite.x > thresholdX && introSprite.x > thresholdX), 0, 110, 100);
                 const furtherNotifier = Equivalent.setInterval(() => {
-                    const thresholdX = policeSetTileId * tileW;
+                    
                     if (playerSprite.x > thresholdX && introSprite.x > thresholdX) {
-                        sprites.destroy(furtherIndication);
                         sceneStatus.scene1950.fireworkReady = true;
                         introSpeaker.dialog = dialog.firework;
                         introSpeaker.onDialogFinish = () => {
@@ -570,59 +591,59 @@ function showPages(pageName: string) {
             break;
         case "scene1970main": {
             // Painting info
-                // Note: scene requirement: 10 tiles at the front to assembly; exiting from particular gate
-                // These are TEMPORARY values!
-                // These must be adjusted in accordance with the actual circumstances!
-                const paintings = {
-                    introWriting: {
-                        x: 4 * tileW,
+            // Note: scene requirement: 10 tiles at the front to assembly; exiting from particular gate
+            // These are TEMPORARY values!
+            // These must be adjusted in accordance with the actual circumstances!
+            const paintings = {
+                introWriting: {
+                    x: 4 * tileW,
+                    y: 16 * tileH
+                },
+                introBook: {
+                        x: 5 * tileW,
                         y: 16 * tileH
-                    },
-                    introBook: {
-                            x: 5 * tileW,
-                            y: 16 * tileH
-                    },
-                    gateRange: new Rectangle(8 * tileW, 5 * tileH, 9 * tileW, 5 * tileH),
-                    gateIndication: {   // Must be adjusted
-                        x: 8.5 * tileW,
-                        y: 5.5 * tileH
-                    }
-                };
+                },
+                gateRange: new Rectangle(8 * tileW, 5 * tileH, 9 * tileW, 5 * tileH),
+                gateIndication: {   // Must be adjusted
+                    x: 8.5 * tileW,
+                    y: 5.5 * tileH
+                }
+            };
 
-                // Consider rearrange dialog variables like this
-                const dialogs = {
-                    writing: new Dialoger.DialogText(
-                        ["在这个年代，", "我们自己在学校里编写剧本，", "然后向村民们演出。"],
-                        [1300, 2200, 2100],
-                        [1900, 2900, 2600],
-                        [ColorPalette.Black, ColorPalette.Black, ColorPalette.Black]
-                        )
-                };
+            // Consider rearrange dialog variables like this
+            const dialogs = {
+                writing: new Dialoger.DialogText(
+                    ["在这个年代，", "我们自己在学校里编写剧本，", "然后向村民们演出。"],
+                    [1300, 2200, 2100],
+                    [1900, 2900, 2600],
+                    [ColorPalette.Black, ColorPalette.Black, ColorPalette.Black]
+                    )
+            };
 
-                tiles.setTilemap(Customized.school.tilemap);
-                introSprite.setPosition(paintings.introWriting.x, paintings.introWriting.y);
-                introSpeaker.dialog = dialogs.writing;
-                introSpeaker.onDialogFinish = () => {
-                    // Place indicator
-                    // const indication = sprites.create()
-                };
-                introSpeaker.onDialogFinish = () => {
-                    const exitHint = sprites.create(assets.image`moveRightIndicator`.rotated(-90), SpriteKind.Indicator);
-                    introSpeaker.dialog = emptySpeaker;
-                    eventAHandler = () => {
-                        sprites.destroy(exitHint);
-                        transferToPage("scene1970outside");
-                    }
-                };
-
-                // TODO: Consider loading outside scenes by rendering some characters in the window area
+            tiles.setTilemap(Customized.school.tilemap);
+            introSprite.setPosition(paintings.introWriting.x, paintings.introWriting.y);
+            introSpeaker.dialog = dialogs.writing;
+            introSpeaker.onDialogFinish = () => {
+                // Place indicator
+                // const indication = sprites.create()
+            };
             
-                const bookIndication = sprites.create(Customized.book.result);
-                bookIndication.setPosition(paintings.introBook.x, paintings.introBook.y);
+            introSpeaker.onDialogFinish = () => {
+                createIndication(() => false, -90, paintings.gateIndication.x, paintings.gateIndication.y);
+                introSpeaker.dialog = emptySpeaker;
+                eventAHandler = () => {
+                    transferToPage("scene1970outside");
+                }
+            };
 
-                deferredCleans.push(new EventLoader(() => {
-                    sprites.destroy(bookIndication);
-                }));
+            // TODO: Consider loading outside scenes by rendering some characters in the window area
+        
+            const bookIndication = sprites.create(Customized.book.result);
+            bookIndication.setPosition(paintings.introBook.x, paintings.introBook.y);
+
+            deferredCleans.push(new EventLoader(() => {
+                sprites.destroy(bookIndication);
+            }));
         }
             break;
         case "scene1970outside": {
@@ -631,18 +652,55 @@ function showPages(pageName: string) {
                 performerArea: new Rectangle(3.5 * tileW, 2.5 * tileH, 6.5 * tileW, 2.5 * tileH)
             };
 
+            const dialogs = {
+                performance: new Dialoger.DialogText(
+                    ["剧本大多数时候“结合时事”，", "比如到了过冬的季节，", "就会讲述过冬的故事。"],
+                    [2200, 1800, 1800, 1800],
+                    [3000, 2400, 2400, 2400],
+                    [ColorPalette.Black, ColorPalette.Black, ColorPalette.Black, ColorPalette.Black]
+                )
+            };
+
             // Not ready right now, so commented to ensure compiler to work normally
             tiles.setTilemap(Customized.village.tilemap);
 
             // Generate random performer
             const numberOfPerformer = 5;
+            const performers: Sprite[] = [];
             for (let i = 0; i < numberOfPerformer; i++) {
                 const performer = CombinedMotions.builtins.villager3(SpriteKind.ParadeWalker, -1);
                 const initLocation = paintings.performerArea.pickRandom(2);
                 performer.sprite.setPosition(initLocation.x, initLocation.y);
-                
-                // TODO: To show that they are performing sth, 
-                // let them move in a small area (but CAN'T PASS THROUGH ANOTHER)
+                performers.push(performer.sprite);
+            }
+            // To show that they are performing sth,
+            // let them move in a small area (but CAN'T PASS THROUGH ANOTHER)
+            Equivalent.setInterval(() => {
+                for (let i = 0; i < performers.length; i++) {
+                    for (let j = i + 1; j < performers.length; j++) {
+                        if (performers[i].overlapsWith(performers[j])) {
+                            performers[i].vx = -performers[i].vx;
+                            performers[j].vx = -performers[j].vx;
+                        }
+                    }
+                }
+            }, 1);
+
+            // TODO: Introducer speak something!
+            introSpeaker.dialog = dialogs.performance;
+
+            let furtherDone = false;
+            const readyFurther = () => {
+                if (furtherDone) return;
+                furtherDone = true;
+
+                // TODO: Use similar indication toward another situation
+
+            };
+
+            introSpeaker.onDialogFinish = () => {
+                introSpeaker.dialog = emptySpeaker;
+                readyFurther();
             }
         }
             break;
