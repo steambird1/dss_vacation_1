@@ -143,6 +143,57 @@ namespace ParadeManager {
     }
 }
 
+namespace FleetManager {
+  export class Fleet {
+    cars: Sprite[];
+    model: () => Sprite;
+    modelSize: number;
+    totalCount: number;
+    exitLoc: number;
+    generation: number;
+    exitPrep: number;
+
+    constructor(model: () => Sprite, modelSize: number,
+      totalCount: number, exitLoc: number = 0) {
+      this.model = model;
+      this.modelSize = modelSize;
+      this.totalCount = totalCount;
+      this.exitLoc = exitLoc;
+      this.generation = -1;
+      this.exitPrep = -1;
+    }
+
+    spawn(refreshInterval: number = 100) {
+      this.generation = Equivalent.setInterval(() => {
+        if (this.cars.length >= this.totalCount) {
+          Equivalent.clearInterval(this.generation);
+          this.generation = -1;
+          if (this.exitLoc > 0) {
+            this.exitPrep = Equivalent.setInterval(() => {
+              while (this.cars.length > 0 && this.cars[this.cars.length - 1].x >= this.exitLoc) {
+                sprites.destroy(this.cars[this.cars.length - 1]);
+              }
+              if (this.cars.length === 0) {
+                Equivalent.clearInterval(this.exitPrep);
+                this.exitPrep = -1;
+              }
+            }, refreshInterval);
+          }
+        } else if (this.cars.length === 0 || this.cars[this.cars.length - 1].x > this.modelSize) {
+          const newSprite = this.model();
+          this.cars.push(newSprite);
+        }
+      }, refreshInterval);
+    }
+
+    destroy() {
+      if (this.generation >= 0) Equivalent.clearInterval(this.generation);
+      if (this.exitPrep >= 0) Equivalent.clearInterval(this.exitPrep);
+      this.cars.forEach(car => sprites.destroy(car));
+      this.cars = [];
+    }
+  }
+}
 // Initializers for globals begin
 
 Equivalent.init();
@@ -199,13 +250,6 @@ const introSpeaker = new Dialoger.DialogSprite(introSprite,
     3 * tileW, 5 * tileW);
 const introFollower = new CombinedMotions.RestrictedFollower(introSprite, playerSprite, 20);
 
-const sceneStatus = {
-    scene1950: {
-        firstDialogDone: false,              // Used to unlock paschal ovum, if to be provided
-        requireRush: false,
-        fireworkReady: false
-    }
-};
 
 const deferredCleans = new EventLoaders<EventLoader>();
 
@@ -244,9 +288,10 @@ function showIntroduction(id: number, content: string, subtitle: string) {
     }
 }
 
-function transferToPage(pageName: string, sleep: number = 1000) {
+function transferToPage(pageName: string, transferWork: () => void, sleep: number = 1000) {
     tiles.setCurrentTilemap(emptyTilemap);
     scene.setBackgroundColor(ColorPalette.Black);
+    transferWork();
     Equivalent.setTimeout(() => {
         showPages(pageName);
     }, sleep);
@@ -259,6 +304,16 @@ function moveIndicator(degree: number) {
         return img.rotated(degree - 90);
     }
 }
+// <Indicator should be synced - Beware of the "judgment of pressing buttons"
+// that might have to be independently handled.
+
+enum IntroLocation {
+  Inside, Outside, Unset
+}
+
+const globalStatus = {
+  introLoc: IntroLocation.Unset
+};
 
 function showPages(pageName: string) {
 
@@ -274,6 +329,19 @@ function showPages(pageName: string) {
     Equivalent.popScene();
     Equivalent.pushScene();
     introFollower.unfollow();
+
+  switch (pageName) {
+    case "scene1970enroute":
+    case "scene1970main": {
+      if (globalStatus.introLoc === IntroLocation.Unset) globalStatus.introLoc = IntroLocation.Inside;
+    }
+      break;
+    default: {
+      globalStatus.introLoc = IntroLocation.Unset;
+    }
+      break;
+    }
+
     switch (pageName) {
         case "init": {
             normalPlayerConfig(false);
@@ -355,10 +423,11 @@ function showPages(pageName: string) {
                     [2200, 2200, 2600, 2600],
                     [ColorPalette.Black, ColorPalette.Black, ColorPalette.Black, ColorPalette.Black])
             };
-
-            sceneStatus.scene1950.firstDialogDone = false;
-            sceneStatus.scene1950.requireRush = false;
-            sceneStatus.scene1950.fireworkReady = false;
+            const status = {
+              firstDialogDone: false,              // Used to unlock paschal ovum, if to be provided
+              requireRush: false,
+              fireworkReady: false
+            };
 
             const paraders = ParadeManager.loadParadeGroup(
                 // This is not well tested. Still, parade walkers are stuck somewhere...
@@ -400,7 +469,7 @@ function showPages(pageName: string) {
                 if (furtherDone) return;
                 furtherDone = true;
 
-                sceneStatus.scene1950.firstDialogDone = true;
+                status.firstDialogDone = true;
                 tiles.setWallAt(tiles.getTileLocation(9, 7), false);    // Now allowed to leave
                 // Only then do we initialize police - and let the paraders go away by never re-initialize them
                 paraders.forEach(p => {
@@ -474,7 +543,7 @@ function showPages(pageName: string) {
                 const policeSetTileId = 28;
 
                 const fireworkWorker = Equivalent.setInterval(() => {
-	                if (sceneStatus.scene1950.fireworkReady) {
+	                if (status.fireworkReady) {
 	                  Firework.launch(36 * tileW, randint(10, 30) / 10 * tileH, randint(500, 1200));
 	                }
                 }, 1500);
@@ -493,7 +562,7 @@ function showPages(pageName: string) {
                     policeSprite.setVelocity(0, canProceed ? 3 : 0);
 
                     if (policeBarrierLoc === 5) {
-                        sceneStatus.scene1950.requireRush = true;
+                        status.requireRush = true;
                         introSpeaker.dialog = dialog.traffic;
                         introFollower.follow();
                         policeSpeaker.onDialog = (id) => true;
@@ -512,7 +581,7 @@ function showPages(pageName: string) {
                     const thresholdX = policeSetTileId * tileW;
                     if (playerSprite.x > thresholdX && introSprite.x > thresholdX) {
                         sprites.destroy(furtherIndication);
-                        sceneStatus.scene1950.fireworkReady = true;
+                        status.fireworkReady = true;
                         introSpeaker.dialog = dialog.firework;
                         introSpeaker.onDialogFinish = () => {
                             // TODO: Ready for departing to the next scene...
@@ -529,7 +598,7 @@ function showPages(pageName: string) {
                                     showPages("timeline");
                                 }
                             };
-                          
+
                         };
                         Equivalent.setTimeout(() => {
                             policeBarrierMax = 8;
@@ -611,12 +680,12 @@ function showPages(pageName: string) {
                     introSpeaker.dialog = emptySpeaker;
                     eventAHandler = () => {
                         sprites.destroy(exitHint);
-                        transferToPage("scene1970outside");
+                        transferToPage("scene1970enroute", () => {});
                     }
                 };
 
                 // TODO: Consider loading outside scenes by rendering some characters in the window area
-            
+
                 const bookIndication = sprites.create(Customized.book.result);
                 bookIndication.setPosition(paintings.introBook.x, paintings.introBook.y);
 
@@ -624,7 +693,41 @@ function showPages(pageName: string) {
                     sprites.destroy(bookIndication);
                 }));
         }
-            break;
+        break;
+      case "scene1970enroute": {
+        tiles.setTilemap(Customized.villageWithSchool.tilemap);
+        const paintings = {
+          fleetY: 8 * tileH,
+          fleetHaltX: 7 * tileW,
+          fleetCount: 6
+        };
+        const status = {
+          carReady: false
+        };
+        const fleet = new FleetManager.Fleet(() => {
+          const result = sprites.create(sprites.vehicle.carBlueRight);
+          result.setPosition(0, paintings.fleetY);
+          result.setVelocity(12, 0);
+          return result;
+        }, sprites.vehicle.carBlueRight.width, paintings.fleetCount, screen.width);
+        fleet.spawn();
+        const onCarReady = () => {
+          status.carReady = true;
+          globalStatus.introLoc = IntroLocation.Outside;
+        };
+        const halter = Equivalent.setInterval(() => {
+          if (fleet.cars.length > 0 && fleet.cars[fleet.cars.length - 1].x >= paintings.fleetHaltX) {
+            Equivalent.clearInterval(halter);
+            fleet.cars.forEach(car => {
+              car.setVelocity(0, 0);
+            });
+            onCarReady();
+          }
+        }, 100);
+
+        // TODO: <Car transportation to do with 'portal' system
+      }
+        break;
         case "scene1970outside": {
 
             const paintings = {
@@ -640,10 +743,11 @@ function showPages(pageName: string) {
                 const performer = CombinedMotions.builtins.villager3(SpriteKind.ParadeWalker, -1);
                 const initLocation = paintings.performerArea.pickRandom(2);
                 performer.sprite.setPosition(initLocation.x, initLocation.y);
-                
-                // TODO: To show that they are performing sth, 
+
+                // TODO: To show that they are performing sth,
                 // let them move in a small area (but CAN'T PASS THROUGH ANOTHER)
             }
+            // <To be merged: There should have been code for performers' movement
         }
             break;
       case "scene1970": {
@@ -662,38 +766,25 @@ function showPages(pageName: string) {
                     [1400, 2000, 2000, 2400],
                     [2000, 2800, 4000, 4000],
                     [ColorPalette.Black, ColorPalette.Black, ColorPalette.Black, ColorPalette.Black])
+        };
+          // Must be stayed somewhere
+            const paintings = {
+              fleetY: 8 * tileH,
+              fleetCount: 6
             };
-
-            let managedCars: Sprite[] = [];
+            const fleet = new FleetManager.Fleet(() => {
+              const result = sprites.create(sprites.vehicle.carBlueRight);
+              result.setPosition(0, paintings.fleetY);
+              result.setVelocity(12, 0);
+              return result;
+            }, sprites.vehicle.carBlueRight.width, paintings.fleetCount, screen.width);
+            fleet.spawn();
             const intSceneEnde = () => {
-                managedCars.forEach(sprite => {
-                    sprites.destroy(sprite);
-                });
-                managedCars = [];
-                // TODO: Exiting this scene towards scene1970
+                fleet.destroy();
                 settings.writeNumber("scene1970int", 1);
                 showPages("scene1970");
             };
-            const addCarSprite: (() => Sprite) = () => {
-                const curr = sprites.create(sprites.vehicle.carBlueRight);
-                managedCars.push(curr);
-                return curr;
-            };
-            let lastSprite = addCarSprite();
-            const carControl = Equivalent.setInterval(() => {
-                // This is a kind of crowd...
-                for (let i = managedCars.length - 1; i >= 0; i--) {
-                    const sprite = managedCars[i];
-                    if (sprite.x > screen.width) {
-                        sprites.destroy(sprite);
-                        managedCars.splice(i, 1);
-                    }
-                }
-                if (managedCars.length < 6) {
-                    lastSprite = addCarSprite();
-                    lastSprite.vx = 20;
-                }
-            }, 1000);
+
             const pureSpeaker = sprites.create(img`.`, SpriteKind.TextDisplayer);
             const pureDialog = new Dialoger.DialogSpriteBase(pureSpeaker, dialogs.narration);
             pureDialog.isActive = true;
