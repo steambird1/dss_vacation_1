@@ -602,7 +602,6 @@ function showPages(pageName: string) {
                 const furtherNotifier = Equivalent.setInterval(() => {
                     
                     if (playerSprite.x > thresholdX && introSprite.x > thresholdX) {
-                        sprites.destroy(furtherIndication);
                         status.fireworkReady = true;
                         introSpeaker.dialog = dialog.firework;
                         introSpeaker.onDialogFinish = () => {
