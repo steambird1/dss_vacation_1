@@ -336,8 +336,24 @@ class Indication {
   		Equivalent.clearInterval(this.intervalId);
 	}
 }
-// <Indicator should be synced - Beware of the "judgment of pressing buttons"
-// that might have to be independently handled.
+
+class Portal {
+	sprite: Sprite;
+
+	constructor(x: number, y: number) {
+		this.sprite = sprites.create(Customized.images.gateImage, SpriteKind.Indicator);
+		this.sprite.setPosition(x, y);
+	}
+
+	load(targetAction: () => void): EventLoader {
+		return new EventLoader(() => {
+			showIntroduction(1 << 2, "在门处按 [A] 退出此场景。", "");
+			if (this.sprite.overlapsWith(playerSprite)) {
+				targetAction();
+			}
+		});
+	}
+}
 
 enum IntroLocation {
   Inside, Outside, Unset
@@ -626,15 +642,12 @@ function showPages(pageName: string) {
                             // This requires asset for a door
                             //
                             // Indicator will be destoryed later normally
-                            const gateSprite = sprites.create(Customized.images.gateImage, SpriteKind.Indicator);
-                            gateSprite.setPosition(30.5 * tileW, 2.5 * tileH);
-                            showIntroduction(1 << 2, "在门处按 [A] 退出此场景。", "");
-							buttonEvents.buttonA.push(new EventLoader(() => {
-								if (gateSprite.overlapsWith(playerSprite)) {
-									// Exit scene through...
-									settings.writeNumber("unlocked1", 1);
-									showPages("timeline");
-								}
+							const gateSprite = new Portal(30.5 * tileW, 2.5 * tileH);
+
+							buttonEvents.buttonA.push(gateSprite.load(() => {
+								// Exit scene through...
+								settings.writeNumber("unlocked1", 1);
+								showPages("timeline");
 							}));
                         };
                         Equivalent.setTimeout(() => {
@@ -814,8 +827,12 @@ p						playerMover.configButtons(false);
 		case "scene1970outside": {
 
             const paintings = {
-                performerArea: new Rectangle(3.5 * tileW, 2.5 * tileH, 6.5 * tileW, 2.5 * tileH)
-            };
+                performerArea: new Rectangle(3.5 * tileW, 2.5 * tileH, 6.5 * tileW, 2.5 * tileH),
+                portalArea: {
+					x: tileW,
+					y: 7.5 * tileH
+            	}
+			};
 
             const dialogs = {
                 performance: new Dialoger.DialogText(
@@ -854,13 +871,24 @@ p						playerMover.configButtons(false);
             // TODO: Introducer speak something!
             introSpeaker.dialog = dialogs.performance;
 
-            let furtherDone = false;
-            const readyFurther = () => {
+			let furtherDone = false;
+
+			const readyExit = () => {
+				const gateSprite = new Portal(paintings.portalArea.x, paintings.portalArea.y);
+
+				buttonEvents.buttonA.push(gateSprite.load(() => {
+					// Exit scene through...
+					settings.writeNumber("unlocked2", 1);
+					showPages("timeline");
+				}));
+			};
+
+			const readyFurther = () => {
                 if (furtherDone) return;
                 furtherDone = true;
 
                 // TODO: Use similar indication toward another situation
-
+                // I consider either campfire or firework. To be done
             };
 
             introSpeaker.onDialogFinish = () => {
