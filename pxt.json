@@ -15,6 +15,7 @@
         "tilemap.g.jres",
         "tilemap.g.ts",
         "commons.ts",
+        "buttonManager.ts",
         "dialoger.ts",
         "simpleMotionAnimation.ts",
         "motionAnimation.ts",

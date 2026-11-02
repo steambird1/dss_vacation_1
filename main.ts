@@ -13,9 +13,7 @@ enum ColorPalette {
     Red = 2
 }
 
-let eventAHandler: () => void = function() {};
-let eventBHandler: () => void = function() {};
-
+// deprecated
 let moveLeftHandler: () => void = function() {};
 let moveRightHandler: () => void = function() {};
 
@@ -151,7 +149,8 @@ namespace FleetManager {
     totalCount: number;
     exitLoc: number;
     generation: number;
-    exitPrep: number;
+	  exitPrep: number;
+	  onArrival: () => void;
 
     constructor(model: () => Sprite, modelSize: number,
       totalCount: number, exitLoc: number = 0) {
@@ -160,7 +159,8 @@ namespace FleetManager {
       this.totalCount = totalCount;
       this.exitLoc = exitLoc;
       this.generation = -1;
-      this.exitPrep = -1;
+		this.exitPrep = -1;
+		this.onArrival = () => { };
     }
 
     spawn(refreshInterval: number = 100) {
@@ -174,8 +174,9 @@ namespace FleetManager {
                 sprites.destroy(this.cars[this.cars.length - 1]);
               }
               if (this.cars.length === 0) {
-                Equivalent.clearInterval(this.exitPrep);
-                this.exitPrep = -1;
+				  Equivalent.clearInterval(this.exitPrep);
+				  this.exitPrep = -1;
+				  this.onArrival();
               }
             }, refreshInterval);
           }
@@ -200,6 +201,8 @@ Equivalent.init();
 Equivalent.pushScene();
 CombinedMotions.load();
 Dialoger.load();
+
+const buttonEvents = ButtonManager.init();
 
 // Globals begin
 
@@ -256,8 +259,6 @@ const deferredCleans = new EventLoaders<EventLoader>();
 // The introduction should be invisible first
 introSprite.setFlag(SpriteFlag.Invisible, true);
 
-controller.A.onEvent(ControllerButtonEvent.Pressed, () => eventAHandler());
-controller.B.onEvent(ControllerButtonEvent.Pressed, () => eventBHandler());
 controller.left.onEvent(ControllerButtonEvent.Pressed, () => moveLeftHandler());
 controller.right.onEvent(ControllerButtonEvent.Pressed, () => moveRightHandler());
 // Crash logic - to be written later
@@ -296,29 +297,44 @@ function transferToPage(pageName: string, transferWork: () => void, sleep: numbe
         showPages(pageName);
     }, sleep);
 }
-function createIndication(predicate: () => boolean,
-    direction: number, locationX: number, locationY: number): number {
-    
-    function moveIndicator(degree: number) {
-        const img = assets.image`moveRightIndicator`;
-        if (degree === 90) {
-            return img;
-        } else {
-            return img.rotated(degree - 90);
-        }
-    }
-    
-    const indicationSprite = sprites.create(moveIndicator(direction), SpriteKind.Indicator);
-    indicationSprite.setPosition(locationX, locationY);
-    indicationSprite.setFlag(SpriteFlag.RelativeToCamera, true);
-    indicationSprite.setFlag(SpriteFlag.Ghost, true);
-    const taskId = Equivalent.setInterval(() => {
-        if (predicate()) {
-            sprites.destroy(indicationSprite);
-            Equivalent.clearInterval(taskId);
-        }
-    }, 1);
-    return taskId;
+
+class Indication {
+	sprite: Sprite;
+	autoDestroy: boolean;
+	onEvent: () => void;
+	private intervalId: number;
+
+	constructor(predicate: () => boolean, direction: number, locationX: number, locationY: number) {
+		this.autoDestroy = false;
+
+		function moveIndicator(degree: number) {
+	        const img = assets.image`moveRightIndicator`;
+	        if (degree === 90) {
+	            return img;
+	        } else {
+	            return img.rotated(degree - 90);
+	        }
+	    }
+
+	    const indicationSprite = sprites.create(moveIndicator(direction), SpriteKind.Indicator);
+	    indicationSprite.setPosition(locationX, locationY);
+	    indicationSprite.setFlag(SpriteFlag.RelativeToCamera, true);
+		indicationSprite.setFlag(SpriteFlag.Ghost, true);
+		this.sprite = indicationSprite;
+		this.intervalId = Equivalent.setInterval(() => {
+			if (predicate()) {
+				this.onEvent();
+				if (this.autoDestroy) {
+					this.destroy();
+				}
+	        }
+	    }, 1);
+	}
+
+	destroy() {
+		sprites.destroy(this.sprite);
+  		Equivalent.clearInterval(this.intervalId);
+	}
 }
 // <Indicator should be synced - Beware of the "judgment of pressing buttons"
 // that might have to be independently handled.
@@ -335,7 +351,8 @@ function showPages(pageName: string) {
 
     const normalPlayerConfig = (state: boolean) => {
         playerMover.configButtons(state);
-        playerSprite.setFlag(SpriteFlag.Invisible, !state);
+		playerSprite.setFlag(SpriteFlag.Invisible, !state);
+        introSprite.setFlag(SpriteFlag.Invisible, !state);
     };
 
     sprites.destroyAllSpritesOfKind(SpriteKind.Indicator);
@@ -351,8 +368,7 @@ function showPages(pageName: string) {
 
     moveLeftHandler = () => { };
     moveRightHandler = () => { };
-    eventAHandler = () => { };
-    eventBHandler = () => { };
+	buttonEvents.reset();
 
 
   switch (pageName) {
@@ -375,9 +391,9 @@ function showPages(pageName: string) {
             playerSprite.setFlag(SpriteFlag.Invisible, true);
             displayText("过节的变迁", 80, 60, ColorPalette.Black);
             displayText("点击 [A] 启动", 70, 110, ColorPalette.Blue);
-            eventAHandler = () => {
+            buttonEvents.buttonA.push(new EventLoader(() => {
                 showPages("timeline");
-            };
+            }));
         }
             break;
         case "timeline": {
@@ -415,15 +431,15 @@ function showPages(pageName: string) {
             moveRightHandler = () => {
                 currentMoving.moveRight();
             }
-            eventAHandler = () => {
-                // Prepare to enter somewhere else - simply by decoding...
-                const curXTile = Math.floor(currentMoving.player.x / tileW);
-                const curXId = Math.floor((curXTile - 1) / 6);
-                const unlockKey = `unlocked${curXId}`;
-                if (settings.readNumber(unlockKey) === 1) {
-                    showPages(`scene${timelines[curXId]}`);
-                }
-            };
+			buttonEvents.buttonA.push(new EventLoader(() => {
+				// Prepare to enter somewhere else - simply by decoding...
+				const curXTile = Math.floor(currentMoving.player.x / tileW);
+				const curXId = Math.floor((curXTile - 1) / 6);
+				const unlockKey = `unlocked${curXId}`;
+				if (settings.readNumber(unlockKey) === 1) {
+					showPages(`scene${timelines[curXId]}`);
+				}
+			}));
         }
             break;
         case "scene1950": {
@@ -598,9 +614,10 @@ function showPages(pageName: string) {
                     }
                 }, 2500);
                 const thresholdX = policeSetTileId * tileW;
-                createIndication(() => (playerSprite.x > thresholdX && introSprite.x > thresholdX), 0, 110, 100);
-                const furtherNotifier = Equivalent.setInterval(() => {
-                    
+                const indicator = new Indication(() => (playerSprite.x > thresholdX && introSprite.x > thresholdX), 0, 110, 100);
+				indicator.autoDestroy = true;
+				const furtherNotifier = Equivalent.setInterval(() => {
+
                     if (playerSprite.x > thresholdX && introSprite.x > thresholdX) {
                         status.fireworkReady = true;
                         introSpeaker.dialog = dialog.firework;
@@ -612,14 +629,13 @@ function showPages(pageName: string) {
                             const gateSprite = sprites.create(Customized.images.gateImage, SpriteKind.Indicator);
                             gateSprite.setPosition(30.5 * tileW, 2.5 * tileH);
                             showIntroduction(1 << 2, "在门处按 [A] 退出此场景。", "");
-                            eventAHandler = () => {
-                                if (gateSprite.overlapsWith(playerSprite)) {
-                                    // Exit scene through...
-                                    settings.writeNumber("unlocked1", 1);
-                                    showPages("timeline");
-                                }
-                            };
-
+							buttonEvents.buttonA.push(new EventLoader(() => {
+								if (gateSprite.overlapsWith(playerSprite)) {
+									// Exit scene through...
+									settings.writeNumber("unlocked1", 1);
+									showPages("timeline");
+								}
+							}));
                         };
                         Equivalent.setTimeout(() => {
                             policeBarrierMax = 8;
@@ -643,7 +659,6 @@ function showPages(pageName: string) {
             tiles.setCurrentTilemap(squareTilemap);
             playerSprite.setPosition(1 * tileW, 7.5 * tileH);
             introSprite.setPosition(5 * tileW, 7.5 * tileH);
-            introSprite.setFlag(SpriteFlag.Invisible, false);
             introSpeaker.dialog = dialog.entry;
             introSpeaker.onDialogFinish = () => {
                 introSpeaker.dialog = emptySpeaker;
@@ -692,21 +707,23 @@ function showPages(pageName: string) {
             tiles.setTilemap(Customized.school.tilemap);
             introSprite.setPosition(paintings.introWriting.x, paintings.introWriting.y);
             introSpeaker.dialog = dialogs.writing;
+
             introSpeaker.onDialogFinish = () => {
-                // Place indicator
-                // const indication = sprites.create()
-            };
-            
-            introSpeaker.onDialogFinish = () => {
-                createIndication(() => false, -90, paintings.gateIndication.x, paintings.gateIndication.y);
-                introSpeaker.dialog = emptySpeaker;
-                eventAHandler = () => {
-                    transferToPage("scene1970enroute", () => {});
-                }
+				const indicator = new Indication(() => false, -90, paintings.gateIndication.x, paintings.gateIndication.y);
+				introSpeaker.dialog = emptySpeaker;
+				buttonEvents.buttonA.push(new EventLoader(
+					() => {
+						if (paintings.gateRange.within(playerSprite.x, playerSprite.y)) {
+							indicator.destroy();
+							transferToPage("scene1970enroute", ()=>{}, 1000);
+						}
+					}
+				));
             };
 
             // TODO: Consider loading outside scenes by rendering some characters in the window area
-        
+            // This is to be done in the future, not now
+
             const bookIndication = sprites.create(Customized.book.result);
             bookIndication.setPosition(paintings.introBook.x, paintings.introBook.y);
 
@@ -716,40 +733,85 @@ function showPages(pageName: string) {
         }
         break;
       case "scene1970enroute": {
-        tiles.setTilemap(Customized.villageWithSchool.tilemap);
-        const paintings = {
-          fleetY: 8 * tileH,
-          fleetHaltX: 7 * tileW,
-          fleetCount: 6
-        };
-        const status = {
-          carReady: false
-        };
-        const fleet = new FleetManager.Fleet(() => {
-          const result = sprites.create(sprites.vehicle.carBlueRight);
-          result.setPosition(0, paintings.fleetY);
-          result.setVelocity(12, 0);
-          return result;
-        }, sprites.vehicle.carBlueRight.width, paintings.fleetCount, screen.width);
-        fleet.spawn();
-        const onCarReady = () => {
-          status.carReady = true;
-          globalStatus.introLoc = IntroLocation.Outside;
-        };
-        const halter = Equivalent.setInterval(() => {
-          if (fleet.cars.length > 0 && fleet.cars[fleet.cars.length - 1].x >= paintings.fleetHaltX) {
-            Equivalent.clearInterval(halter);
-            fleet.cars.forEach(car => {
-              car.setVelocity(0, 0);
-            });
-            onCarReady();
-          }
-        }, 100);
+	        tiles.setTilemap(Customized.villageWithSchool.tilemap);
+	        const paintings = {
+	          fleetY: 8 * tileH,
+	          fleetHaltX: 7 * tileW,
+				fleetCount: 6,
+	          introducerExit: {
+				  x: 4 * tileW,
+				  y: 7.5 * tileH
+	        	}
+	        };
+	        const status = {
+		        carReady: false
+			};
+			const dialog = {
+				getOnCar: new Dialoger.DialogText(
+					["车来了，快上车吧。", "我们去临近的村庄表演。"],
+					[1200, 1800],
+					[1600, 2100],
+					[ColorPalette.Black, ColorPalette.Black]
+				)
+			};
 
-        // TODO: <Car transportation to do with 'portal' system
+	        const fleet = new FleetManager.Fleet(() => {
+	          const result = sprites.create(sprites.vehicle.carBlueRight);
+	          result.setPosition(0, paintings.fleetY);
+	          result.setVelocity(12, 0);
+	          return result;
+	        }, sprites.vehicle.carBlueRight.width, paintings.fleetCount, screen.width);
+	        fleet.spawn();
+	        const onCarReady = () => {
+				status.carReady = true;
+				introSprite.setPosition(paintings.introducerExit.x, paintings.introducerExit.y);
+				introFollower.follow();
+				introSpeaker.dialog = dialog.getOnCar;
+				introSpeaker.onDialogFinish = () => {
+					showIntroduction(1 << 3, "靠近车辆按 A 上车。", "");
+				}
+
+				// TODO: To have better experience, we can let introSprite stay somewhere
+				// if she is already outside.
+				globalStatus.introLoc = IntroLocation.Outside;
+
+				const indication = new Indication(() => false, 0, paintings.fleetHaltX, paintings.fleetY + 0.75 * tileH);
+				buttonEvents.buttonA.push(new EventLoader(() => {
+					const reaching: (sprite: Sprite) => boolean = (sprite: Sprite) => {
+						return sprite.x <= paintings.fleetHaltX
+							&& Math.abs(sprite.y - paintings.fleetY) <= 1.25 * tileH
+					};
+					if (reaching(playerSprite) && reaching(introSprite)) {
+						playerSprite.setFlag(SpriteFlag.Invisible, true);
+p						playerMover.configButtons(false);
+						// Stay in current display and let car move to guarantee involvement
+						Equivalent.setTimeout(() => {
+							introSprite.setFlag(SpriteFlag.Invisible, true);
+							// ... TODO ...
+							fleet.cars.forEach(car => {
+								car.setVelocity(16, 0);
+							});
+							fleet.onArrival = () => {
+								transferToPage("scene1970outside", () => { });
+							};
+						}, 1000);
+					}
+				}))
+	        };
+	        const halter = Equivalent.setInterval(() => {
+	          if (fleet.cars.length > 0 && fleet.cars[fleet.cars.length - 1].x >= paintings.fleetHaltX) {
+	            Equivalent.clearInterval(halter);
+	            fleet.cars.forEach(car => {
+	              car.setVelocity(0, 0);
+	            });
+	            onCarReady();
+	          }
+	        }, 100);
+
+	        // TODO: <Car transportation to do with 'portal' system
       }
         break;
-        case "scene1970outside": {
+		case "scene1970outside": {
 
             const paintings = {
                 performerArea: new Rectangle(3.5 * tileW, 2.5 * tileH, 6.5 * tileW, 2.5 * tileH)

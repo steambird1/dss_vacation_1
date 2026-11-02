@@ -27,17 +27,21 @@ namespace CombinedMotions {
         registerButtons(scale: number = 0) {
             const registerScale = (scale <= 0) ? this.registerScale : scale;
             this.registerScale = registerScale;
-            
+			this.inControl = true;
             const moveTypeCount = 4;
             const xMoves = [0, 0, -registerScale, registerScale];
             const yMoves = [-registerScale, registerScale, 0, 0];
             for (let i = 0; i < moveTypeCount; i++) {
                 const iv = i;
                 const pressEvent = new EventLoader(
-                    () => this.sprite.setVelocity(xMoves[iv], yMoves[iv])
+					() => {
+						this.sprite.setVelocity(xMoves[iv], yMoves[iv])
+                    }
                 );
                 const releaseEvent = new EventLoader(
-                    () => this.sprite.setVelocity(0, 0)
+					() => {
+						this.sprite.setVelocity(0, 0)
+                    }
                 );
                 buttonEvents[i].onPress.push(pressEvent);
                 buttonEvents[i].onRelease.push(releaseEvent);
@@ -53,7 +57,7 @@ namespace CombinedMotions {
                 this.releaseEvent[i].enabled = enabled;
             }
         }
-        
+
         register(registerScale: number) {
             if (registerScale > 0) {
                 this.registerButtons(registerScale);
@@ -93,7 +97,7 @@ namespace CombinedMotions {
             characterAnimations.loopFrames(this.sprite,
                 [frames[0]],
                 interval,
-                characterAnimations.rule(faceSinglePredicates[direction], 
+                characterAnimations.rule(faceSinglePredicates[direction],
                 Predicate.NotMoving));
         }
     }
@@ -143,7 +147,7 @@ namespace CombinedMotions {
             buttonReferences[i].onEvent(ControllerButtonEvent.Released, function () {
                 buttonEvents[iv].onRelease.run();
             });
-            
+
         }
         game.addScenePushHandler(() => {
             CombinedMotions.pushMotions();
@@ -172,7 +176,7 @@ namespace CombinedMotions {
             events.onPress.pushEvents();
             events.onRelease.pushEvents();
         });
-        
+
         followerEvents.pushEvents();
     }
 
@@ -181,7 +185,7 @@ namespace CombinedMotions {
             events.onPress.popEvents();
             events.onRelease.popEvents();
         });
-        
+
         followerEvents.popEvents();
     }
 

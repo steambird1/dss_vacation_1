@@ -37,7 +37,15 @@ class EventLoaders<EventType extends EventLoader> {
       if (!this.eventStack.length) {
         this.eventStack.push([]);
       }
-    }
+	}
+
+	reset() {
+		if (this.eventStack.length) {
+			this.eventStack[this.eventStack.length - 1] = [];
+		} else {
+			this.eventStack = [[]];
+		}
+	}
 
     run() {
         // It is possible to delete elements at runtime
@@ -323,7 +331,7 @@ class Rectangle {
             }
         }
     }
-    
+
     within(x: number, y: number) {
         return x >= this.x1 && x <= this.x2 && y >= this.y1 && y <= this.y2;
     }
@@ -408,7 +416,7 @@ namespace Customized {
         });
       });
       }
-      
+
       outputTilemap(): tiles.TileMapData {
           const result = this.uniqueTensors();  // Direct unpack not supported
           const wallImage = image.create(this.width, this.height);
