@@ -821,7 +821,6 @@ p						playerMover.configButtons(false);
 	          }
 	        }, 100);
 
-	        // TODO: <Car transportation to do with 'portal' system
       }
         break;
 		case "scene1970outside": {
@@ -878,8 +877,10 @@ p						playerMover.configButtons(false);
 
 				buttonEvents.buttonA.push(gateSprite.load(() => {
 					// Exit scene through...
-					settings.writeNumber("unlocked2", 1);
-					showPages("timeline");
+					if (gateSprite.sprite.overlapsWith(playerSprite)) {
+						settings.writeNumber("unlocked2", 1);
+						transferToPage("timeline", () => {}, 1000);
+					}
 				}));
 			};
 
@@ -930,7 +931,7 @@ p						playerMover.configButtons(false);
             const intSceneEnde = () => {
                 fleet.destroy();
                 settings.writeNumber("scene1970int", 1);
-                showPages("scene1970");
+                transferToPage("scene1970", () => {}, 1000);
             };
 
             const pureSpeaker = sprites.create(img`.`, SpriteKind.TextDisplayer);
@@ -940,7 +941,32 @@ p						playerMover.configButtons(false);
                 intSceneEnde();
             };
         }
-            break;
+			break;
+		case "scene1990": {
+
+			const paintings = {
+				wallArea: new Rectangle(0, 5 * tileH, 9 * tileW, 5 * tileH),
+				pupilDistArea: new Rectangle(0.5 * tileW, 6 * tileH, 9 * tileW, 8 * tileH),
+				pupilCount: 6
+			};
+
+			const schoolMap = Customized.primarySchool.result;
+			schoolMap.wallAreas.push(paintings.wallArea);
+			tiles.setTilemap(schoolMap.outputTilemap());
+
+			const pupilList = [];
+			for (let i = 0; i < paintings.pupilCount; i++) {
+				const pupil = sprites.create(Customized.pupil2.steady, SpriteKind.ParadeWalker);
+				const pupilLoc = paintings.pupilDistArea.pickRandom(1);
+				pupil.setPosition(pupilLoc.x, pupilLoc.y);
+				pupilList.push(pupil);
+			}
+
+			// TODO: Speaker picking up...
+
+
+		}
+			break;
       default:
             crash();
     }
