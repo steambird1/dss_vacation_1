@@ -101,7 +101,12 @@ namespace Dialoger {
                     currTime > this.lastRun + this.dialog.intervalTotal[this.dialog.currentId]) {
                     if (this.onDialog(this.dialog.currentId)) {
                         const result = this.dialog.speak(this.mySprite);
-                        if (result) this.onDialogFinish();
+                        if (result) {
+                            // I assume that this can fix the problem of empty dialog
+                            this.mySprite.sayText("", 1);
+                            this.onDialogFinish();
+                        }
+                        
                     }
                     this.lastRun = currTime;
                 }

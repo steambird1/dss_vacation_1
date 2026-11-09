@@ -400,6 +400,8 @@ namespace Customized {
 
     constructor(tensor: Image[], width: number, height: number) {
       super(tensor, width, height);
+      // Without this, initializer will crash
+      this.wallAreas = [];
     }
 
     outputTo(xLeft: number, yTop: number) {

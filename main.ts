@@ -617,6 +617,10 @@ function showPages(pageName: string) {
                             canProceed = false;
                             policeBarrierLoc++;
                     }
+                    // Debug:
+                    policeSprite.sayText(`${policeBarrierLoc}/${policeBarrierMax}`, undefined, undefined, ColorPalette.Blue);
+                    // End debug
+                    
                     policeSprite.setVelocity(0, canProceed ? 3 : 0);
 
                     if (policeBarrierLoc === 5) {
@@ -631,7 +635,7 @@ function showPages(pageName: string) {
                     }
                 }, 2500);
                 const thresholdX = policeSetTileId * tileW;
-                const indicator = new Indication(() => (playerSprite.x > thresholdX && introSprite.x > thresholdX), 0, 110, 100);
+                const indicator = new Indication(() => (playerSprite.x > thresholdX && introSprite.x > thresholdX), 90, 110, 100);
 				indicator.autoDestroy = true;
 				const furtherNotifier = Equivalent.setInterval(() => {
 
@@ -836,7 +840,7 @@ function showPages(pageName: string) {
 
             const dialogs = {
                 performance: new Dialoger.DialogText(
-                    ["剧本大多数时候“结合时事”，", "比如到了过冬的季节，", "就会讲述过冬的故事。"],
+                    ["剧本大多数时候'结合时事'，", "比如到了过冬的季节，", "就会讲述过冬的故事。"],
                     [2200, 1800, 1800, 1800],
                     [3000, 2400, 2400, 2400],
                     [ColorPalette.Black, ColorPalette.Black, ColorPalette.Black, ColorPalette.Black]
@@ -844,7 +848,7 @@ function showPages(pageName: string) {
             };
 
             // Not ready right now, so commented to ensure compiler to work normally
-            tiles.setTilemap(Customized.village.tilemap);
+            tiles.setTilemap(Customized.villagePath.tilemap);
 
             // Generate random performer
             const numberOfPerformer = 5;
