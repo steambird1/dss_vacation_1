@@ -321,6 +321,7 @@ class Indication {
 	    indicationSprite.setFlag(SpriteFlag.RelativeToCamera, true);
 		indicationSprite.setFlag(SpriteFlag.Ghost, true);
 		this.sprite = indicationSprite;
+        this.onEvent = () => {};
 		this.intervalId = Equivalent.setInterval(() => {
 			if (predicate()) {
 				this.onEvent();
@@ -473,7 +474,7 @@ function showPages(pageName: string) {
                 ),
                 // Special dialog for 1950 scene...
                 // TODO: also consider a dialog for "after-that" (telling that there is a traffic control)
-                traffic: new Dialoger.DialogText(["要走快点了。", "人太多的地方会有交通管制。"], [1200, 2200], [2000, 4000], [ColorPalette.Black]),
+                traffic: new Dialoger.DialogText(["要走快点了。", "外滩人太多，", "会有交通管制。"], [1200, 1500, 1700], [2000, 2500, 2500], [ColorPalette.Black, ColorPalette.Black, ColorPalette.Black]),
                 trafficPolice: new Dialoger.DialogText(["前面人很多！", "要交通管制了！"], [1400, 1800], [2500, 2400], [ColorPalette.Black, ColorPalette.Black]),
                 firework: new Dialoger.DialogText(
                     ["这时候，会有烟花表演。", "许多人都会来看。", "尽管当时还是单休，", "大家都会这样享受这个假期"],
@@ -486,6 +487,12 @@ function showPages(pageName: string) {
               requireRush: false,
               fireworkReady: false
             };
+
+            // debug
+            buttonEvents.buttonB.push(new EventLoader(() => {
+                game.showLongText(`speaker: ${introSpeaker.dialog.currentId}/${introSpeaker.dialog.length}; status:${introSpeaker.isActive}|${introSpeaker.isSpeaking}`, DialogLayout.Top);
+            }));
+            // end.
 
             const paraders = ParadeManager.loadParadeGroup(
                 // This is not well tested. Still, parade walkers are stuck somewhere...
@@ -609,7 +616,7 @@ function showPages(pageName: string) {
                 const policeSetBarrier = Equivalent.setInterval(() => {
                     let canProceed = policeBarrierLoc <= policeBarrierMax;
 
-                    while (policeBarrierLoc <= policeBarrierMax
+                    while (policeBarrierLoc < policeBarrierMax
                       && policeSprite.y >= policeBarrierLoc * tileH) {
                             const barrierSprite = sprites.create(assets.image`policeBarrier`, SpriteKind.Police);
                             barrierSprite.setPosition(policeSetTileId * tileW, (policeBarrierLoc * tileH) + (tileH >> 1));
@@ -627,7 +634,7 @@ function showPages(pageName: string) {
                         status.requireRush = true;
                         introSpeaker.dialog = dialog.traffic;
                         introFollower.follow();
-                        policeSpeaker.onDialog = (id) => true;
+                        policeSpeaker.onDialog = (id) => true;  // Force to interrupt dialog
                     }
                     if (policeBarrierLoc === 8) {
                         // TODO: If further plot requires, add removal of barriers

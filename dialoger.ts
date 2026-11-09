@@ -29,12 +29,15 @@ namespace Dialoger {
 
         speak(sprite: Sprite): boolean {
             if (this.content.length <= 0) return true;
-            sprite.sayText(this.content[this.currentId], this.interval[this.currentId], undefined, this.color[this.currentId]);
-            this.currentId++;
             if (this.currentId >= this.content.length) {
+                // Cleanser should be executed here instead
+                sprite.sayText("", 1);
+                // Reset will reset current Id as well.
                 this.reset();
                 return true;
             }
+            sprite.sayText(this.content[this.currentId], this.interval[this.currentId], undefined, this.color[this.currentId]);
+            this.currentId++;
             return false;
         }
 
@@ -47,6 +50,12 @@ namespace Dialoger {
           this.interval.push(interval);
           this.intervalTotal.push(intervalTotal);
           this.color.push(color);
+        }
+
+        intervalOf(idx: number): number {
+            if (idx == 0) return 0;
+            if (idx > this.length || idx < 0) throw `Incorrect index!`;
+            return this.intervalTotal[idx - 1];
         }
 
         get length() {
@@ -97,18 +106,31 @@ namespace Dialoger {
             }
             if (this.isSpeaking) {
                 const currTime = game.runtime();
+                const waitingLimit = this.lastRun + this.dialog.intervalOf(this.dialog.currentId);
                 if (this.dialog.intervalTotal.length &&
-                    currTime > this.lastRun + this.dialog.intervalTotal[this.dialog.currentId]) {
+                    currTime > waitingLimit) {
+                    // debug
+                    // this.dialog.content.forEach((val, idx) => {
+                        // game.showLongText(`#${idx}:\n${val}`, DialogLayout.Full);
+                    // });
+                    // end debug
                     if (this.onDialog(this.dialog.currentId)) {
                         const result = this.dialog.speak(this.mySprite);
+                        // Debug
+                        // game.showLongText(`Dialog ${this.dialog.currentId}/${this.dialog.length}:${result}`, DialogLayout.Top);
+                        // End debug
                         if (result) {
-                            // I assume that this can fix the problem of empty dialog
-                            this.mySprite.sayText("", 1);
+                            // I assumed that this can fix the problem of empty dialog
+                            // But this can't. Instead, this will clear the last content.
+                            //this.mySprite.sayText("", 1);
                             this.onDialogFinish();
                         }
                         
                     }
                     this.lastRun = currTime;
+                } else {
+                    // debug
+                    //this.mySprite.sayText(`Speaking: ${this.dialog.currentId}, Waiting(dialog): ${waitingLimit - currTime}`, undefined, undefined, 4 + (this.dialog.currentId % 11));
                 }
             }
         }
