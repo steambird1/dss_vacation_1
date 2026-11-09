@@ -4,7 +4,6 @@
         "noImplicitAny": false,
         "outDir": "built",
         "rootDir": ".",
-        "ignoreDeprecations": "6.0",
         "strict": true,
         "strictPropertyInitialization": false,
         "strictNullChecks": false,

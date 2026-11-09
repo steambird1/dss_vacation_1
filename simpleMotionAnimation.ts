@@ -105,7 +105,7 @@ namespace CombinedMotions {
     export class RestrictedFollower {
         sprite: Sprite;
         minDistance: number;
-        currentFollowing: Sprite;
+		currentFollowing: Sprite;
         myEvent: EventLoader;
         speed: number;
         turnRate: number;
@@ -116,7 +116,7 @@ namespace CombinedMotions {
             this.minDistance = minDistance;
             this.currentFollowing = following;
             this.speed = speed;
-            this.turnRate = turnRate;
+			this.turnRate = turnRate;
             this.myEvent = new EventLoader(() => {
                 if (distance(this.sprite.x, this.sprite.y, this.currentFollowing.x, this.currentFollowing.y) < this.minDistance) {
                     this.sprite.unfollow();
@@ -135,7 +135,41 @@ namespace CombinedMotions {
             this.sprite.unfollow();
             this.myEvent.enabled = false;
         }
-    }
+	}
+
+	export enum FollowingState {
+		following = 1,
+		unfollowing = 0,
+		ready = 2
+	}
+
+	export class EventRestrictedFollower extends RestrictedFollower {
+		currentState: FollowingState
+		onStateChange: (newState: FollowingState, oldState: FollowingState) => void;
+
+		constructor(sprite: Sprite, following: Sprite, minDistance: number, speed: number = 40, turnRate: number = 100) {
+			super(sprite, following, minDistance, speed, turnRate);
+			this.currentState = FollowingState.ready;
+			this.onStateChange = (_var1, _var2) => {};
+		}
+
+		setState(state: FollowingState) {
+			if (this.currentState !== state) {
+				this.onStateChange(state, this.currentState);
+				this.currentState = state;
+			}
+		}
+
+		follow(): void {
+			this.setState(FollowingState.following);
+			super.follow();
+		}
+
+		unfollow(): void {
+			this.setState(FollowingState.unfollowing);
+			super.unfollow();
+		}
+	}
 
     export function load() {
         reload();

@@ -251,7 +251,7 @@ const introSpeaker = new Dialoger.DialogSprite(introSprite,
     [playerSprite],
     emptySpeaker,
     3 * tileW, 5 * tileW);
-const introFollower = new CombinedMotions.RestrictedFollower(introSprite, playerSprite, 20);
+const introFollower = new CombinedMotions.EventRestrictedFollower(introSprite, playerSprite, 20);
 
 
 const deferredCleans = new EventLoaders<EventLoader>();
@@ -378,9 +378,10 @@ function showPages(pageName: string) {
     clearText();
     normalPlayerConfig(true);
     Equivalent.popScene();
-    Equivalent.pushScene();
+	Equivalent.pushScene();
+	introFollower.onStateChange = (_v1, _v2) => { };
     introFollower.unfollow();
-    introSpeaker.onDialogFinish = () => { };
+	introSpeaker.onDialogFinish = () => { };
 
     moveLeftHandler = () => { };
     moveRightHandler = () => { };
@@ -796,7 +797,7 @@ function showPages(pageName: string) {
 					};
 					if (reaching(playerSprite) && reaching(introSprite)) {
 						playerSprite.setFlag(SpriteFlag.Invisible, true);
-p						playerMover.configButtons(false);
+						playerMover.configButtons(false);
 						// Stay in current display and let car move to guarantee involvement
 						Equivalent.setTimeout(() => {
 							introSprite.setFlag(SpriteFlag.Invisible, true);
@@ -943,11 +944,26 @@ p						playerMover.configButtons(false);
         }
 			break;
 		case "scene1990": {
+			// TODO: For this scene instead consider forcing spot
+			//
+			// IMPORTANT SETTING: With REDUCED PARTICIPATION
+			// we suggest a reduction of connection in today's festivals.
+			//
+			// TODO: Must edit the map, placing things together
+			// in order to make everything continuous.
 
 			const paintings = {
 				wallArea: new Rectangle(0, 5 * tileH, 9 * tileW, 5 * tileH),
-				pupilDistArea: new Rectangle(0.5 * tileW, 6 * tileH, 9 * tileW, 8 * tileH),
+				pupilDistArea: new Rectangle(0.5 * tileW, 6 * tileH, 9 * tileW, 7.5 * tileH),
+				pickupStart: {
+					x: 0.5 * tileW,
+					y: 8 * tileH
+				},
 				pupilCount: 6
+			};
+
+			const dialogs = {
+				cheers: "放假啦！"
 			};
 
 			const schoolMap = Customized.primarySchool.result;
@@ -962,8 +978,31 @@ p						playerMover.configButtons(false);
 				pupilList.push(pupil);
 			}
 
-			// TODO: Speaker picking up...
+			// Add the special pupil
+			const daughter = sprites.create(Customized.pupil1.steady, SpriteKind.Introducer);
+			const daughterLoc = paintings.pupilDistArea.pickRandom(1);
+			daughter.setPosition(daughterLoc.x, daughterLoc.y);
+			daughter.sayText(dialogs.cheers, 1500);
 
+			// TODO: Speaker picking up...
+			introSprite.setFlag(SpriteFlag.Invisible, true);
+
+			const goingHome = () => {
+
+			};
+
+			Equivalent.setTimeout(() => {
+				introSprite.setFlag(SpriteFlag.Invisible, false);
+				introSprite.setPosition(paintings.pickupStart.x, paintings.pickupStart.y);
+				introFollower.currentFollowing = daughter;
+				introFollower.follow();
+				introFollower.onStateChange = (oldState, newState) => {
+					if (newState === CombinedMotions.FollowingState.unfollowing) {
+						introFollower.onStateChange = (_v1, _v2) => { };
+						goingHome();
+					}
+				};
+			}, 2500);
 
 		}
 			break;
