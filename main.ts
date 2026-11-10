@@ -154,6 +154,7 @@ namespace FleetManager {
 
     constructor(model: () => Sprite, modelSize: number,
       totalCount: number, exitLoc: number = 0) {
+      this.cars = [];
       this.model = model;
       this.modelSize = modelSize;
       this.totalCount = totalCount;
@@ -342,8 +343,10 @@ class Portal {
 	sprite: Sprite;
 
 	constructor(x: number, y: number) {
-		this.sprite = sprites.create(Customized.images.gateImage, SpriteKind.Indicator);
-		this.sprite.setPosition(x, y);
+        const portalAnimation = Customized.teleportGate.animation;
+		this.sprite = sprites.create(portalAnimation.scenes[0], SpriteKind.Indicator);
+        this.sprite.setPosition(x, y);
+        portalAnimation.showOnSprite(this.sprite, true);
 	}
 
 	load(targetAction: () => void): EventLoader {
@@ -518,10 +521,16 @@ function showPages(pageName: string) {
                 Customized.animations.marineTile(500)
             );
             deferredCleans.push(new EventLoader(() => {
+                // debug
+                game.showLongText("Destory parader!", DialogLayout.Bottom);
+                // end
                 Equivalent.clearInterval(marineEffectId);
                 sprites.destroyAllSpritesOfKind(SpriteKind.ParadeWalker);
                 sprites.destroyAllSpritesOfKind(SpriteKind.Police);
                 sprites.destroyAllSpritesOfKind(SpriteKind.NormalCrowd);
+                // debug
+                game.showLongText("Parader destroyed **", DialogLayout.Bottom);
+                // end
             }));
 
             let crowdLineupX = 28 * tileW;
@@ -931,7 +940,11 @@ function showPages(pageName: string) {
           // Must be stayed somewhere
             const paintings = {
               fleetY: 8 * tileH,
-              fleetCount: 6
+              fleetCount: 6,
+              speakerLocation: {
+                  x: screen.width / 2,
+                  y: 2.5 * tileH
+              }
             };
             const fleet = new FleetManager.Fleet(() => {
               const result = sprites.create(sprites.vehicle.carBlueRight);
@@ -947,6 +960,10 @@ function showPages(pageName: string) {
             };
 
             const pureSpeaker = sprites.create(img`.`, SpriteKind.TextDisplayer);
+            pureSpeaker.setPosition(paintings.speakerLocation.x, paintings.speakerLocation.y);
+
+            tiles.setCurrentTilemap(Customized.villagePath.tilemap);
+
             const pureDialog = new Dialoger.DialogSpriteBase(pureSpeaker, dialogs.narration);
             pureDialog.isActive = true;
             pureDialog.onDialogFinish = () => {

@@ -245,6 +245,10 @@ namespace TileAnimation {
                 }
             }, this.interval);
         }
+
+        showOnSprite(sprite: Sprite, persistent: boolean = true) {
+            animation.runImageAnimation(sprite, this.scenes, this.interval, persistent);
+        }
     }
 
     export function randomAnimation(xStart: number, yStart: number, xEnd: number, yEnd: number,
