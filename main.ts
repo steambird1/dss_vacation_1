@@ -993,11 +993,11 @@ function showPages(pageName: string) {
 			const dialogs = {
 				cheers: "放假啦！"
 			};
-
+            /*
 			const schoolMap = Customized.primarySchool.result;
 			schoolMap.wallAreas.push(paintings.wallArea);
 			tiles.setTilemap(schoolMap.outputTilemap());
-
+            */
 			const pupilList = [];
 			for (let i = 0; i < paintings.pupilCount; i++) {
 				const pupil = sprites.create(Customized.pupil2.steady, SpriteKind.ParadeWalker);
