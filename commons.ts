@@ -380,11 +380,16 @@ namespace Customized {
 
     protected uniqueTensors(): { uniques: Image[], mapping: Buffer } {
         const uniqueTensors: Image[] = [];
-          const tmpBuffer = Buffer.create(this.width * this.height);
-          for (let i = 0; i < this.tensor.length; i++) {
-              if (uniqueTensors.indexOf(this.tensor[i]) === -1) {
+		const tmpBuffer = Buffer.create(4 + this.width * this.height);
+		tmpBuffer.setNumber(NumberFormat.UInt16LE, 0, this.width);
+		tmpBuffer.setNumber(NumberFormat.UInt16LE, 2, this.height);
+		for (let i = 0; i < this.tensor.length; i++) {
+			const indexId = uniqueTensors.indexOf(this.tensor[i]);
+              if (indexId === -1) {
                   uniqueTensors.push(this.tensor[i]);
-                  tmpBuffer.setUint8(i, uniqueTensors.length - 1);
+                  tmpBuffer.setUint8(4 + i, uniqueTensors.length - 1);
+			  } else {
+				  tmpBuffer.setUint8(4 + i, indexId);
               }
         }
         return { uniques: uniqueTensors, mapping: tmpBuffer };

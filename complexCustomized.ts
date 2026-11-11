@@ -1416,562 +1416,562 @@ const result = new CombinedTiles([
 	}
 
 	export namespace primarySchool {
-	// tile1: used 1 time
+		// tile1: used 1 time
 
-	const tile1 = img`
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 5 5 5 5
-	9 9 9 9 9 9 9 9 9 9 5 5 5 5 5 5
-	9 9 9 9 9 9 9 9 5 5 5 5 5 5 5 5
-	9 9 9 9 9 9 9 9 5 5 5 5 5 5 5 5
-	9 9 9 9 9 9 9 5 5 5 5 5 5 5 5 5
-	9 9 9 9 9 9 9 5 5 5 5 5 5 5 5 5
-	9 9 9 9 9 9 5 5 5 5 5 5 5 5 5 5
-	9 9 9 9 9 9 5 5 5 5 5 5 5 5 5 5
-	9 9 9 9 9 9 5 5 5 5 5 5 5 5 5 5
-	9 9 9 9 9 9 5 5 5 5 5 5 5 5 5 5
-	9 9 9 9 9 9 5 5 5 5 5 5 5 5 5 5
-	9 9 9 9 9 9 9 5 5 5 5 5 5 5 5 5
-	`;
+		const tile1 = img`
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 5 5 5 5
+		9 9 9 9 9 9 9 9 9 9 5 5 5 5 5 5
+		9 9 9 9 9 9 9 9 5 5 5 5 5 5 5 5
+		9 9 9 9 9 9 9 9 5 5 5 5 5 5 5 5
+		9 9 9 9 9 9 9 5 5 5 5 5 5 5 5 5
+		9 9 9 9 9 9 9 5 5 5 5 5 5 5 5 5
+		9 9 9 9 9 9 5 5 5 5 5 5 5 5 5 5
+		9 9 9 9 9 9 5 5 5 5 5 5 5 5 5 5
+		9 9 9 9 9 9 5 5 5 5 5 5 5 5 5 5
+		9 9 9 9 9 9 5 5 5 5 5 5 5 5 5 5
+		9 9 9 9 9 9 5 5 5 5 5 5 5 5 5 5
+		9 9 9 9 9 9 9 5 5 5 5 5 5 5 5 5
+		`;
 
-	// tile2: used 1 time
+		// tile2: used 1 time
 
-	const tile2 = img`
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	5 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	5 5 5 9 9 9 9 9 9 9 9 9 9 9 9 9
-	5 5 5 5 5 9 9 9 9 9 9 9 9 9 9 9
-	5 5 5 5 5 9 9 9 9 9 9 9 9 9 9 9
-	5 5 5 5 5 5 9 9 9 9 9 9 9 9 9 9
-	5 5 5 5 5 5 9 9 9 9 9 9 9 9 9 9
-	5 5 5 5 5 5 5 9 9 9 9 9 9 9 9 9
-	5 5 5 5 5 5 5 9 9 9 9 9 9 9 9 9
-	5 5 5 5 5 5 5 9 9 9 9 9 9 9 9 9
-	5 5 5 5 5 5 5 9 9 9 9 9 9 9 9 9
-	5 5 5 5 5 5 5 9 9 9 9 9 9 9 9 9
-	5 5 5 5 5 5 9 9 9 9 9 9 9 9 9 9
-	`;
+		const tile2 = img`
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		5 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		5 5 5 9 9 9 9 9 9 9 9 9 9 9 9 9
+		5 5 5 5 5 9 9 9 9 9 9 9 9 9 9 9
+		5 5 5 5 5 9 9 9 9 9 9 9 9 9 9 9
+		5 5 5 5 5 5 9 9 9 9 9 9 9 9 9 9
+		5 5 5 5 5 5 9 9 9 9 9 9 9 9 9 9
+		5 5 5 5 5 5 5 9 9 9 9 9 9 9 9 9
+		5 5 5 5 5 5 5 9 9 9 9 9 9 9 9 9
+		5 5 5 5 5 5 5 9 9 9 9 9 9 9 9 9
+		5 5 5 5 5 5 5 9 9 9 9 9 9 9 9 9
+		5 5 5 5 5 5 5 9 9 9 9 9 9 9 9 9
+		5 5 5 5 5 5 9 9 9 9 9 9 9 9 9 9
+		`;
 
-	// tile3: used 9 times
+		// tile3: used 9 times
 
-	const tile3 = img`
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	`;
+		const tile3 = img`
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		`;
 
-	// tile4: used 1 time
+		// tile4: used 1 time
 
-	const tile4 = img`
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
-	1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
-	1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
-	1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
-	1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
-	1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	`;
+		const tile4 = img`
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+		1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+		1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+		1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+		1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+		1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		`;
 
-	// tile5: used 1 time
+		// tile5: used 1 time
 
-	const tile5 = img`
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 e
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 e
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 e
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 e
-	1 1 1 1 1 1 1 1 9 9 9 9 9 9 9 e
-	1 1 1 1 1 1 1 1 9 9 9 9 9 9 9 e
-	1 1 1 1 1 1 1 1 9 9 9 9 9 9 9 e
-	1 1 1 1 1 1 1 1 9 9 9 9 9 9 9 e
-	1 1 1 1 1 1 1 1 9 9 9 9 9 9 9 e
-	1 1 1 1 1 1 1 1 9 9 9 9 9 9 9 e
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 e
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 e
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 e
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 e
-	`;
+		const tile5 = img`
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 e
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 e
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 e
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 e
+		1 1 1 1 1 1 1 1 9 9 9 9 9 9 9 e
+		1 1 1 1 1 1 1 1 9 9 9 9 9 9 9 e
+		1 1 1 1 1 1 1 1 9 9 9 9 9 9 9 e
+		1 1 1 1 1 1 1 1 9 9 9 9 9 9 9 e
+		1 1 1 1 1 1 1 1 9 9 9 9 9 9 9 e
+		1 1 1 1 1 1 1 1 9 9 9 9 9 9 9 e
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 e
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 e
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 e
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 e
+		`;
 
-	// tile6: used 1 time
+		// tile6: used 1 time
 
-	const tile6 = img`
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	2 2 2 2 2 2 2 2 2 2 2 2 9 9 9 9
-	2 2 2 2 2 2 2 2 2 2 2 2 9 9 9 9
-	2 2 2 2 2 2 2 2 2 2 2 2 9 9 9 9
-	2 2 2 2 2 2 2 2 2 2 2 2 9 9 9 9
-	2 2 2 2 2 2 2 2 2 2 2 2 9 9 9 9
-	2 2 2 2 2 2 2 2 2 2 2 2 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	`;
+		const tile6 = img`
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		2 2 2 2 2 2 2 2 2 2 2 2 9 9 9 9
+		2 2 2 2 2 2 2 2 2 2 2 2 9 9 9 9
+		2 2 2 2 2 2 2 2 2 2 2 2 9 9 9 9
+		2 2 2 2 2 2 2 2 2 2 2 2 9 9 9 9
+		2 2 2 2 2 2 2 2 2 2 2 2 9 9 9 9
+		2 2 2 2 2 2 2 2 2 2 2 2 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		`;
 
-	// tile7: used 1 time
+		// tile7: used 1 time
 
-	const tile7 = img`
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
-	1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
-	1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
-	1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
-	1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
-	1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
-	`;
+		const tile7 = img`
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+		1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+		1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+		1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+		1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+		1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+		`;
 
-	// tile8: used 1 time
+		// tile8: used 1 time
 
-	const tile8 = img`
-	9 9 9 9 9 9 9 5 5 5 5 5 5 5 5 5
-	9 9 9 9 9 9 9 9 5 5 5 5 5 5 5 5
-	9 9 9 9 9 9 9 9 5 5 5 5 5 5 5 5
-	9 9 9 9 9 9 9 9 9 9 5 5 5 5 5 5
-	9 9 9 9 9 9 9 9 9 9 9 9 5 5 5 5
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	`;
+		const tile8 = img`
+		9 9 9 9 9 9 9 5 5 5 5 5 5 5 5 5
+		9 9 9 9 9 9 9 9 5 5 5 5 5 5 5 5
+		9 9 9 9 9 9 9 9 5 5 5 5 5 5 5 5
+		9 9 9 9 9 9 9 9 9 9 5 5 5 5 5 5
+		9 9 9 9 9 9 9 9 9 9 9 9 5 5 5 5
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		`;
 
-	// tile9: used 1 time
+		// tile9: used 1 time
 
-	const tile9 = img`
-	5 5 5 5 5 5 9 9 9 9 9 9 9 9 9 9
-	5 5 5 5 5 9 9 9 9 9 9 9 9 9 9 9
-	5 5 5 5 5 9 9 9 9 9 9 9 9 9 9 9
-	5 5 5 9 9 9 9 9 9 9 9 9 9 9 9 9
-	5 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	`;
+		const tile9 = img`
+		5 5 5 5 5 5 9 9 9 9 9 9 9 9 9 9
+		5 5 5 5 5 9 9 9 9 9 9 9 9 9 9 9
+		5 5 5 5 5 9 9 9 9 9 9 9 9 9 9 9
+		5 5 5 9 9 9 9 9 9 9 9 9 9 9 9 9
+		5 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		`;
 
-	// tile10: used 1 time
+		// tile10: used 1 time
 
-	const tile10 = img`
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 2 2 2 2 2 2 2 2
-	9 9 9 9 9 9 9 9 2 2 2 2 2 2 2 2
-	9 9 9 9 9 9 9 9 2 2 2 2 2 2 2 2
-	9 9 9 9 9 9 9 9 2 2 2 2 2 2 2 2
-	2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
-	2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
-	2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
-	2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
-	`;
+		const tile10 = img`
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 2 2 2 2 2 2 2 2
+		9 9 9 9 9 9 9 9 2 2 2 2 2 2 2 2
+		9 9 9 9 9 9 9 9 2 2 2 2 2 2 2 2
+		9 9 9 9 9 9 9 9 2 2 2 2 2 2 2 2
+		2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
+		2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
+		2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
+		2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
+		`;
 
-	// tile11: used 1 time
+		// tile11: used 1 time
 
-	const tile11 = img`
-	9 9 9 9 9 9 9 9 2 2 2 2 2 2 2 2
-	9 9 9 9 9 9 9 9 2 2 2 2 2 2 2 2
-	9 9 9 9 9 9 9 9 2 2 2 2 2 2 2 2
-	9 9 9 9 9 9 9 9 2 2 2 2 2 2 2 2
-	2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
-	2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
-	2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
-	2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
-	2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
-	2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
-	2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
-	2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
-	2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
-	2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
-	2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
-	2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
-	`;
+		const tile11 = img`
+		9 9 9 9 9 9 9 9 2 2 2 2 2 2 2 2
+		9 9 9 9 9 9 9 9 2 2 2 2 2 2 2 2
+		9 9 9 9 9 9 9 9 2 2 2 2 2 2 2 2
+		9 9 9 9 9 9 9 9 2 2 2 2 2 2 2 2
+		2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
+		2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
+		2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
+		2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
+		2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
+		2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
+		2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
+		2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
+		2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
+		2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
+		2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
+		2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
+		`;
 
-	// tile12: used 1 time
+		// tile12: used 1 time
 
-	const tile12 = img`
-	2 2 2 2 2 2 2 2 9 9 9 9 9 9 9 9
-	2 2 2 2 2 2 2 2 9 9 9 9 9 9 9 9
-	2 2 2 2 2 2 2 2 9 9 9 9 9 9 9 9
-	2 2 2 2 2 2 2 2 9 9 9 9 9 9 9 9
-	2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
-	2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
-	2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
-	2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
-	2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
-	2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
-	2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
-	2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
-	2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
-	2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
-	2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
-	2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
-	`;
+		const tile12 = img`
+		2 2 2 2 2 2 2 2 9 9 9 9 9 9 9 9
+		2 2 2 2 2 2 2 2 9 9 9 9 9 9 9 9
+		2 2 2 2 2 2 2 2 9 9 9 9 9 9 9 9
+		2 2 2 2 2 2 2 2 9 9 9 9 9 9 9 9
+		2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
+		2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
+		2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
+		2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
+		2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
+		2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
+		2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
+		2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
+		2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
+		2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
+		2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
+		2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
+		`;
 
-	// tile13: used 1 time
+		// tile13: used 1 time
 
-	const tile13 = img`
-	9 9 9 9 9 9 9 9 1 1 1 1 1 1 1 1
-	9 9 9 9 9 9 9 9 1 1 1 1 1 1 1 1
-	9 9 9 9 9 9 9 9 1 1 1 1 1 1 1 1
-	9 9 9 9 9 9 9 9 1 1 1 1 1 1 1 1
-	9 9 9 9 9 9 9 9 1 1 1 1 1 1 1 1
-	9 9 9 9 9 9 9 9 1 1 1 1 1 1 1 1
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	2 2 2 2 2 2 2 2 9 9 9 9 9 9 9 9
-	2 2 2 2 2 2 2 2 9 9 9 9 9 9 9 9
-	2 2 2 2 2 2 2 2 9 9 9 9 9 9 9 9
-	2 2 2 2 2 2 2 2 9 9 9 9 9 9 9 9
-	2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
-	2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
-	2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
-	2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
-	`;
+		const tile13 = img`
+		9 9 9 9 9 9 9 9 1 1 1 1 1 1 1 1
+		9 9 9 9 9 9 9 9 1 1 1 1 1 1 1 1
+		9 9 9 9 9 9 9 9 1 1 1 1 1 1 1 1
+		9 9 9 9 9 9 9 9 1 1 1 1 1 1 1 1
+		9 9 9 9 9 9 9 9 1 1 1 1 1 1 1 1
+		9 9 9 9 9 9 9 9 1 1 1 1 1 1 1 1
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		2 2 2 2 2 2 2 2 9 9 9 9 9 9 9 9
+		2 2 2 2 2 2 2 2 9 9 9 9 9 9 9 9
+		2 2 2 2 2 2 2 2 9 9 9 9 9 9 9 9
+		2 2 2 2 2 2 2 2 9 9 9 9 9 9 9 9
+		2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
+		2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
+		2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
+		2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
+		`;
 
-	// tile14: used 1 time
+		// tile14: used 1 time
 
-	const tile14 = img`
-	1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
-	1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
-	1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
-	1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
-	1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
-	1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	`;
+		const tile14 = img`
+		1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+		1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+		1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+		1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+		1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+		1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		`;
 
-	// tile15: used 4 times
+		// tile15: used 4 times
 
-	const tile15 = img`
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
-	2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
-	2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
-	2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
-	2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
-	`;
+		const tile15 = img`
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+		2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
+		2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
+		2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
+		2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
+		`;
 
-	// tile16: used 8 times
+		// tile16: used 8 times
 
-	const tile16 = img`
-	1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
-	1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
-	d d d d d d d d d d d d d d d d
-	d d d d d d d d d d d d d d d d
-	d d d d d d d d d d d d d d d d
-	d d d d d d d d d d d d d d d d
-	d d d d d d d d d d d d d d d d
-	d d d d d d d d d d d d d d d d
-	d d d d 1 1 1 1 1 1 1 1 d d d d
-	d d d d 1 9 9 9 1 9 9 1 d d d d
-	d d d d 1 9 9 9 1 9 9 1 d d d d
-	d d d d 1 9 9 9 1 9 9 1 d d d d
-	d d d d 1 9 9 9 1 9 9 1 d d d d
-	d d d d 1 9 9 9 1 9 9 1 d d d d
-	d d d d 1 9 9 9 1 9 9 1 d d d d
-	d d d d 1 9 9 9 1 9 9 1 d d d d
-	`;
+		const tile16 = img`
+		1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+		1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+		d d d d d d d d d d d d d d d d
+		d d d d d d d d d d d d d d d d
+		d d d d d d d d d d d d d d d d
+		d d d d d d d d d d d d d d d d
+		d d d d d d d d d d d d d d d d
+		d d d d d d d d d d d d d d d d
+		d d d d 1 1 1 1 1 1 1 1 d d d d
+		d d d d 1 9 9 9 1 9 9 1 d d d d
+		d d d d 1 9 9 9 1 9 9 1 d d d d
+		d d d d 1 9 9 9 1 9 9 1 d d d d
+		d d d d 1 9 9 9 1 9 9 1 d d d d
+		d d d d 1 9 9 9 1 9 9 1 d d d d
+		d d d d 1 9 9 9 1 9 9 1 d d d d
+		d d d d 1 9 9 9 1 9 9 1 d d d d
+		`;
 
-	// tile17: used 18 times
+		// tile17: used 18 times
 
-	const tile17 = img`
-	7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7
-	7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7
-	7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7
-	7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7
-	7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7
-	7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7
-	7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7
-	7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7
-	7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7
-	7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7
-	7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7
-	7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7
-	7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7
-	7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7
-	7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7
-	7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7
-	`;
+		const tile17 = img`
+		7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7
+		7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7
+		7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7
+		7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7
+		7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7
+		7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7
+		7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7
+		7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7
+		7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7
+		7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7
+		7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7
+		7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7
+		7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7
+		7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7
+		7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7
+		7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7
+		`;
 
-	// tile18: used 7 times
+		// tile18: used 7 times
 
-	const tile18 = img`
-	d d d d 1 9 9 9 1 9 9 1 d d d d
-	d d d d 1 9 9 9 1 9 9 1 d d d d
-	d d d d 1 9 9 9 1 9 9 1 d d d d
-	d d d d 1 1 1 1 1 1 1 1 d d d d
-	d d d d d d d d d d d d d d d d
-	d d d d d d d d d d d d d d d d
-	d d d d d d d d d d d d d d d d
-	d d d d d d d d d d d d d d d d
-	d d d d 1 1 1 1 1 1 1 1 d d d d
-	d d d d 1 9 9 9 1 9 9 1 d d d d
-	d d d d 1 9 9 9 1 9 9 1 d d d d
-	d d d d 1 9 9 9 1 9 9 1 d d d d
-	d d d d 1 9 9 9 1 9 9 1 d d d d
-	d d d d 1 9 9 9 1 9 9 1 d d d d
-	d d d d 1 9 9 9 1 9 9 1 d d d d
-	d d d d 1 9 9 9 1 9 9 1 d d d d
-	`;
+		const tile18 = img`
+		d d d d 1 9 9 9 1 9 9 1 d d d d
+		d d d d 1 9 9 9 1 9 9 1 d d d d
+		d d d d 1 9 9 9 1 9 9 1 d d d d
+		d d d d 1 1 1 1 1 1 1 1 d d d d
+		d d d d d d d d d d d d d d d d
+		d d d d d d d d d d d d d d d d
+		d d d d d d d d d d d d d d d d
+		d d d d d d d d d d d d d d d d
+		d d d d 1 1 1 1 1 1 1 1 d d d d
+		d d d d 1 9 9 9 1 9 9 1 d d d d
+		d d d d 1 9 9 9 1 9 9 1 d d d d
+		d d d d 1 9 9 9 1 9 9 1 d d d d
+		d d d d 1 9 9 9 1 9 9 1 d d d d
+		d d d d 1 9 9 9 1 9 9 1 d d d d
+		d d d d 1 9 9 9 1 9 9 1 d d d d
+		d d d d 1 9 9 9 1 9 9 1 d d d d
+		`;
 
-	// tile19: used 7 times
+		// tile19: used 7 times
 
-	const tile19 = img`
-	d d d d 1 9 9 1 9 9 9 1 d d d d
-	d d d d 1 9 9 1 9 9 9 1 d d d d
-	d d d d 1 9 9 1 9 9 9 1 d d d d
-	d d d d 1 1 1 1 1 1 1 1 d d d d
-	d d d d d d d d d d d d d d d d
-	d d d d d d d d d d d d d d d d
-	d d d d d d d d d d d d d d d d
-	d d d d d d d d d d d d d d d d
-	d d d d 1 1 1 1 1 1 1 1 d d d d
-	d d d d 1 9 9 1 9 9 9 1 d d d d
-	d d d d 1 9 9 1 9 9 9 1 d d d d
-	d d d d 1 9 9 1 9 9 9 1 d d d d
-	d d d d 1 9 9 1 9 9 9 1 d d d d
-	d d d d 1 9 9 1 9 9 9 1 d d d d
-	d d d d 1 9 9 1 9 9 9 1 d d d d
-	d d d d 1 9 9 1 9 9 9 1 d d d d
-	`;
+		const tile19 = img`
+		d d d d 1 9 9 1 9 9 9 1 d d d d
+		d d d d 1 9 9 1 9 9 9 1 d d d d
+		d d d d 1 9 9 1 9 9 9 1 d d d d
+		d d d d 1 1 1 1 1 1 1 1 d d d d
+		d d d d d d d d d d d d d d d d
+		d d d d d d d d d d d d d d d d
+		d d d d d d d d d d d d d d d d
+		d d d d d d d d d d d d d d d d
+		d d d d 1 1 1 1 1 1 1 1 d d d d
+		d d d d 1 9 9 1 9 9 9 1 d d d d
+		d d d d 1 9 9 1 9 9 9 1 d d d d
+		d d d d 1 9 9 1 9 9 9 1 d d d d
+		d d d d 1 9 9 1 9 9 9 1 d d d d
+		d d d d 1 9 9 1 9 9 9 1 d d d d
+		d d d d 1 9 9 1 9 9 9 1 d d d d
+		d d d d 1 9 9 1 9 9 9 1 d d d d
+		`;
 
-	// tile20: used 4 times
+		// tile20: used 4 times
 
-	const tile20 = img`
-	9 9 9 9 9 9 e e e e 9 9 9 9 9 9
-	9 9 9 9 9 9 e e e e 9 9 9 9 9 9
-	9 9 9 9 9 9 e e e e 9 9 9 9 9 9
-	9 9 9 9 9 9 e e e e 9 9 9 9 9 9
-	9 9 9 9 9 9 e e e e 9 9 9 9 9 9
-	9 9 9 9 9 9 e e e e 9 9 9 9 9 9
-	9 9 9 9 9 9 e e e e 9 9 9 9 9 9
-	9 9 9 9 9 9 e e e e 9 9 9 9 9 9
-	9 9 9 9 9 9 e e e e 9 9 9 9 9 9
-	9 9 9 9 9 9 e e e e 9 9 9 9 9 9
-	9 9 9 9 9 9 e e e e 9 9 9 9 9 9
-	9 9 9 9 9 9 e e e e 9 9 9 9 9 9
-	9 9 9 9 9 9 e e e e 9 9 9 9 9 9
-	9 9 9 9 9 9 e e e e 9 9 9 9 9 9
-	9 9 9 9 9 9 e e e e 9 9 9 9 9 9
-	9 9 9 9 9 9 e e e e 9 9 9 9 9 9
-	`;
+		const tile20 = img`
+		9 9 9 9 9 9 e e e e 9 9 9 9 9 9
+		9 9 9 9 9 9 e e e e 9 9 9 9 9 9
+		9 9 9 9 9 9 e e e e 9 9 9 9 9 9
+		9 9 9 9 9 9 e e e e 9 9 9 9 9 9
+		9 9 9 9 9 9 e e e e 9 9 9 9 9 9
+		9 9 9 9 9 9 e e e e 9 9 9 9 9 9
+		9 9 9 9 9 9 e e e e 9 9 9 9 9 9
+		9 9 9 9 9 9 e e e e 9 9 9 9 9 9
+		9 9 9 9 9 9 e e e e 9 9 9 9 9 9
+		9 9 9 9 9 9 e e e e 9 9 9 9 9 9
+		9 9 9 9 9 9 e e e e 9 9 9 9 9 9
+		9 9 9 9 9 9 e e e e 9 9 9 9 9 9
+		9 9 9 9 9 9 e e e e 9 9 9 9 9 9
+		9 9 9 9 9 9 e e e e 9 9 9 9 9 9
+		9 9 9 9 9 9 e e e e 9 9 9 9 9 9
+		9 9 9 9 9 9 e e e e 9 9 9 9 9 9
+		`;
 
-	// tile21: used 1 time
+		// tile21: used 1 time
 
-	const tile21 = img`
-	d d d d 1 9 9 9 1 9 9 1 d d d d
-	d d d d 1 9 9 9 1 9 9 1 d d d d
-	d d d d 1 9 9 9 1 9 9 1 d d d d
-	d d d d 1 1 1 1 1 1 1 1 d d d d
-	d d d d d d d d d d d d d d d d
-	d d d d d d d d d d d d d d d d
-	d d d d d d d d d d d d d d d d
-	d d d d d d d d d d d d d d d d
-	d d d d d d d d 1 1 1 1 1 1 1 1
-	d d d d d d d d 1 1 1 1 1 1 1 1
-	d d d d d d d d 1 1 e e e e e e
-	d d d d d d d d 1 1 e e e e e e
-	d d d d d d d d 1 1 e e e e e e
-	d d d d d d d d 1 1 e e e e e e
-	d d d d d d d d 1 1 e e e 9 9 9
-	d d d d d d d d 1 1 e e e 9 9 9
-	`;
+		const tile21 = img`
+		d d d d 1 9 9 9 1 9 9 1 d d d d
+		d d d d 1 9 9 9 1 9 9 1 d d d d
+		d d d d 1 9 9 9 1 9 9 1 d d d d
+		d d d d 1 1 1 1 1 1 1 1 d d d d
+		d d d d d d d d d d d d d d d d
+		d d d d d d d d d d d d d d d d
+		d d d d d d d d d d d d d d d d
+		d d d d d d d d d d d d d d d d
+		d d d d d d d d 1 1 1 1 1 1 1 1
+		d d d d d d d d 1 1 1 1 1 1 1 1
+		d d d d d d d d 1 1 e e e e e e
+		d d d d d d d d 1 1 e e e e e e
+		d d d d d d d d 1 1 e e e e e e
+		d d d d d d d d 1 1 e e e e e e
+		d d d d d d d d 1 1 e e e 9 9 9
+		d d d d d d d d 1 1 e e e 9 9 9
+		`;
 
-	// tile22: used 1 time
+		// tile22: used 1 time
 
-	const tile22 = img`
-	d d d d 1 9 9 1 9 9 9 1 d d d d
-	d d d d 1 9 9 1 9 9 9 1 d d d d
-	d d d d 1 9 9 1 9 9 9 1 d d d d
-	d d d d 1 1 1 1 1 1 1 1 d d d d
-	d d d d d d d d d d d d d d d d
-	d d d d d d d d d d d d d d d d
-	d d d d d d d d d d d d d d d d
-	d d d d d d d d d d d d d d d d
-	1 1 1 1 1 1 1 1 d d d d d d d d
-	1 1 1 1 1 1 1 1 d d d d d d d d
-	e e e e e e 1 1 d d d d d d d d
-	e e e e e e 1 1 d d d d d d d d
-	e e e e e e 1 1 d d d d d d d d
-	e e e e e e 1 1 d d d d d d d d
-	9 9 9 e e e 1 1 d d d d d d d d
-	9 9 9 e e e 1 1 d d d d d d d d
-	`;
+		const tile22 = img`
+		d d d d 1 9 9 1 9 9 9 1 d d d d
+		d d d d 1 9 9 1 9 9 9 1 d d d d
+		d d d d 1 9 9 1 9 9 9 1 d d d d
+		d d d d 1 1 1 1 1 1 1 1 d d d d
+		d d d d d d d d d d d d d d d d
+		d d d d d d d d d d d d d d d d
+		d d d d d d d d d d d d d d d d
+		d d d d d d d d d d d d d d d d
+		1 1 1 1 1 1 1 1 d d d d d d d d
+		1 1 1 1 1 1 1 1 d d d d d d d d
+		e e e e e e 1 1 d d d d d d d d
+		e e e e e e 1 1 d d d d d d d d
+		e e e e e e 1 1 d d d d d d d d
+		e e e e e e 1 1 d d d d d d d d
+		9 9 9 e e e 1 1 d d d d d d d d
+		9 9 9 e e e 1 1 d d d d d d d d
+		`;
 
-	// tile23: used 2 times
+		// tile23: used 2 times
 
-	const tile23 = img`
-	d d d d d d d d d d d d d d d d
-	d d d d d d d d d d d d d d d d
-	d d d d d d d d d d d d d d d d
-	d d d d d d d d d d d d d d d d
-	d d d d d d d d d d d d d d d d
-	d d d d d d d d d d d d d d d d
-	d d d d d d d d d d d d d d d d
-	d d d d d d d d d d d d d d d d
-	d d d d d d d d d d d d d d d d
-	d d d d d d d d d d d d d d d d
-	d d d d d d d d d d d d d d d d
-	d d d d d d d d d d d d d d d d
-	d d d d d d d d d d d d d d d d
-	d d d d d d d d d d d d d d d d
-	d d d d d d d d d d d d d d d d
-	d d d d d d d d d d d d d d d d
-	`;
+		const tile23 = img`
+		d d d d d d d d d d d d d d d d
+		d d d d d d d d d d d d d d d d
+		d d d d d d d d d d d d d d d d
+		d d d d d d d d d d d d d d d d
+		d d d d d d d d d d d d d d d d
+		d d d d d d d d d d d d d d d d
+		d d d d d d d d d d d d d d d d
+		d d d d d d d d d d d d d d d d
+		d d d d d d d d d d d d d d d d
+		d d d d d d d d d d d d d d d d
+		d d d d d d d d d d d d d d d d
+		d d d d d d d d d d d d d d d d
+		d d d d d d d d d d d d d d d d
+		d d d d d d d d d d d d d d d d
+		d d d d d d d d d d d d d d d d
+		d d d d d d d d d d d d d d d d
+		`;
 
-	// tile24: used 1 time
+		// tile24: used 1 time
 
-	const tile24 = img`
-	d d d d d d d d 1 1 e e e 9 9 9
-	d d d d d d d d 1 1 e e e 9 9 9
-	d d d d d d d d 1 1 e e e 9 9 9
-	d d d d d d d d 1 1 e e e 9 9 9
-	d d d d d d d d 1 1 e e e e e e
-	d d d d d d d d 1 1 e e e e e e
-	d d d d d d d d 1 1 e e e e e e
-	d d d d d d d d 1 1 e e e e e e
-	d d d d d d d d 1 1 e e e e e e
-	d d d d d d d d 1 1 e e e e e e
-	d d d d d d d d 1 1 e e e e e e
-	d d d d d d d d 1 1 e e e e e e
-	d d d d d d d d 1 1 e e e e e e
-	d d d d d d d d 1 1 e e e e e e
-	d d d d d d d d 1 1 1 1 1 1 1 1
-	d d d d d d d d 1 1 1 1 1 1 1 1
-	`;
+		const tile24 = img`
+		d d d d d d d d 1 1 e e e 9 9 9
+		d d d d d d d d 1 1 e e e 9 9 9
+		d d d d d d d d 1 1 e e e 9 9 9
+		d d d d d d d d 1 1 e e e 9 9 9
+		d d d d d d d d 1 1 e e e e e e
+		d d d d d d d d 1 1 e e e e e e
+		d d d d d d d d 1 1 e e e e e e
+		d d d d d d d d 1 1 e e e e e e
+		d d d d d d d d 1 1 e e e e e e
+		d d d d d d d d 1 1 e e e e e e
+		d d d d d d d d 1 1 e e e e e e
+		d d d d d d d d 1 1 e e e e e e
+		d d d d d d d d 1 1 e e e e e e
+		d d d d d d d d 1 1 e e e e e e
+		d d d d d d d d 1 1 1 1 1 1 1 1
+		d d d d d d d d 1 1 1 1 1 1 1 1
+		`;
 
-	// tile25: used 1 time
+		// tile25: used 1 time
 
-	const tile25 = img`
-	9 9 9 e e e 1 1 d d d d d d d d
-	9 9 9 e e e 1 1 d d d d d d d d
-	9 9 9 e e e 1 1 d d d d d d d d
-	9 9 9 e e e 1 1 d d d d d d d d
-	e e e e e e 1 1 d d d d d d d d
-	e e e e e e 1 1 d d d d d d d d
-	e e e e e e 1 1 d d d d d d d d
-	e e e e e e 1 1 d d d d d d d d
-	e e e e 5 e 1 1 d d d d d d d d
-	e e e e e e 1 1 d d d d d d d d
-	e e e e e e 1 1 d d d d d d d d
-	e e e e e e 1 1 d d d d d d d d
-	e e e e e e 1 1 d d d d d d d d
-	e e e e e e 1 1 d d d d d d d d
-	1 1 1 1 1 1 1 1 d d d d d d d d
-	1 1 1 1 1 1 1 1 d d d d d d d d
-	`;
+		const tile25 = img`
+		9 9 9 e e e 1 1 d d d d d d d d
+		9 9 9 e e e 1 1 d d d d d d d d
+		9 9 9 e e e 1 1 d d d d d d d d
+		9 9 9 e e e 1 1 d d d d d d d d
+		e e e e e e 1 1 d d d d d d d d
+		e e e e e e 1 1 d d d d d d d d
+		e e e e e e 1 1 d d d d d d d d
+		e e e e e e 1 1 d d d d d d d d
+		e e e e 5 e 1 1 d d d d d d d d
+		e e e e e e 1 1 d d d d d d d d
+		e e e e e e 1 1 d d d d d d d d
+		e e e e e e 1 1 d d d d d d d d
+		e e e e e e 1 1 d d d d d d d d
+		e e e e e e 1 1 d d d d d d d d
+		1 1 1 1 1 1 1 1 d d d d d d d d
+		1 1 1 1 1 1 1 1 d d d d d d d d
+		`;
 
-	// tile26: used 4 times
+		// tile26: used 4 times
 
-	const tile26 = img`
-	b b b b b b b b b b b b b b b b
-	b b b b b b b b b b b b b b b b
-	b b b b b b b b b b b b b b b b
-	b b b b b b b b b b b b b b b b
-	b b b b b b b b b b b b b b b b
-	b b b b b b b b b b b b b b b b
-	b b b b b b b b b b b b b b b b
-	b b b b b b b b b b b b b b b b
-	b b b b b b b b b b b b b b b b
-	b b b b b b b b b b b b b b b b
-	b b b b b b b b b b b b b b b b
-	b b b b b b b b b b b b b b b b
-	b b b b b b b b b b b b b b b b
-	b b b b b b b b b b b b b b b b
-	b b b b b b b b b b b b b b b b
-	b b b b b b b b b b b b b b b b
-	`;
+		const tile26 = img`
+		b b b b b b b b b b b b b b b b
+		b b b b b b b b b b b b b b b b
+		b b b b b b b b b b b b b b b b
+		b b b b b b b b b b b b b b b b
+		b b b b b b b b b b b b b b b b
+		b b b b b b b b b b b b b b b b
+		b b b b b b b b b b b b b b b b
+		b b b b b b b b b b b b b b b b
+		b b b b b b b b b b b b b b b b
+		b b b b b b b b b b b b b b b b
+		b b b b b b b b b b b b b b b b
+		b b b b b b b b b b b b b b b b
+		b b b b b b b b b b b b b b b b
+		b b b b b b b b b b b b b b b b
+		b b b b b b b b b b b b b b b b
+		b b b b b b b b b b b b b b b b
+		`;
 
-	export const result = new ComplexTiles([
-  tile1, tile2, tile3, tile4, tile5, tile6, tile3, tile7, tile3, tile3,
-  tile8, tile9, tile3, tile10, tile11, tile12, tile13, tile14, tile3, tile3,
-  tile3, tile15, tile15, tile16, tile16, tile16, tile16, tile15, tile15, tile3,
-  tile17, tile16, tile16, tile18, tile18, tile19, tile19, tile16, tile16, tile17,
-  tile20, tile18, tile18, tile18, tile21, tile22, tile19, tile19, tile19, tile20,
-  tile20, tile18, tile18, tile23, tile24, tile25, tile23, tile19, tile19, tile20,
-  tile17, tile17, tile17, tile17, tile26, tile26, tile17, tile17, tile17, tile17,
-  tile17, tile17, tile17, tile17, tile26, tile26, tile17, tile17, tile17, tile17,
-	], 10, 8);
+		export const result = new ComplexTiles([
+	  tile1, tile2, tile3, tile4, tile5, tile6, tile3, tile7, tile3, tile3,
+	  tile8, tile9, tile3, tile10, tile11, tile12, tile13, tile14, tile3, tile3,
+	  tile3, tile15, tile15, tile16, tile16, tile16, tile16, tile15, tile15, tile3,
+	  tile17, tile16, tile16, tile18, tile18, tile19, tile19, tile16, tile16, tile17,
+	  tile20, tile18, tile18, tile18, tile21, tile22, tile19, tile19, tile19, tile20,
+	  tile20, tile18, tile18, tile23, tile24, tile25, tile23, tile19, tile19, tile20,
+	  tile17, tile17, tile17, tile17, tile26, tile26, tile17, tile17, tile17, tile17,
+	  tile17, tile17, tile17, tile17, tile26, tile26, tile17, tile17, tile17, tile17,
+		], 10, 8);
 
 		export const tilemap = result.outputTilemap();
 	}
