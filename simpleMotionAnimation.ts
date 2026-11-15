@@ -1,3 +1,7 @@
+namespace Debug {
+    export const debugMotions = false;
+}
+
 namespace CombinedMotions {
 
     const buttonReferences = [controller.up, controller.down, controller.left, controller.right];
@@ -34,12 +38,18 @@ namespace CombinedMotions {
             for (let i = 0; i < moveTypeCount; i++) {
                 const iv = i;
                 const pressEvent = new EventLoader(
-					() => {
+                    () => {
+                        if (Debug.debugMotions) {
+                            this.sprite.sayText(`Moving: ${xMoves[iv]},${yMoves[iv]}`, 1500, false, ColorPalette.Blue);
+                        }
 						this.sprite.setVelocity(xMoves[iv], yMoves[iv])
                     }
                 );
                 const releaseEvent = new EventLoader(
-					() => {
+                    () => {
+                        if (Debug.debugMotions) {
+                            this.sprite.sayText(`Ending: ${xMoves[iv]},${yMoves[iv]}`, 1500, false, ColorPalette.Red);
+                        }
 						this.sprite.setVelocity(0, 0)
                     }
                 );
@@ -171,16 +181,24 @@ namespace CombinedMotions {
 		}
 	}
 
-    export function load() {
+    export function load(manager: ButtonManager.Manager) {
         reload();
+        
         for (let i = 0; i < buttonReferences.length; i++) {
             const iv = i;
-            buttonReferences[i].onEvent(ControllerButtonEvent.Pressed, function () {
+
+            // Debug.assert(buttonReferences[iv] === manager.controllers[iv + 2], "Button registration\nmismatch");
+            manager.pressHandler[iv + 2].push(new EventLoader(function () {
+                if (Debug.debugMotions) {
+                    Debug.showDebugFloating(`P-len: ${buttonReferences.length}`, 80, 40);
+                    Debug.showDebugFloating(`Press: ${iv}`, 40, 40);
+                }
                 buttonEvents[iv].onPress.run();
-            });
-            buttonReferences[i].onEvent(ControllerButtonEvent.Released, function () {
+            }));
+            manager.releaseHandler[iv + 2].push(new EventLoader(function () {
+                // Debug.showDebugFloating(`Release: ${iv}`, 40, 80);
                 buttonEvents[iv].onRelease.run();
-            });
+            }));
 
         }
         game.addScenePushHandler(() => {
@@ -206,6 +224,8 @@ namespace CombinedMotions {
     }
 
     export function pushMotions() {
+        if (Debug.debugMotions) Debug.showDebugFloating("Push motions (scenes)", 50, 50, true);
+
         buttonEvents.forEach(events => {
             events.onPress.pushEvents();
             events.onRelease.pushEvents();
@@ -215,6 +235,8 @@ namespace CombinedMotions {
     }
 
     export function popMotions() {
+        if (Debug.debugMotions) Debug.showDebugFloating("Pop motions (scenes)", 50, 50, true);
+        
         buttonEvents.forEach(events => {
             events.onPress.popEvents();
             events.onRelease.popEvents();

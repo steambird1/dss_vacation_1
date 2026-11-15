@@ -762,6 +762,44 @@ d d d d d d d d d d d d d d d d
 d d d d d d d d d d d d d d d d 
 d d d d d d d d d d d d d d d d 
 `;
+            case "myTiles.tile40":
+            case "myTile11":return img`
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+`;
+            case "myTiles.tile41":
+            case "debugCross":return img`
+2 . . . . . . . . . . . . . . 2 
+. 2 . . . . . . . . . . . . 2 . 
+. . 2 . . . . . . . . . . 2 . . 
+. . . 2 . . . . . . . . 2 . . . 
+. . . . 2 . . . . . . 2 . . . . 
+. . . . . 2 . . . . 2 . . . . . 
+. . . . . . 2 . . 2 . . . . . . 
+. . . . . . . 2 2 . . . . . . . 
+. . . . . . . 2 2 . . . . . . . 
+. . . . . . 2 . . 2 . . . . . . 
+. . . . . 2 . . . . 2 . . . . . 
+. . . . 2 . . . . . . 2 . . . . 
+. . . 2 . . . . . . . . 2 . . . 
+. . 2 . . . . . . . . . . 2 . . 
+. 2 . . . . . . . . . . . . 2 . 
+2 . . . . . . . . . . . . . . 2 
+`;
         }
         return null;
     })
@@ -872,6 +910,10 @@ namespace myTiles {
     export const tile34 = image.ofBuffer(hex``);
     //% fixedInstance jres blockIdentity=images._tile
     export const tile39 = image.ofBuffer(hex``);
+    //% fixedInstance jres blockIdentity=images._tile
+    export const tile40 = image.ofBuffer(hex``);
+    //% fixedInstance jres blockIdentity=images._tile
+    export const tile41 = image.ofBuffer(hex``);
 
     helpers._registerFactory("tilemap", function(name: string) {
         switch(helpers.stringTrim(name)) {
@@ -1043,6 +1085,10 @@ namespace myTiles {
             case "tile34":return myTiles.tile34;
             case "schoolExtra0":
             case "tile39":return myTiles.tile39;
+            case "myTile11":
+            case "tile40":return myTiles.tile40;
+            case "debugCross":
+            case "tile41":return myTiles.tile41;
         }
         return null;
     })

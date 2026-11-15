@@ -124,6 +124,8 @@ namespace Dialoger {
                             // But this can't. Instead, this will clear the last content.
                             //this.mySprite.sayText("", 1);
                             this.onDialogFinish();
+                            // Guarantee that onDialogFinish is called exactly once at this time.
+                            this.onDialogFinish = () => { };
                         }
                         
                     }
