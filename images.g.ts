@@ -1,4 +1,4 @@
-// Auto-generated code. Do not edit.
+// 自动生成的代码。请勿编辑。
 namespace myImages {
 
     helpers._registerFactory("image", function(name: string) {
@@ -389,10 +389,4 @@ a c c c c c c c c c c c c c c a
     })
 
 }
-// Auto-generated code. Do not edit.
-
-// Auto-generated code. Do not edit.
-namespace myTiles {
-
-}
-// Auto-generated code. Do not edit.
+// 自动生成的代码。请勿编辑。
