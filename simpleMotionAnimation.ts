@@ -1,5 +1,13 @@
 namespace Debug {
+
+    export enum FollowStateDisplay {
+        None,
+        DistanceText,
+        Particle
+    }
+
     export const debugMotions = false;
+    export const showFollowState: FollowStateDisplay = FollowStateDisplay.None;
 }
 
 namespace CombinedMotions {
@@ -128,7 +136,11 @@ namespace CombinedMotions {
             this.speed = speed;
 			this.turnRate = turnRate;
             this.myEvent = new EventLoader(() => {
-                if (distance(this.sprite.x, this.sprite.y, this.currentFollowing.x, this.currentFollowing.y) < this.minDistance) {
+                const dist = distance(this.sprite.x, this.sprite.y, this.currentFollowing.x, this.currentFollowing.y);
+                if (Debug.showFollowState === Debug.FollowStateDisplay.DistanceText) {
+                    this.sprite.sayText(`Dist: ${dist}`, 1000, false, dist < this.minDistance ? ColorPalette.Red : ColorPalette.Blue);
+                }
+                if (dist < this.minDistance) {
                     this.sprite.unfollow();
                 } else {
                     this.sprite.follow(this.currentFollowing, this.speed, this.turnRate);
@@ -138,10 +150,12 @@ namespace CombinedMotions {
         }
 
         follow() {
+            if (Debug.showFollowState === Debug.FollowStateDisplay.Particle) this.sprite.startEffect(effects.warmRadial, 1000);
             this.myEvent.enabled = true;
         }
 
         unfollow() {
+            if (Debug.showFollowState === Debug.FollowStateDisplay.Particle) this.sprite.startEffect(effects.coolRadial, 1000);
             this.sprite.unfollow();
             this.myEvent.enabled = false;
         }

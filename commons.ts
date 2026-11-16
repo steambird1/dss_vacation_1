@@ -144,6 +144,9 @@ namespace Equivalent {
                 const mid = (l + r) >> 1;
                 if (currentEvents[mid].registry == id) {
                     currentEvents[mid].enabled = false;
+                    // debug
+                    game.showLongText(`Cleared: id ${id}`, DialogLayout.Bottom);
+                    // end.
                     done = true;
                     break;
                 } else if (currentEvents[mid].registry < id) {

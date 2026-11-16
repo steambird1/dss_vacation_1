@@ -548,7 +548,8 @@ function showPages(pageName: string) {
                 const maxCrowdCount = 6;
                 const spawnTimeLimit = 600;
 
-                const crowdCrossing = Equivalent.setInterval(() => {
+                let crowdCrossing: number = -1;
+                crowdCrossing = Equivalent.setInterval(() => {
                     // The logic is, when the barrier is fully set and reaching max crowd
                     // then exit
                     if (currentCrowd.length < maxCrowdCount && game.runtime() >= lastSpawnCall + spawnTimeLimit) {
@@ -601,13 +602,14 @@ function showPages(pageName: string) {
                 let policeBarrierMax = 7;
                 const policeSetTileId = 28;
 
-                const fireworkWorker = Equivalent.setInterval(() => {
+                Equivalent.setInterval(() => {
 	                if (status.fireworkReady) {
 	                  Firework.launch(36 * tileW, randint(10, 30) / 10 * tileH, randint(500, 1200));
 	                }
                 }, 1500);
 
-                const policeSetBarrier = Equivalent.setInterval(() => {
+                let policeSetBarrier: number = -1;
+                policeSetBarrier = Equivalent.setInterval(() => {
                     let canProceed = policeBarrierLoc <= policeBarrierMax;
 
                     while (policeBarrierLoc < policeBarrierMax
@@ -638,7 +640,8 @@ function showPages(pageName: string) {
                 const thresholdX = policeSetTileId * tileW;
                 const indicator = new Indication(() => (playerSprite.x > thresholdX && introSprite.x > thresholdX), 90, 110, 100);
 				indicator.autoDestroy = true;
-				const furtherNotifier = Equivalent.setInterval(() => {
+				let furtherNotifier: number = -1;
+                furtherNotifier = Equivalent.setInterval(() => {
 
                     if (playerSprite.x > thresholdX && introSprite.x > thresholdX) {
                         status.fireworkReady = true;
@@ -708,6 +711,12 @@ function showPages(pageName: string) {
                 gateIndication: {   // Must be adjusted
                     x: 9 * tileW,
                     y: 5 * tileH
+                },
+                wallRange: {
+                    xStart: 0,
+                    yStart: 0,
+                    xEnd: 8,
+                    yEnd: 4
                 }
             };
 
@@ -722,6 +731,20 @@ function showPages(pageName: string) {
             };
 
             tiles.setTilemap(Customized.school.tilemap);
+            for (let i = paintings.wallRange.xStart; i < paintings.wallRange.xEnd; i++) {
+                for (let j = paintings.wallRange.yStart; j < paintings.wallRange.yEnd; j++) {
+                    tiles.setWallAt(tiles.getTileLocation(i, j), true);
+                }
+            }
+
+            // Maybe not needed, but who knows
+            deferredCleans.push(new EventLoader(() => {
+                for (let i = paintings.wallRange.xStart; i < paintings.wallRange.xEnd; i++) {
+                    for (let j = paintings.wallRange.yStart; j < paintings.wallRange.yEnd; j++) {
+                        tiles.setWallAt(tiles.getTileLocation(i, j), false);
+                    }
+                }
+            }));
 
             // Debug.replaceWalls();   // testing!!!
 
@@ -730,7 +753,8 @@ function showPages(pageName: string) {
 
             introSpeaker.onDialogFinish = () => {
 				const indicator = new Indication(() => false, -90, paintings.gateIndication.x, paintings.gateIndication.y);
-				introSpeaker.dialog = emptySpeaker;
+				showIntroduction(1 << 7, "在靠近门的位置按 [A] 出门。", "");
+                introSpeaker.dialog = emptySpeaker;
 				buttonEvents.buttonA.push(new EventLoader(
 					() => {
 						if (paintings.gateRange.within(playerSprite.x, playerSprite.y)) {
@@ -755,17 +779,19 @@ function showPages(pageName: string) {
       case "scene1970enroute": {
 	        tiles.setTilemap(Customized.villageWithSchool.tilemap);
 	        const paintings = {
-	          fleetY: 8 * tileH,
-	          fleetHaltX: 7 * tileW,
+	          fleetY: 4 * tileH,
+	          fleetHaltX: 7 * tileW,        // TODO: This fleet position might be inappropriate
 				fleetCount: 6,
 	          introducerExit: {
 				  x: 4 * tileW,
-				  y: 7.5 * tileH
+				  y: 6.5 * tileH
 	        	}
 	        };
 	        const status = {
 		        carReady: false
 			};
+
+            // BUG: The sprite is moving / shaking in a very strange way
 			const dialog = {
 				getOnCar: new Dialoger.DialogText(
 					["车来了，快上车吧。", "我们去临近的村庄表演。"],
@@ -774,6 +800,8 @@ function showPages(pageName: string) {
 					[ColorPalette.Black, ColorPalette.Black]
 				)
 			};
+
+            Debug.replaceWalls();
 
 	        const fleet = new FleetManager.Fleet(() => {
 	          const result = sprites.create(sprites.vehicle.carBlueRight);
@@ -785,7 +813,8 @@ function showPages(pageName: string) {
 	        const onCarReady = () => {
 				status.carReady = true;
 				introSprite.setPosition(paintings.introducerExit.x, paintings.introducerExit.y);
-				introFollower.follow();
+				
+                introFollower.follow();
 				introSpeaker.dialog = dialog.getOnCar;
 				introSpeaker.onDialogFinish = () => {
 					showIntroduction(1 << 3, "靠近车辆按 A 上车。", "");
@@ -818,15 +847,18 @@ function showPages(pageName: string) {
 					}
 				}))
 	        };
-	        const halter = Equivalent.setInterval(() => {
-	          if (fleet.cars.length > 0 && fleet.cars[fleet.cars.length - 1].x >= paintings.fleetHaltX) {
-	            Equivalent.clearInterval(halter);
+            let halter: number = -1;
+	        halter = Equivalent.setInterval(() => {
+	          if (fleet.cars.length > 0 && fleet.cars[0].x >= paintings.fleetHaltX) {
+	            // Debug.showDebugText(`<Halter = ${halter}>`);
+                Equivalent.clearInterval(halter);
 	            fleet.cars.forEach(car => {
 	              car.setVelocity(0, 0);
 	            });
 	            onCarReady();
 	          }
 	        }, 100);
+            // Debug.showDebugText(`Halter id: ${halter}`);
 
       }
         break;
@@ -849,7 +881,6 @@ function showPages(pageName: string) {
                 )
             };
 
-            // Not ready right now, so commented to ensure compiler to work normally
             tiles.setTilemap(Customized.villagePath.tilemap);
 
             // Generate random performer
@@ -1025,15 +1056,21 @@ function showPages(pageName: string) {
             crash();
     }
 }
+
+namespace Debug {
+    export const forcedOverride: boolean = Debug.isDebug;
+    export const forcedJump: string = "scene1970enroute";
+}
+
 function init () {
-    const forcedOverride = Debug.isDebug;
+    const forcedOverride = Debug.forcedOverride;
     const setDefaultFor = (key: string) => {
         if (forcedOverride || !settings.exists(key)) {
             settings.writeNumber(key, 0);
         }
     };
 
-    game.debug = true;
+    //game.debug = true;
 
     settings.writeNumber("unlocked0", 1);
     if (Debug.isDebug) {
@@ -1046,7 +1083,13 @@ function init () {
         setDefaultFor(i);
     });
 
-    showPages("init");
+    if (Debug.forcedJump !== "") {
+        showPages(Debug.forcedJump);
+    } else {
+        showPages("init");
+    }
+
+    
 }
 
 init();
