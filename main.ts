@@ -779,7 +779,7 @@ function showPages(pageName: string) {
       case "scene1970enroute": {
 	        tiles.setTilemap(Customized.villageWithSchool.tilemap);
 	        const paintings = {
-	          fleetY: 4 * tileH,
+	          fleetY: 5.5 * tileH,
 	          fleetHaltX: 7 * tileW,        // TODO: This fleet position might be inappropriate
 				fleetCount: 6,
 	          introducerExit: {
@@ -808,7 +808,7 @@ function showPages(pageName: string) {
 	          result.setPosition(0, paintings.fleetY);
 	          result.setVelocity(12, 0);
 	          return result;
-	        }, sprites.vehicle.carBlueRight.width, paintings.fleetCount, screen.width);
+	        }, sprites.vehicle.carBlueRight.width, paintings.fleetCount, screen.width - 0.5 * tileW);
 	        fleet.spawn();
 	        const onCarReady = () => {
 				status.carReady = true;
@@ -1059,7 +1059,7 @@ function showPages(pageName: string) {
 
 namespace Debug {
     export const forcedOverride: boolean = Debug.isDebug;
-    export const forcedJump: string = "scene1970enroute";
+    export const forcedJump: string = ""; // to debug: scene1970enroute
 }
 
 function init () {
