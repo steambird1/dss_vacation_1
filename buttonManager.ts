@@ -26,7 +26,7 @@ namespace ButtonManager {
 				this.pressHandler.push(new EventLoaders<EventLoader>());
 				this.releaseHandler.push(new EventLoaders<EventLoader>());
 				ctrl.onEvent(ControllerButtonEvent.Pressed, () => {
-					Debug.showDebugFloating(`Ready for ${idx} pressed`, 60, 60);
+					// Debug.showDebugFloating(`Ready for ${idx} pressed`, 60, 60);
 					this.pressHandler[idx].run();
 				});
 				ctrl.onEvent(ControllerButtonEvent.Released, () => {

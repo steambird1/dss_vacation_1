@@ -704,10 +704,10 @@ function showPages(pageName: string) {
                     x: 5 * tileW,
                     y: 6 * tileH
                 },
-                gateRange: new Rectangle(7.5 * tileW, 5 * tileH, 9 * tileW, 5 * tileH),
+                gateRange: new Rectangle(7.5 * tileW, 4.5 * tileH, 9 * tileW, 5.5 * tileH),
                 gateIndication: {   // Must be adjusted
-                    x: 8.5 * tileW,
-                    y: 5.5 * tileH
+                    x: 9 * tileW,
+                    y: 5 * tileH
                 }
             };
 
@@ -915,6 +915,7 @@ function showPages(pageName: string) {
         }
             break;
         case "scene1970int": {
+            normalPlayerConfig(false);
 
             const dialogs = {
                 narration: new Dialoger.DialogText(
@@ -1031,6 +1032,8 @@ function init () {
             settings.writeNumber(key, 0);
         }
     };
+
+    game.debug = true;
 
     settings.writeNumber("unlocked0", 1);
     if (Debug.isDebug) {
