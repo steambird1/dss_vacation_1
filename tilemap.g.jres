@@ -322,6 +322,12 @@
         "tilemapTile": true,
         "displayName": "tunnelDn"
     },
+    "tile54": {
+        "data": "hwQQABAAAAACAAAAAAAAICAAAAAAAAACAAIAAAAAIAAAIAAAAAACAAAAAgAAIAAAAAAgAAACAAAAAAACIAAAAAAAACACAAAAAAAAIAIAAAAAAAACIAAAAAAAIAAAAgAAAAACAAAgAAAAIAAAAAACAAACAAAAACAAIAAAAAAAAAICAAAAAAAAIA==",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "debugCross"
+    },
     "级别1": {
         "id": "级别1",
         "mimeType": "application/mkcd-tilemap",

@@ -108,6 +108,8 @@ namespace myTiles {
     export const tile52 = image.ofBuffer(hex``);
     //% fixedInstance jres blockIdentity=images._tile
     export const tile53 = image.ofBuffer(hex``);
+    //% fixedInstance jres blockIdentity=images._tile
+    export const tile54 = image.ofBuffer(hex``);
 
     helpers._registerFactory("tilemap", function(name: string) {
         switch(helpers.stringTrim(name)) {
@@ -307,6 +309,8 @@ namespace myTiles {
             case "tile52":return tile52;
             case "tunnelDn":
             case "tile53":return tile53;
+            case "debugCross":
+            case "tile54":return tile54;
         }
         return null;
     })
