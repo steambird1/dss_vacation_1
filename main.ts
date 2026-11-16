@@ -7,12 +7,6 @@ namespace SpriteKind {
     export const Indicator = SpriteKind.create();
 }
 
-enum ColorPalette {
-    Black = 15,
-    Blue = 8,
-    Red = 2
-}
-
 // deprecated
 let moveLeftHandler: () => void = function() {};
 let moveRightHandler: () => void = function() {};
@@ -198,12 +192,11 @@ namespace FleetManager {
 }
 // Initializers for globals begin
 
+const buttonEvents = ButtonManager.init();
 Equivalent.init();
 Equivalent.pushScene();
-CombinedMotions.load();
+CombinedMotions.load(buttonEvents);
 Dialoger.load();
-
-const buttonEvents = ButtonManager.init();
 
 // Globals begin
 
@@ -212,7 +205,6 @@ const tileW = 16, tileH = 16;
 
 const initBackground: Image = assets.image`lunarnewyear`;
 const timelineBackground: Image = assets.image`stage`;
-const emptyImage: Image = image.create(16, 16);
 
 const emptyTile: Image = myTiles.transparency16;
 const unlockedTile: Image = emptyTile;
@@ -260,21 +252,11 @@ const deferredCleans = new EventLoaders<EventLoader>();
 // The introduction should be invisible first
 introSprite.setFlag(SpriteFlag.Invisible, true);
 
-controller.left.onEvent(ControllerButtonEvent.Pressed, () => moveLeftHandler());
-controller.right.onEvent(ControllerButtonEvent.Pressed, () => moveRightHandler());
+buttonEvents.pressHandler[ButtonManager.ButtonIds.left].push(new EventLoader(() => { moveLeftHandler(); }));
+buttonEvents.pressHandler[ButtonManager.ButtonIds.right].push(new EventLoader(() => { moveRightHandler(); }));
 // Crash logic - to be written later
-function crash () {
-
-}
-function clearText () {
-    sprites.destroyAllSpritesOfKind(SpriteKind.TextDisplayer);
-}
-function displayText(content: string, x: number, y: number, color: ColorPalette, fixed: boolean = true) {
-    const tmpSprite = sprites.create(emptyImage, SpriteKind.TextDisplayer);
-    tmpSprite.setPosition(x, y);
-    tmpSprite.sayText(content, undefined, undefined, color);
-    tmpSprite.setFlag(SpriteFlag.RelativeToCamera, fixed);
-    return tmpSprite;
+function crash() {
+    // TODO...
 }
 
 // id must be in format of 1<<...
@@ -389,8 +371,8 @@ function showPages(pageName: string) {
 
     moveLeftHandler = () => { };
     moveRightHandler = () => { };
-	buttonEvents.reset();
-
+    buttonEvents.buttonA.reset();
+    buttonEvents.buttonB.reset();
 
   switch (pageName) {
     case "scene1970enroute":
@@ -492,9 +474,12 @@ function showPages(pageName: string) {
             };
 
             // debug
-            buttonEvents.buttonB.push(new EventLoader(() => {
+            if (Debug.isDebug) {
+                buttonEvents.buttonB.push(new EventLoader(() => {
                 game.showLongText(`speaker: ${introSpeaker.dialog.currentId}/${introSpeaker.dialog.length}; status:${introSpeaker.isActive}|${introSpeaker.isSpeaking}`, DialogLayout.Top);
             }));
+            }
+            
             // end.
 
             const paraders = ParadeManager.loadParadeGroup(
@@ -702,8 +687,6 @@ function showPages(pageName: string) {
             controller.moveSprite(playerSprite, 30, 30);
             scene.cameraFollowSprite(playerSprite);
             showIntroduction(1 << 1, "靠近中间的人物了解该场景。", "");
-            moveLeftHandler = () => { };
-            moveRightHandler = () => { };
         }
 
             break;
@@ -715,16 +698,16 @@ function showPages(pageName: string) {
             const paintings = {
                 introWriting: {
                     x: 4 * tileW,
-                    y: 16 * tileH
+                    y: 6 * tileH
                 },
                 introBook: {
-                        x: 5 * tileW,
-                        y: 16 * tileH
+                    x: 5 * tileW,
+                    y: 6 * tileH
                 },
-                gateRange: new Rectangle(8 * tileW, 5 * tileH, 9 * tileW, 5 * tileH),
+                gateRange: new Rectangle(7.5 * tileW, 4.5 * tileH, 9 * tileW, 5.5 * tileH),
                 gateIndication: {   // Must be adjusted
-                    x: 8.5 * tileW,
-                    y: 5.5 * tileH
+                    x: 9 * tileW,
+                    y: 5 * tileH
                 }
             };
 
@@ -739,6 +722,9 @@ function showPages(pageName: string) {
             };
 
             tiles.setTilemap(Customized.school.tilemap);
+
+            // Debug.replaceWalls();   // testing!!!
+
             introSprite.setPosition(paintings.introWriting.x, paintings.introWriting.y);
             introSpeaker.dialog = dialogs.writing;
 
@@ -929,6 +915,7 @@ function showPages(pageName: string) {
         }
             break;
         case "scene1970int": {
+            normalPlayerConfig(false);
 
             const dialogs = {
                 narration: new Dialoger.DialogText(
@@ -939,7 +926,7 @@ function showPages(pageName: string) {
         };
           // Must be stayed somewhere
             const paintings = {
-              fleetY: 8 * tileH,
+              fleetY: 6 * tileH,
               fleetCount: 6,
               speakerLocation: {
                   x: screen.width / 2,
@@ -1039,14 +1026,19 @@ function showPages(pageName: string) {
     }
 }
 function init () {
-    const forcedOverride = true;
+    const forcedOverride = Debug.isDebug;
     const setDefaultFor = (key: string) => {
         if (forcedOverride || !settings.exists(key)) {
             settings.writeNumber(key, 0);
         }
     };
 
+    game.debug = true;
+
     settings.writeNumber("unlocked0", 1);
+    if (Debug.isDebug) {
+        settings.writeNumber("unlocked1", 1);
+    }
     if (!settings.exists("currentSel")) {
         settings.writeNumber("currentSel", 0);
     }

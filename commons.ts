@@ -1,3 +1,9 @@
+enum ColorPalette {
+    Black = 15,
+    Blue = 8,
+    Red = 2
+}
+
 class EventLoader {
     executor: () => void;
     enabled: boolean;
@@ -439,4 +445,18 @@ namespace Customized {
           );
       }
   }
+}
+
+const emptyImage: Image = image.create(16, 16);
+
+function displayText(content: string, x: number, y: number, color: ColorPalette, fixed: boolean = true) {
+    const tmpSprite = sprites.create(emptyImage, SpriteKind.TextDisplayer);
+    tmpSprite.setPosition(x, y);
+    tmpSprite.sayText(content, undefined, undefined, color);
+    tmpSprite.setFlag(SpriteFlag.RelativeToCamera, fixed);
+    return tmpSprite;
+}
+
+function clearText() {
+    sprites.destroyAllSpritesOfKind(SpriteKind.TextDisplayer);
 }
