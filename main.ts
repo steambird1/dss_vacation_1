@@ -135,6 +135,10 @@ namespace ParadeManager {
     }
 }
 
+namespace Debug {
+    export const isFleetDebug: boolean = false;
+}
+
 namespace FleetManager {
   export class Fleet {
     cars: Sprite[];
@@ -165,13 +169,21 @@ namespace FleetManager {
           this.generation = -1;
           if (this.exitLoc > 0) {
             this.exitPrep = Equivalent.setInterval(() => {
-              while (this.cars.length > 0 && this.cars[this.cars.length - 1].x >= this.exitLoc) {
-                sprites.destroy(this.cars[this.cars.length - 1]);
+              while (this.cars.length > 0 && this.cars[0].x >= this.exitLoc) {
+                  //if (Debug.isFleetDebug) {
+                      //game.showLongText("Destroy!", DialogLayout.Bottom);
+                  //}
+                sprites.destroy(this.cars[0]);
+                this.cars.splice(0, 1);
               }
               if (this.cars.length === 0) {
 				  Equivalent.clearInterval(this.exitPrep);
 				  this.exitPrep = -1;
 				  this.onArrival();
+              } else {
+                  if (Debug.isFleetDebug) {
+                      this.cars[0].sayText(`${this.cars[0].x}/${this.exitLoc}`);
+                  }
               }
             }, refreshInterval);
           }
@@ -385,6 +397,8 @@ function showPages(pageName: string) {
     }
       break;
     }
+
+    scene.setBackgroundImage(img``);
 
     switch (pageName) {
         case "init": {
@@ -801,14 +815,14 @@ function showPages(pageName: string) {
 				)
 			};
 
-            Debug.replaceWalls();
+            // Debug.replaceWalls();
 
 	        const fleet = new FleetManager.Fleet(() => {
 	          const result = sprites.create(sprites.vehicle.carBlueRight);
 	          result.setPosition(0, paintings.fleetY);
 	          result.setVelocity(12, 0);
 	          return result;
-	        }, sprites.vehicle.carBlueRight.width, paintings.fleetCount, screen.width - 0.5 * tileW);
+	        }, sprites.vehicle.carBlueRight.width, paintings.fleetCount, screen.width - tileW);
 	        fleet.spawn();
 	        const onCarReady = () => {
 				status.carReady = true;
@@ -837,6 +851,7 @@ function showPages(pageName: string) {
 						Equivalent.setTimeout(() => {
 							introSprite.setFlag(SpriteFlag.Invisible, true);
 							// ... TODO ...
+                            // The problem is that here already HAS transformation.
 							fleet.cars.forEach(car => {
 								car.setVelocity(16, 0);
 							});
@@ -881,7 +896,8 @@ function showPages(pageName: string) {
                 )
             };
 
-            tiles.setTilemap(Customized.villagePath.tilemap);
+            // This is NOT CORRECT
+            tiles.setTilemap(Customized.villageWithSchool.tilemap);
 
             // Generate random performer
             const numberOfPerformer = 5;

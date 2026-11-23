@@ -33,7 +33,7 @@
         "branch": "stable4.1",
         "tag": "v4.1.25",
         "commits": "https://github.com/microsoft/pxt-arcade/commits/d4885bd35de1a9300183bf5a3fd1eec816992625",
-        "target": "4.1.27",
+        "target": "4.1.28",
         "pxt": "13.1.23",
         "targetId": "arcade"
     },
