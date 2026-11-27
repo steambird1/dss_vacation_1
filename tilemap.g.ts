@@ -19,12 +19,6 @@ namespace myTiles {
     //% fixedInstance jres blockIdentity=images._tile
     export const tile7 = image.ofBuffer(hex``);
     //% fixedInstance jres blockIdentity=images._tile
-    export const tile9 = image.ofBuffer(hex``);
-    //% fixedInstance jres blockIdentity=images._tile
-    export const tile11 = image.ofBuffer(hex``);
-    //% fixedInstance jres blockIdentity=images._tile
-    export const tile12 = image.ofBuffer(hex``);
-    //% fixedInstance jres blockIdentity=images._tile
     export const tile13 = image.ofBuffer(hex``);
     //% fixedInstance jres blockIdentity=images._tile
     export const tile14 = image.ofBuffer(hex``);
@@ -107,9 +101,9 @@ namespace myTiles {
     //% fixedInstance jres blockIdentity=images._tile
     export const tile52 = image.ofBuffer(hex``);
     //% fixedInstance jres blockIdentity=images._tile
-    export const tile53 = image.ofBuffer(hex``);
-    //% fixedInstance jres blockIdentity=images._tile
     export const tile54 = image.ofBuffer(hex``);
+    //% fixedInstance jres blockIdentity=images._tile
+    export const tile53 = image.ofBuffer(hex``);
 
     helpers._registerFactory("tilemap", function(name: string) {
         switch(helpers.stringTrim(name)) {
@@ -182,20 +176,20 @@ namespace myTiles {
 . . . . . . . . . . . . . . . . 
 `, [myTiles.transparency16,myTiles.tile8,myTiles.tile7], TileScale.Sixteen);
             case "schoolScene":
-            case "级别2":return tiles.createTilemap(hex`18000c0001021e0304051e061e1e1e1e1e1e1e1e1e1e1e1e1e1e000007081e090a0b0c0d1e1e1e1e231f201e1e1e231f201e00001e0e0e0f0f0f0f0e0e1e1e1e2521221e1e1e2521221e00001e0f0f101010100f0f1e1e232721261e1e232721261e00001e10101010101010101e1e252a24221e1e252a24221e00001e15151112111215151e1e272528291e1e272528291e00001c17171314131417171d162d1a2e2e2e1a1a2e2e2e1a00001c16161d161d1d16161d1d2d2b2f162f2d2b2f162f2d00001b1b1b1b1b1b1b1b1b2c001a1a1b1b1b1a1a1b1b1b1a000019191a1a1a1a1a1a191900311818181818181818181833001a1a1a1a1a1a1a1a1a1a1a321a1a1a1a1a1a1a1a00000000181818181818181818181830181818181818181800000000`, img`
-. . . . . . . . . . . . . . . . . . . . . . . . 
-. . . . . . . . . . . . . . . . . . . . . . . . 
-. . . . . . . . . . . . . . . . . . . . . . . . 
-. . . . . . . . . . . . . . . . . . . . . . . . 
-. . . . . . . . . . . . . . . . . . . . . . . . 
-. . . . . . . . . . . . . . . . . . . . . . . . 
-. . . . . . . . . . . . . . . . . . . . . . . . 
-. . . . . . . . . . . . . . . . . . . . . . . . 
-. . . . . . . . . . . . . . . . . . . . . . . . 
-. . . . . . . . . . . . . . . . . . . . . . . . 
-. . . . . . . . . . . . . . . . . . . . . . . . 
-. . . . . . . . . . . . . . . . . . . . . . . . 
-`, [myTiles.transparency16,myTiles.tile13,myTiles.tile14,myTiles.tile16,myTiles.tile17,myTiles.tile18,myTiles.tile19,myTiles.tile20,myTiles.tile21,myTiles.tile22,myTiles.tile23,myTiles.tile24,myTiles.tile25,myTiles.tile26,myTiles.tile27,myTiles.tile28,myTiles.tile30,myTiles.tile33,myTiles.tile34,myTiles.tile36,myTiles.tile37,myTiles.tile39,myTiles.tile29,myTiles.tile35,sprites.vehicle.roadHorizontal,sprites.builtin.brick,sprites.castle.tilePath5,sprites.castle.tilePath2,sprites.castle.tileGrass3,sprites.castle.tileGrass1,myTiles.tile40,myTiles.tile10,myTiles.tile15,myTiles.tile41,myTiles.tile42,myTiles.tile43,myTiles.tile44,myTiles.tile45,myTiles.tile46,myTiles.tile47,myTiles.tile49,myTiles.tile50,myTiles.tile51,sprites.castle.tilePath6,sprites.castle.tilePath3,sprites.castle.tilePath4,sprites.castle.tilePath8,sprites.castle.tileGrass2,sprites.vehicle.roadIntersection1,sprites.vehicle.roadTurn1,sprites.vehicle.roadVertical,sprites.vehicle.roadTurn4], TileScale.Sixteen);
+            case "级别2":return tiles.createTilemap(hex`1d000c0001021e0304051e061e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e07081e090a0b0c0d1e1e1e1e231f201e1e1e231f201e1e1e1e1e1e1e1e1e0e0e0f0f0f0f0e0e1e1e1e2521221e1e1e2521221e1e1e1e1e1e1e1e1e0f0f101010100f0f1e1e232721261e1e232721261e1e1f201e1e1e1e1e10101010101010101e1e252a24221e1e252a24221e2321221e1e1e1e1e15151112111215151e1e272528291e1e272528291e2524261e1e1e1e1c17171314131417171d162d1a2e2e2e1a1a2e2e361d2721221e1e1e1e1c16161d161d1d16161d1d2d2b2f162f2d2b2f162f1d3428291a1a38381b1b1b1b1b1b1b1b1b2c001a1a1b1b1b1a2b1d1d1d1d351a1a1a39383719191a1a1a1a1a1a1919003118181818181818181818331a39393938381a1a1a1a1a1a1a1a1a1a1a321a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1818181818181818181818301818181818181818181818181818181818`, img`
+.............................
+.............................
+.............................
+.............................
+.............................
+.............................
+.............................
+.............................
+.............................
+.............................
+.............................
+.............................
+`, [myTiles.transparency16,myTiles.tile13,myTiles.tile14,myTiles.tile16,myTiles.tile17,myTiles.tile18,myTiles.tile19,myTiles.tile20,myTiles.tile21,myTiles.tile22,myTiles.tile23,myTiles.tile24,myTiles.tile25,myTiles.tile26,myTiles.tile27,myTiles.tile28,myTiles.tile30,myTiles.tile33,myTiles.tile34,myTiles.tile36,myTiles.tile37,myTiles.tile39,myTiles.tile29,myTiles.tile35,sprites.vehicle.roadHorizontal,sprites.builtin.brick,sprites.castle.tilePath5,sprites.castle.tilePath2,sprites.castle.tileGrass3,sprites.castle.tileGrass1,myTiles.tile40,myTiles.tile10,myTiles.tile15,myTiles.tile41,myTiles.tile42,myTiles.tile43,myTiles.tile44,myTiles.tile45,myTiles.tile46,myTiles.tile47,myTiles.tile49,myTiles.tile50,myTiles.tile51,sprites.castle.tilePath6,sprites.castle.tilePath3,sprites.castle.tilePath4,sprites.castle.tilePath8,sprites.castle.tileGrass2,sprites.vehicle.roadIntersection1,sprites.vehicle.roadTurn1,sprites.vehicle.roadVertical,sprites.vehicle.roadTurn4,myTiles.tile52,myTiles.tile53,sprites.castle.tilePath9,sprites.castle.tileDarkGrass2,sprites.castle.tileDarkGrass3,sprites.castle.tileDarkGrass1], TileScale.Sixteen);
         }
         return null;
     })
@@ -219,12 +213,6 @@ namespace myTiles {
             case "tile8":return tile8;
             case "myTile5":
             case "tile7":return tile7;
-            case "myTile7":
-            case "tile9":return tile9;
-            case "myTile9":
-            case "tile11":return tile11;
-            case "myTile10":
-            case "tile12":return tile12;
             case "school1":
             case "tile13":return tile13;
             case "school2":
@@ -307,10 +295,10 @@ namespace myTiles {
             case "tile51":return tile51;
             case "tunnelUp":
             case "tile52":return tile52;
-            case "tunnelDn":
-            case "tile53":return tile53;
             case "debugCross":
             case "tile54":return tile54;
+            case "tunnelDn":
+            case "tile53":return tile53;
         }
         return null;
     })
