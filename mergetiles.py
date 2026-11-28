@@ -200,7 +200,38 @@ def namespace_of(jres, fallback="myTiles"):
     star = jres.get("*")
     if isinstance(star, dict) and star.get("namespace"):
         return str(star["namespace"]).rstrip(".")
+    # 有些项目 '*' 不带 namespace，但每条资源自带 "namespace": "myTiles."
+    for k, e in jres.items():
+        if k != "*" and isinstance(e, dict) and e.get("namespace"):
+            return str(e["namespace"]).rstrip(".")
     return fallback
+
+
+def detect_key_style(jres, ns):
+    """真实 MakeCode 项目里 jres 的 key 有两种风格：
+
+      qualified : "myTiles.tile1"（IDE 导出，条目同时带 id / namespace / dataEncoding）
+      short     : "tile1"（靠 '*' 的 namespace 在 inflateJRes 里补全）
+
+    必须沿用项目原有风格，否则新资源会混搭，tileset 里出现
+    myTiles.myTiles.tile1 这种编译不过的引用。
+    """
+    tiles = [k for k in jres if k != "*" and is_tile_entry(jres, k)]
+    if not tiles:
+        return "short"
+    qualified = sum(1 for k in tiles if k.startswith(ns + "."))
+    return "qualified" if qualified > len(tiles) / 2 else "short"
+
+
+def jres_id(ns, key, style):
+    """把 jres key 转成 tileset / g.ts 里用的限定名，已带前缀的不再重复拼。
+
+    inflateJRes 里 id = v.id || base.namespace + "." + key，所以
+    qualified key 必须显式写 id，短 key 则不能写全限定 id。
+    """
+    if style == "qualified" or key.startswith(ns + "."):
+        return key
+    return f"{ns}.{key}"
 
 
 def is_tile_entry(jres, key):
@@ -308,6 +339,9 @@ def merge_jres(cfg, grids_by_src, layout):
             print(f"[warn] 同时把 '*' 的命名空间从 {inherited_ns} 改为 {cfg.namespace}："
                   "已有资源的限定名会跟着变")
     policy = cfg.on_conflict
+    style = detect_key_style(jres, ns)
+    if jres:
+        print(f"[jres] key 风格: {style}（沿用项目原有写法，避免限定名重复拼接）")
 
     # 1) 源 tile 按像素去重（等价于 uniqueTensors，但按内容而非对象引用）
     #    同时记录「每个源变量名 -> 代表名」，这样两个像素相同但名字不同的常量
@@ -344,23 +378,38 @@ def merge_jres(cfg, grids_by_src, layout):
         else:
             to_create.append((name, grid, fp))
 
-    if trans_new:
-        jres[trans_key] = {
-            "data": base64.b64encode(encode_f4(transparent_grid())).decode(),
-            "mimeType": TILE_MIME,
-            "tilemapTile": True,
-        }
+    def new_tile_entry(key, short_name, fp):
+        """按项目原有写法生成完整条目。
 
-    # 4) 按命名规则为新 tile 分配编号
-    allocated, n = {}, cfg.tile_start
-    for name, grid, fp in to_create:
-        n, key, skipped = next_free_name(jres, cfg.tile_prefix, n, cfg.tile_pad, policy)
-        jres[key] = {
+        qualified key 必须显式写 id：inflateJRes 里 id = v.id || base.namespace + "."
+        + key，若不写 id 会把 "myTiles.tile1" 补成 "myTiles.myTiles.tile1"。
+        """
+        e = {
             "data": base64.b64encode(fp).decode(),
             "mimeType": TILE_MIME,
             "tilemapTile": True,           # 关键：让它出现在 My Tiles
-            "displayName": key,            # assets.tile`key` 用的就是它
+            "displayName": short_name,     # assets.tile`short_name` 用的是它
         }
+        if style == "qualified":
+            e.update({
+                "id": key,                 # 全限定，与 g.ts const 的 full name 一致
+                "namespace": ns + ".",
+                "dataEncoding": "base64",
+            })
+        return e
+
+    if trans_new:
+        key = jres_id(ns, cfg.transparency_key, style)
+        jres[key] = new_tile_entry(key, cfg.transparency_key,
+                                   encode_f4(transparent_grid()))
+        trans_key = key
+
+    # 4) 按命名规则为新 tile 分配编号
+    allocated, n = {}, cfg.tile_start
+    name_prefix = (ns + "." if style == "qualified" else "") + cfg.tile_prefix
+    for name, grid, fp in to_create:
+        n, key, skipped = next_free_name(jres, name_prefix, n, cfg.tile_pad, policy)
+        jres[key] = new_tile_entry(key, make_tile_name(cfg.tile_prefix, n, cfg.tile_pad), fp)
         allocated[name] = key
         n += 1
 
@@ -382,7 +431,7 @@ def merge_jres(cfg, grids_by_src, layout):
     raw = bytes([TILE_SIZE, w & 0xFF, (w >> 8) & 0xFF,
                  h & 0xFF, (h >> 8) & 0xFF]) + bytes(indices) + wall
 
-    tileset_ids = [f"{ns}.{k}" for k in tile_keys]
+    tileset_ids = [jres_id(ns, k, style) for k in tile_keys]
     identical = None if getattr(cfg, "fresh", False) else find_identical_map(jres, tileset_ids, raw)
     if identical:
         map_name, map_action = identical, "identical-reuse"
@@ -404,7 +453,8 @@ def merge_jres(cfg, grids_by_src, layout):
     jres["*"] = star
 
     report = {
-        "namespace": ns, "w": w, "h": h, "raw": raw, "indices": bytes(indices),
+        "namespace": ns, "key_style": style, "tileset_ids": tileset_ids,
+        "w": w, "h": h, "raw": raw, "indices": bytes(indices),
         "map_name": map_name, "map_action": map_action,
         "tile_keys": tile_keys, "trans_key": trans_key,
         "trans_new": trans_new, "allocated": allocated, "reused": reused,
@@ -424,10 +474,11 @@ def build_ts_block(cfg, jres, rep):
     lines = [BEGIN_FMT.format(name=name)]
     if cfg.ts_mode == "reference":
         lines.append(f"tiles.setCurrentTilemap(tilemap`{name}`)")
-        refs = ", ".join(f"assets.tile`{k}`" for k in rep["tile_keys"]
-                         if k != rep["trans_key"])
+        # assets.tile`name` 走的是 displayName / 短 id，永远不带命名空间前缀
+        refs = ", ".join(f"assets.tile`{k.split('.')[-1]}`"
+                         for k in rep["tile_keys"] if k != rep["trans_key"])
         lines.append(f"// My Tiles: {refs}")
-        lines.append(f"// tileset[0] = {rep['namespace']}.{rep['trans_key']}（橡皮）")
+        lines.append(f"// tileset[0] = {rep['tileset_ids'][0]}（橡皮）")
         lines.append("// 若有多个此标记块，只有最后执行的 setCurrentTilemap 生效；"
                      "不需要的块改成声明或移进函数即可")
     else:
@@ -631,6 +682,41 @@ def parse_gts(text):
     return consts, cases
 
 
+def validate_jres(jres, ns):
+    """校验 .jres 自身能否编译：tileset 引用、索引范围。
+
+    --check-gts 只比对 factory case 会漏掉 tileset 里的坏引用；而那正是
+    「g.ts 看起来完整、项目却构建失败」的典型原因。
+    """
+    issues = []
+    known = set()
+    for k, e in jres.items():
+        if k != "*" and isinstance(e, dict) and is_tile_entry(jres, k):
+            known.add(k)
+            known.add(k.split(".")[-1])
+    for k, e in jres.items():
+        if k == "*" or not is_map_entry(e):
+            continue
+        ts = e.get("tileset") or []
+        for x in ts:
+            if x.startswith(f"{ns}.{ns}."):
+                issues.append(f"{k}: tileset 引用重复拼接命名空间 -> {x}")
+            elif x.startswith(ns + "."):
+                short = x[len(ns) + 1:]
+                if short not in known:
+                    issues.append(f"{k}: tileset 引用在 jres 里找不到 -> {x}")
+        try:
+            raw = bytes.fromhex(base64.b64decode(e["data"]).decode("ascii"))
+            w = raw[1] | (raw[2] << 8)
+            h = raw[3] | (raw[4] << 8)
+            idx = raw[5:5 + w * h]
+            if idx and (max(idx) >= len(ts) or min(idx) < 0):
+                issues.append(f"{k}: 索引 {min(idx)}..{max(idx)} 越界（tileset {len(ts)} 项）")
+        except Exception as ex:
+            issues.append(f"{k}: data 无法解码（{ex}）")
+    return issues
+
+
 def check_gts(text, jres):
     """返回 (是否同步, 明细)。只读，不写盘。"""
     consts, cases = parse_gts(text)
@@ -664,7 +750,7 @@ def selfcheck(jres, rep):
     assert bytes.fromhex(decoded) == raw, "level1.data 回读不一致"
     w, h = rep["w"], rep["h"]
     assert len(raw) == 5 + w * h + (w * h + 1) // 2, "地图字节长度不对"
-    assert entry["tileset"][0].endswith("." + rep["trans_key"]), "tileset[0] 必须是透明块"
+    assert entry["tileset"][0] == rep["tileset_ids"][0], "tileset[0] 必须是透明块"
     used = set(rep["indices"])
     assert 0 not in used and max(used) < len(entry["tileset"]), "索引越界或误用 0"
     for k in rep["tile_keys"]:
@@ -737,6 +823,7 @@ def run_diagnostic(cfg, mode, gts_arg):
         print(f"[warn] .jres 的 '*' namespace 是 {ns}（非 myTiles）："
               "check 只读，会照常报告差异。")
 
+    issues = validate_jres(jres, ns)
     exists = os.path.exists(gts_path)
     if exists:
         ok, details = check_gts(open(gts_path, encoding="utf-8").read(), jres)
@@ -744,6 +831,11 @@ def run_diagnostic(cfg, mode, gts_arg):
         ok, details = False, {"文件": ([os.path.basename(gts_path)], [])}
 
     print("\n=== g.ts 诊断报告 ===")
+    if issues:
+        print("[jres 自检] 发现 .jres 自身的数据问题：")
+        for it in issues:
+            print("  -", it)
+        print("  → 这是 .jres 里的错误，重建 g.ts 无法修复；请先修正 .jres 的 tileset。")
     print(f"模式             : {mode}（{'纯只读' if mode == 'check' else '条件修复'}）")
     print(f"jres 基准        : {jres_path}  ({len(jres)} 条)")
     print(f"g.ts 目标        : {gts_path}" + ("" if exists else "  [缺失]"))
@@ -751,15 +843,21 @@ def run_diagnostic(cfg, mode, gts_arg):
     print(f"namespace        : {ns}")
 
     if mode == "check":
-        if exists and ok:
+        if exists and ok and not issues:
             print("结论             : 同步 ✓  factory case 与常量声明均与 .jres 一致")
             return 0
-        print("结论             : 不同步 ✗")
+        print("结论             : 不同步 ✗" if not (exists and ok) else "jres 自检未通过 ✗")
         print_gts_details(details)
-        print("  → 想修复请改用 --fix-gts（只在坏的时候重建并留 .bak）")
+        if issues:
+            print("  → .jres 本身有错，修 g.ts 不够；先把上面的 tileset 引用改对。")
+        else:
+            print("  → 想修复请改用 --fix-gts（只在坏的时候重建并留 .bak）")
         return 1
 
     # ---- fix ----
+    if issues:
+        raise SystemExit("[error] .jres 自身存在 tileset 数据错误（见上方自检），"
+                         "重建 g.ts 只会把错误原样复制过去。请先修正 .jres。")
     if exists and ok:
         print("结论             : 已同步，无需修复（未写盘）")
         return 0
@@ -881,6 +979,12 @@ def main(argv=None):
     before = load_jres(cfg.jres)
     jres, rep = merge_jres(cfg, tiles, layout)
     selfcheck(jres, rep)
+    pre_issues = validate_jres(before, rep["namespace"])
+    if pre_issues:
+        print(f"[warn] 输入的 .jres 里已有 {len(pre_issues)} 处数据问题"
+              "（多半是上一次工具留下的），合并不会自动修复它们：")
+        for it in pre_issues[:5]:
+            print("  -", it)
 
     # 兜底：namespace 也可能是「上一次用 --namespace 写进 jres 的」，
     # 这一轮不带 --namespace 同样会生成坏的 g.ts，必须在任何写盘之前拦住
