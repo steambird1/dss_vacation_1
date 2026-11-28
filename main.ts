@@ -880,7 +880,7 @@ function showPages(pageName: string) {
 		case "scene1970outside": {
 
             const paintings = {
-                performerArea: new Rectangle(3.5 * tileW, 2.5 * tileH, 6.5 * tileW, 2.5 * tileH),
+                performerArea: new Rectangle(4.25 * tileW, 4.6 * tileH, 7.25 * tileW, 5.2 * tileH),
                 portalArea: {
 					x: tileW,
 					y: 7.5 * tileH
@@ -897,14 +897,15 @@ function showPages(pageName: string) {
             };
 
             // This is NOT CORRECT
-            tiles.setTilemap(Customized.villageWithSchool.tilemap);
+            tiles.setTilemap(Customized.villageStage.tilemap);
 
             // Generate random performer
-            const numberOfPerformer = 5;
+            const numberOfPerformer = 2;
             const performers: Sprite[] = [];
             for (let i = 0; i < numberOfPerformer; i++) {
                 const performer = CombinedMotions.builtins.villager3(SpriteKind.ParadeWalker, -1);
                 const initLocation = paintings.performerArea.pickRandom(2);
+                performer.sprite.vx = randint(-3, 3);
                 performer.sprite.setPosition(initLocation.x, initLocation.y);
                 performers.push(performer.sprite);
             }
@@ -950,7 +951,8 @@ function showPages(pageName: string) {
                 introSpeaker.dialog = emptySpeaker;
                 readyFurther();
             }
-            // <To be merged: There should have been code for performers' movement
+            // Code for performers' movement is likely above,
+            // or one version has something else here.
         }
             break;
       case "scene1970": {
