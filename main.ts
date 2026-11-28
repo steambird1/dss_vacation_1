@@ -791,7 +791,8 @@ function showPages(pageName: string) {
         }
         break;
       case "scene1970enroute": {
-	        tiles.setTilemap(Customized.villageWithSchool.tilemap);
+            // tiles.setTilemap(Customized.villageWithSchool.tilemap);
+            tiles.setTilemap(assets.tilemap`villageDepart`);
 	        const paintings = {
 	          fleetY: 5.5 * tileH,
 	          fleetHaltX: 7 * tileW,        // TODO: This fleet position might be inappropriate
@@ -799,7 +800,7 @@ function showPages(pageName: string) {
 	          introducerExit: {
 				  x: 4 * tileW,
 				  y: 6.5 * tileH
-	        	}
+                }
 	        };
 	        const status = {
 		        carReady: false
@@ -868,7 +869,8 @@ function showPages(pageName: string) {
 	            // Debug.showDebugText(`<Halter = ${halter}>`);
                 Equivalent.clearInterval(halter);
 	            fleet.cars.forEach(car => {
-	              car.setVelocity(0, 0);
+                    car.setVelocity(0, 0);
+                    car.sayText(`${Math.floor(car.x)}/${Math.round(paintings.fleetHaltX)}`);
 	            });
 	            onCarReady();
 	          }
@@ -897,7 +899,7 @@ function showPages(pageName: string) {
             };
 
             // This is NOT CORRECT
-            tiles.setTilemap(Customized.villageStage.tilemap);
+            tiles.setTilemap(assets.tilemap`villageStage`);
 
             // Generate random performer
             const numberOfPerformer = 2;
@@ -907,6 +909,7 @@ function showPages(pageName: string) {
                 const initLocation = paintings.performerArea.pickRandom(2);
                 performer.sprite.vx = randint(-3, 3);
                 performer.sprite.setPosition(initLocation.x, initLocation.y);
+                performer.sprite.setFlag(SpriteFlag.GhostThroughWalls, true);   // Because stage is set as wall
                 performers.push(performer.sprite);
             }
             // To show that they are performing sth,

@@ -1,339 +1,826 @@
 {
-    "transparency16": {
+    "myTiles.transparency16": {
+        "id": "myTiles.transparency16",
         "data": "hwQQABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
         "mimeType": "image/x-mkcd-f4",
         "tilemapTile": true
     },
-    "tile1": {
+    "myTiles.tile1": {
+        "id": "myTiles.tile1",
         "data": "hwQQABAAAAAAAAAAAP8PAAAAAAAAAA8AAAAAAAAADwAAAAAAAAAPAAAAAAAA/w8AAAAAAAAADwAAAAAAAAAPAAAAAAAAAA8AAAAAAAD/DwAAAAAAAAAPAAAAAAAAAA8AAAAAAAAADwAAAAAAAP8PAAAAAAAAAA8AAAAAAAAADwAAAAAAAAAPAA==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
         "mimeType": "image/x-mkcd-f4",
         "tilemapTile": true,
         "displayName": "tileScaleNorm"
     },
-    "tile2": {
+    "myTiles.tile2": {
+        "id": "myTiles.tile2",
         "data": "hwQQABAAAAAAAAD///8PAAAAAAAAAA8AAAAAAAAADwAAAAAAAAAPAAAAAAAA/w8AAAAAAAAADwAAAAAAAAAPAAAAAAAAAA8AAAAAAAD/DwAAAAAAAAAPAAAAAAAAAA8AAAAAAAAADwAAAAAAAP8PAAAAAAAAAA8AAAAAAAAADwAAAAAAAAAPAA==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
         "mimeType": "image/x-mkcd-f4",
         "tilemapTile": true,
         "displayName": "tileScaleHigh"
     },
-    "tile3": {
+    "myTiles.tile3": {
+        "id": "myTiles.tile3",
         "data": "hwQQABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEREREQAAABA7u7u7gAARETuRETkAEAEQE7u7k4ARABATu7uTgAEAEBOXlVOAEQAQE5eVU4AQARATu7uTgAARERO7u5OAAAAQO5EROQAAABA7u7u7gAAAABEREREAAAAAAAAAAAAAAAAAAAAAA==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
         "mimeType": "image/x-mkcd-f4",
         "tilemapTile": true,
         "displayName": "tileLocked"
     },
-    "tile4": {
+    "myTiles.tile4": {
+        "id": "myTiles.tile4",
         "data": "hwQQABAAAAAAAAAAAAAAAAAAAFAFAAAAAAAAVQUAAAAAAFBVBQAAAAAAVVUFAAAAAFBVVQUAAAAAVVVVBQAAAFBVVVUFAAAAUFVVVQUAAAAAVVVVBQAAAABQVVUFAAAAAABVVQUAAAAAAFBVBQAAAAAAAFUFAAAAAAAAUAUAAAAAAAAAAAAAAA==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
         "mimeType": "image/x-mkcd-f4",
         "tilemapTile": true,
         "displayName": "tileSelected"
     },
-    "tile5": {
+    "myTiles.tile5": {
+        "id": "myTiles.tile5",
         "data": "hwQQABAAAADd3d3d3czMzN3d3d27u7u93d3d3bu7u73d3d3du7u7vd3d3d27u7u93d3dzMzMvLvd3bu7u9u7u93du7u727u73d27u7vbu7vd3bu7u9u7u93NzMzMu7u7vbu7u9u7u7u9u7u727u7u727u7vbu7u7vbu7u9u7u7vMzMzMzMzMzA==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
         "mimeType": "image/x-mkcd-f4",
         "tilemapTile": true,
         "displayName": "tileStairs"
     },
-    "tile6": {
+    "myTiles.tile6": {
+        "id": "myTiles.tile6",
         "data": "hwQQABAAAABnZmZmZmZmZmZmZmZmFmhmZ2ZmZmZhYXZmZmZmZhZoZmZmZmZmZmZmZmZmZmZmZmZmZmZmFmhmZmZmZmZhYWZmZmZmZhZoZmZmdodmZmZmZmZmZnZnZmZmZmZmd2hmZmZmgWaGZmZmZhYWZmZmZmZmZoFmZmZmZmZmZmZmZmZmZg==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
         "mimeType": "image/x-mkcd-f4",
         "tilemapTile": true,
         "displayName": "tileIntermediateSea"
     },
-    "tile8": {
+    "myTiles.tile8": {
+        "id": "myTiles.tile8",
         "data": "hwQQABAAAAD/////////////////////////////////////////////////////////ERH///////8REf///////xER////////ERH///////8REf///////xER/////////////////////////////////////////////////////////w==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
         "mimeType": "image/x-mkcd-f4",
         "tilemapTile": true,
         "displayName": "myTile6"
     },
-    "tile7": {
+    "myTiles.tile7": {
+        "id": "myTiles.tile7",
         "data": "hwQQABAAAADu7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7g==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
         "mimeType": "image/x-mkcd-f4",
         "tilemapTile": true,
         "displayName": "myTile5"
     },
-    "tile13": {
+    "myTiles.tile13": {
+        "id": "myTiles.tile13",
         "data": "hwQQABAAAACZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmVVVlZmZmZlVVVVVmZmZVVVVVVWZmZlVVVVVVZmZWVVVVVVVmZlZVVVVVVWZmVVVVVVVVZmZVVVVVVVVmZlVVVVVVVWZmVVVVVVVVQ==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
         "mimeType": "image/x-mkcd-f4",
         "tilemapTile": true,
         "displayName": "school1"
     },
-    "tile14": {
+    "myTiles.tile14": {
+        "id": "myTiles.tile14",
         "data": "hwQQABAAAACZmVVVVVVVVZmZWVVVVVVVmZlZVVVVVVWZmZlVVVVVVZmZmVVVVVVVmZmZmVVVVVWZmZmZmVVVlZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmQ==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
         "mimeType": "image/x-mkcd-f4",
         "tilemapTile": true,
         "displayName": "school2"
     },
-    "tile16": {
+    "myTiles.tile16": {
+        "id": "myTiles.tile16",
         "data": "hwQQABAAAACZmZkRERGZmZmZmREREZmZmZmZERERmZmZmZkRERGZmZmZmREREZmZmZmZERERmZmZmZkRERGZmZmZmREREZmZmZmZERERmZmZmZkRERGZmZmZmREREZmZmZmZERERmZmZmZkRERGZmZmZmREREZmZmZmZERERmZmZmZkRERGZmQ==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
         "mimeType": "image/x-mkcd-f4",
         "tilemapTile": true,
         "displayName": "school4"
     },
-    "tile17": {
+    "myTiles.tile17": {
+        "id": "myTiles.tile17",
         "data": "hwQQABAAAACZmZkRERGZmZmZmREREZmZmZmZERERmZmZmZkRERGZmZmZmREREZmZmZmZERERmZmZmZkRERGZmZmZmREREZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZ7u7u7u7u7g==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
         "mimeType": "image/x-mkcd-f4",
         "tilemapTile": true,
         "displayName": "school5"
     },
-    "tile18": {
+    "myTiles.tile18": {
+        "id": "myTiles.tile18",
         "data": "hwQQABAAAACZmSIiIpmZmZmZIiIimZmZmZkiIiKZmZmZmSIiIpmZmZmZIiIimZmZmZkiIiKZmZmZmSIiIpmZmZmZIiIimZmZmZkiIiKZmZmZmSIiIpmZmZmZIiIimZmZmZkiIiKZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmQ==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
         "mimeType": "image/x-mkcd-f4",
         "tilemapTile": true,
         "displayName": "school6"
     },
-    "tile19": {
+    "myTiles.tile19": {
+        "id": "myTiles.tile19",
         "data": "hwQQABAAAACZmZmZmREREZmZmZmZERERmZmZmZkRERGZmZmZmREREZmZmZmZERERmZmZmZkRERGZmZmZmREREZmZmZmZERERmZmZmZkRERGZmZmZmREREZmZmZmZERERmZmZmZkRERGZmZmZmREREZmZmZmZERERmZmZmZkRERGZmZmZmREREQ==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
         "mimeType": "image/x-mkcd-f4",
         "tilemapTile": true,
         "displayName": "school7"
     },
-    "tile20": {
+    "myTiles.tile20": {
+        "id": "myTiles.tile20",
         "data": "hwQQABAAAACZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZWZmZmZmZmZVZWZmZmZmZlVlZmZmZmZmVVVmZmZmZmZVVWZmZmZmZlVVZWZmZmZmVVVlZmZmZmZVVWVmZmZmZlVVZWZmZmZmQ==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
         "mimeType": "image/x-mkcd-f4",
         "tilemapTile": true,
         "displayName": "school8"
     },
-    "tile21": {
+    "myTiles.tile21": {
+        "id": "myTiles.tile21",
         "data": "hwQQABAAAABVVZWZmZmZmVVVmZmZmZmZVVWZmZmZmZlVlZmZmZmZmVWVmZmZmZmZlZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmQ==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
         "mimeType": "image/x-mkcd-f4",
         "tilemapTile": true,
         "displayName": "school9"
     },
-    "tile22": {
+    "myTiles.tile22": {
+        "id": "myTiles.tile22",
         "data": "hwQQABAAAACZmZmZmZkiIpmZmZmZmSIimZmZmZmZIiKZmZmZmZkiIpmZmZmZmSIimZmZmZmZIiKZmZmZmZkiIpmZmZmZmSIimZmZmSIiIiKZmZmZIiIiIpmZmZkiIiIimZmZmSIiIiKZmZmZIiIiIpmZmZkiIiIimZmZmSIiIiKZmZmZIiIiIg==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
         "mimeType": "image/x-mkcd-f4",
         "tilemapTile": true,
         "displayName": "school10"
     },
-    "tile23": {
+    "myTiles.tile23": {
+        "id": "myTiles.tile23",
         "data": "hwQQABAAAACZmSIiIiIiIpmZIiIiIiIimZkiIiIiIiKZmSIiIiIiIpmZIiIiIiIimZkiIiIiIiKZmSIiIiIiIpmZIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIg==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
         "mimeType": "image/x-mkcd-f4",
         "tilemapTile": true,
         "displayName": "school11"
     },
-    "tile24": {
+    "myTiles.tile24": {
+        "id": "myTiles.tile24",
         "data": "hwQQABAAAAAiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIimZkiIiIiIiKZmSIiIiIiIpmZIiIiIiIimZkiIiIiIiKZmSIiIiIiIpmZIiIiIiIimZkiIiIiIiKZmSIiIiIiIg==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
         "mimeType": "image/x-mkcd-f4",
         "tilemapTile": true,
         "displayName": "school12"
     },
-    "tile25": {
+    "myTiles.tile25": {
+        "id": "myTiles.tile25",
         "data": "hwQQABAAAACZmZmZIiIiIpmZmZkiIiIimZmZmSIiIiKZmZmZIiIiIpmZmZkiIiIimZmZmSIiIiKZmZmZIiIiIpmZmZkiIiIiERERmZmZIiIRERGZmZkiIhEREZmZmSIiERERmZmZIiIRERGZmZkiIhEREZmZmSIiERERmZmZIiIRERGZmZkiIg==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
         "mimeType": "image/x-mkcd-f4",
         "tilemapTile": true,
         "displayName": "school13"
     },
-    "tile26": {
+    "myTiles.tile26": {
+        "id": "myTiles.tile26",
         "data": "hwQQABAAAAARERGZmZmZmREREZmZmZmZERERmZmZmZkRERGZmZmZmREREZmZmZmZERERmZmZmZkRERGZmZmZmREREZmZmZmZERERmZmZmZkRERGZmZmZmREREZmZmZmZERERmZmZmZkRERGZmZmZmREREZmZmZmZERERmZmZmZkRERGZmZmZmQ==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
         "mimeType": "image/x-mkcd-f4",
         "tilemapTile": true,
         "displayName": "school14"
     },
-    "tile27": {
+    "myTiles.tile27": {
+        "id": "myTiles.tile27",
         "data": "hwQQABAAAACZmZmZmZkiIpmZmZmZmSIimZmZmZmZIiKZmZmZmZkiIpmZmZmZmSIimZmZmZmZIiKZmZmZmZkiIpmZmZmZmSIimZmZmZmZIiKZmZmZmZkiIpmZmZmZmSIimZmZmZmZIiKZmZmZmZkiIpmZmZmZmSIimZmZmZmZIiKZmZmZmZkiIg==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
         "mimeType": "image/x-mkcd-f4",
         "tilemapTile": true,
         "displayName": "school15"
     },
-    "tile29": {
+    "myTiles.tile29": {
+        "id": "myTiles.tile29",
         "data": "hwQQABAAAAB3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3dw==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
         "mimeType": "image/x-mkcd-f4",
         "tilemapTile": true,
         "displayName": "school17"
     },
-    "tile32": {
+    "myTiles.tile32": {
+        "id": "myTiles.tile32",
         "data": "hwQQABAAAACZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZnu7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7pmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmQ==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
         "mimeType": "image/x-mkcd-f4",
         "tilemapTile": true,
         "displayName": "school20"
     },
-    "tile33": {
+    "myTiles.tile33": {
+        "id": "myTiles.tile33",
         "data": "hwQQABAAAADd3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3RER3d3d3d3dmRnd3d3d3d2ZGd3d3d3d3ZkZ3d3d3d3dERHd3RERERGZGd3dEREREZkZ3d0R7u7uERHd3RHu7u7d3d3dEe7u7t3d3d0R7u6Z3d3d3RHu7pnd3d3dEe7umQ==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
         "mimeType": "image/x-mkcd-f4",
         "tilemapTile": true,
         "displayName": "school21"
     },
-    "tile36": {
+    "myTiles.tile36": {
+        "id": "myTiles.tile36",
         "data": "hwQQABAAAADd3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3dEREREREREREREREREREREe7u7u7u7u4R7u7u7u7u7hHu7u7u7u7uEZmZ7u7u7u4RmZnu7u7u7hGZme7u7u7uEQ==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
         "mimeType": "image/x-mkcd-f4",
         "tilemapTile": true,
         "displayName": "school24"
     },
-    "tile37": {
+    "myTiles.tile37": {
+        "id": "myTiles.tile37",
         "data": "hwQQABAAAACZme7u7u7uEZmZ7u7u7u4RmZnu7u7u7hHu7u7u7u7uEe7u7u7l7u4R7u7u7u7u7hERERERERERERERERERERER3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3Q==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
         "mimeType": "image/x-mkcd-f4",
         "tilemapTile": true,
         "displayName": "school25"
     },
-    "tile38": {
+    "myTiles.tile38": {
+        "id": "myTiles.tile38",
         "data": "hwQQABAAAAC7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7uw==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
         "mimeType": "image/x-mkcd-f4",
         "tilemapTile": true,
         "displayName": "school26"
     },
-    "tile34": {
+    "myTiles.tile34": {
+        "id": "myTiles.tile34",
         "data": "hwQQABAAAADd3d3dEe7umd3d3d0R7u6Z3d3d3RHu7pnd3d3dEe7u7hER3d0R7u7umRnd3RHu7u6ZGd3dEREREZkZ3d0RERERERHd3d3d3d2ZGd3d3d3d3ZkZ3d3d3d3dERHd3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3Q==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
         "mimeType": "image/x-mkcd-f4",
         "tilemapTile": true,
         "displayName": "school22"
     },
-    "tile39": {
+    "myTiles.tile39": {
+        "id": "myTiles.tile39",
         "data": "hwQQABAAAADd3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3RER3d3d3d3dmRnd3d3d3d2ZGd3d3d3d3ZkZ3d3d3d3dERHd3d3d3d2ZGd3d3d3d3ZkZ3d3d3d3dERHd3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3Q==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
         "mimeType": "image/x-mkcd-f4",
         "tilemapTile": true,
         "displayName": "schoolExtra0"
     },
-    "tile35": {
+    "myTiles.tile35": {
+        "id": "myTiles.tile35",
         "data": "hwQQABAAAADd3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3t3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d7d3d3d3d3d7d3d3d3d3d3d3d3d7d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3Q==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
         "mimeType": "image/x-mkcd-f4",
         "tilemapTile": true,
         "displayName": "school23"
     },
-    "tile28": {
+    "myTiles.tile28": {
+        "id": "myTiles.tile28",
         "data": "hwQQABAAAAAR3d3d3d3d3RHt3d3d3d3dEe3d3d3d3d0R3d7d3d3d3RHd3d0REREREd3d3ZGZmZkR3d3dkZmZmRHd3d2RmZmZEd3d3RERERER3d3dkZmZmRHd3d2RmZmZEd3d3RERERER3d3d3d3d3RHd3d3d3d3dEd3d3d3d7d0R3d3d3d3d3Q==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
         "mimeType": "image/x-mkcd-f4",
         "tilemapTile": true,
         "displayName": "school16"
     },
-    "tile30": {
+    "myTiles.tile30": {
+        "id": "myTiles.tile30",
         "data": "hwQQABAAAADd3d3d3d3d7d3d3d3e3d3d3d3d3d3d3d3d3d3d3d3d3RER3d0RERERmRnd3ZGZmZmZGd3dkZmZmZkZ3d2RmZmZERHd3RERERGZGd3dkZmZmZkZ3d2RmZmZERHd3RERERHd3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3t3d3d3d3d3Q==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
         "mimeType": "image/x-mkcd-f4",
         "tilemapTile": true,
         "displayName": "school18"
     },
-    "tile31": {
+    "myTiles.tile31": {
+        "id": "myTiles.tile31",
         "data": "hwQQABAAAADd3t3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3RER3d0RERERmRnd3ZGZmZmZGd3dkZmZmRER3d0RERERmRnd3ZGZmZmZGd3dkZmZmZkZ3d2RmZmZERHd3RERERHd3d3d3d3d3d3d3d3d3d3t3d3d3d3d3d3d3d3d3t3d3Q==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
         "mimeType": "image/x-mkcd-f4",
         "tilemapTile": true,
         "displayName": "school19"
     },
-    "tile40": {
+    "myTiles.tile40": {
+        "id": "myTiles.tile40",
         "data": "hwQQABAAAACZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmQ==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
         "mimeType": "image/x-mkcd-f4",
         "tilemapTile": true,
         "displayName": "pureCyan"
     },
-    "tile10": {
+    "myTiles.tile10": {
+        "id": "myTiles.tile10",
         "data": "hwQQABAAAACZmZmZ7u7u7pmZmZnu7u7umZmZme7u7u6ZmZmZ7u7u7pmZmZnu7u7umZmZme7u7u6ZmZmZ7u7u7pmZmZnu7u7ume7u7u7u7u6Z7u7u7u7u7pnu7u7u7u7ume7u7u7u7u7y7u7u7u7u7pnu7u7u7u7ume7u7u7u7u6Z7u7u7u7u7g==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
         "mimeType": "image/x-mkcd-f4",
         "tilemapTile": true,
         "displayName": "apm1"
     },
-    "tile15": {
+    "myTiles.tile15": {
+        "id": "myTiles.tile15",
         "data": "hwQQABAAAACZmZmZ7u7u7pmZmZnu7u7umZmZme7u7u6ZmZmZ7u7u7pmZmZnu7u7umZmZme7u7u6ZmZmZ7u7u7pmZmZnu7u7umZmZme7u7u6ZmZmZ7u7u7pmZmZnu7u7umZmZme7u7u6ZmZmZ7u7u7pmZmZnu7u7umZmZme7u7u6ZmZmZ7u7u7g==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
         "mimeType": "image/x-mkcd-f4",
         "tilemapTile": true,
         "displayName": "apm2"
     },
-    "tile41": {
+    "myTiles.tile41": {
+        "id": "myTiles.tile41",
         "data": "hwQQABAAAADu7u7u7u7u7t3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3e7u7u7u3d3dHmZmZubd3d1uZmZm5t3d3W5mZmbm3d3dbmZmZubd3d1uZmZm5t3d3W5mZmbm3d3d7u7u7u7d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3Q==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
         "mimeType": "image/x-mkcd-f4",
         "tilemapTile": true,
         "displayName": "apm3"
     },
-    "tile42": {
+    "myTiles.tile42": {
+        "id": "myTiles.tile42",
         "data": "hwQQABAAAADd3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3e7u7u7u3d3dHmZmZubd3d1uZmZm5t3d3W5mZmbm3d3dbmZmZubd3d1uZmZm5t3d3W5mZmbm3d3d7u7u7u7d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3u7u7u7u7u7g==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
         "mimeType": "image/x-mkcd-f4",
         "tilemapTile": true,
         "displayName": "apm4"
     },
-    "tile43": {
+    "myTiles.tile43": {
+        "id": "myTiles.tile43",
         "data": "hwQQABAAAACZmZmZzMzMzJmZmZnMzMzMmZmZmczMzMyZmZmZzMzMzJmZmZnMzMzMmZmZmczMzMyZmZmZzMzMzJmZmZnMzMzMmZmZmczMzMyZmZmZzMzMzJmZmZnMzMzMmZmZmczMzMyZmZmZzMzMzJmZmZnMzMzMmZmZmczMzMyZmZmZzMzMzA==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
         "mimeType": "image/x-mkcd-f4",
         "tilemapTile": true,
         "displayName": "apm5"
     },
-    "tile44": {
+    "myTiles.tile44": {
+        "id": "myTiles.tile44",
         "data": "hwQQABAAAADu7u7u7u7u7t3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3e7u7u7u3d3dHlVVVeXd3d1eVVVV5d3d3V5VVVXl3d3dXlVVVeXd3d1eVVVV5d3d3V5VVVXl3d3d7u7u7u7d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3Q==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
         "mimeType": "image/x-mkcd-f4",
         "tilemapTile": true,
         "displayName": "apm6"
     },
-    "tile45": {
+    "myTiles.tile45": {
+        "id": "myTiles.tile45",
         "data": "hwQQABAAAADMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzFVVxczMzMzMVVXFzMzMzMxVVcXMzMzMzFVVxczMzMzMzMzMzMzMVVXMzMzMzMxVVczMzMzMzFVVzMzMzMzMVVXMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzA==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
         "mimeType": "image/x-mkcd-f4",
         "tilemapTile": true,
         "displayName": "apm7"
     },
-    "tile46": {
+    "myTiles.tile46": {
+        "id": "myTiles.tile46",
         "data": "hwQQABAAAADd3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3e7u7u7u3d3dHlVVVeXd3d1eVVVV5d3d3V5VVVXl3d3dXlVVVeXd3d1eVVVV5d3d3V5VVVXl3d3d7u7u7u7d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3u7u7u7u7u7g==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
         "mimeType": "image/x-mkcd-f4",
         "tilemapTile": true,
         "displayName": "apm8"
     },
-    "tile47": {
+    "myTiles.tile47": {
+        "id": "myTiles.tile47",
         "data": "hwQQABAAAADMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMVVXFzMzMzMxVVcXMzMzMzFVVxczMzMzMVVXFxczMzMzMzMzFzMzMzMzMzMXMzMzMzMzMxczMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzA==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
         "mimeType": "image/x-mkcd-f4",
         "tilemapTile": true,
         "displayName": "apm9"
     },
-    "tile48": {
+    "myTiles.tile48": {
+        "id": "myTiles.tile48",
         "data": "hwQQABAAAADMzMzMzMzOzMzMzMzMzM7MzMzMzMzMzszMzMzMzMzOzMzMzMzMzM7MzMzMzMzMzszMzMzMzMzOzMzMzMzMzM7MzMzMzMzMzszMzMzMzMzOzMzMzMzMzM7MzMzMzMzMzszMzMzMzMzOzMzMzMzMzM7MzMzMzMzMzszMzMzMzMzOzA==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
         "mimeType": "image/x-mkcd-f4",
         "tilemapTile": true,
         "displayName": "apm10"
     },
-    "tile49": {
+    "myTiles.tile49": {
+        "id": "myTiles.tile49",
         "data": "hwQQABAAAADu7u7u7u7OzN3d3d3d3c7M3d3d3d3dzszd3d3d3d3OzN3d3d3d3c7M3d3d3d3dzszd3d3d3d3OzN3d3d3d3c7M3d3d3d3dzszd3d3d3d3OzN3d3d3d3c7M3d3d3d3dzszd3d3d3d3OzO7u7u7u7s7MTkRERETkzsxOREREROTOzA==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
         "mimeType": "image/x-mkcd-f4",
         "tilemapTile": true,
         "displayName": "apm11"
     },
-    "tile50": {
+    "myTiles.tile50": {
+        "id": "myTiles.tile50",
         "data": "hwQQABAAAABOREREROTOzE5EREVE5M7M7u7u7u7uzszd3d3d3d3OzN3d3d3d3c7M3d3d3d3dzszd3d3d3d3OzN3d3d3d3c7M3d3d3d3dzszd3d3d3d3OzN3d3d3d3c7M3d3d3d3dzszd3d3d3d3OzN3d3d3d3c7M3d3d3d3dzszu7u7u7u7OzA==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
         "mimeType": "image/x-mkcd-f4",
         "tilemapTile": true,
         "displayName": "apm12"
     },
-    "tile51": {
+    "myTiles.tile51": {
+        "id": "myTiles.tile51",
         "data": "hwQQABAAAADMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzA==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
         "mimeType": "image/x-mkcd-f4",
         "tilemapTile": true,
         "displayName": "purePurple"
     },
-    "tile52": {
+    "myTiles.tile52": {
+        "id": "myTiles.tile52",
         "data": "hwQQABAAAADu3nd3d3d3d+7ed3d3d3d37n13d+7u7u7ed3fn3d3d3X13d97/////fXfn/f////93d97//////3d33v//////d3fe//////93d97//////3135/3/////fXd33v/////ed3fn3d3d3e59d3fu7u7u7t53d3d3d3fu3nd3d3d3dw==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
         "mimeType": "image/x-mkcd-f4",
         "tilemapTile": true,
         "displayName": "tunnelUp"
     },
-    "tile54": {
+    "myTiles.tile54": {
+        "id": "myTiles.tile54",
         "data": "hwQQABAAAAACAAAAAAAAICAAAAAAAAACAAIAAAAAIAAAIAAAAAACAAAAAgAAIAAAAAAgAAACAAAAAAACIAAAAAAAACACAAAAAAAAIAIAAAAAAAACIAAAAAAAIAAAAgAAAAACAAAgAAAAIAAAAAACAAACAAAAACAAIAAAAAAAAAICAAAAAAAAIA==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
         "mimeType": "image/x-mkcd-f4",
         "tilemapTile": true,
         "displayName": "debugCross"
     },
-    "tile53": {
+    "myTiles.tile53": {
+        "id": "myTiles.tile53",
         "data": "hwQQABAAAAB3d3d3d3fMzHd3d3d3d8fM7u7u7u5+3d3d3d7d3d27u///////v7u7//////+/u7v//////7+7u///////v7W1//////+/tbX//////7+7u///////v7u7//////+/u7vd3d3e3d27u+7u7u7uft3dd3d3d3d3x8x3d3d3d3fMzA==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
         "mimeType": "image/x-mkcd-f4",
         "tilemapTile": true,
         "displayName": "tunnelDn"
     },
+    "myTiles.villageStageTile0": {
+        "id": "myTiles.villageStageTile0",
+        "data": "hwQQABAAAACZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZGZGZmZmZmZkREZmZmZmZmRERmZmZmZkZERGRmZmZmRkREZGZmZmZGRERkZmZmZkZERGRmZmZmRERERGZmZmZEREREZmZmZkRERERmZmZmRERERGZmZmZEREREZmZmQ==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "villageStageTile1"
+    },
+    "myTiles.tile9": {
+        "id": "myTiles.tile9",
+        "data": "hwQQABAAAACZEREREZmZmZkRERERmZmZmRERERGZmZmZEREREZmZmZkRERERmZmZmRERERGZmZmZEREREZmZmZkRERERmZmZmRERERER7u6ZGRERkRHu7pkZERGREe7umRkREZER7u6ZGRERkRHu7pmZERGZEe7umZkREZmZmZmZmRmRmZmZmQ==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "villageStageTile2"
+    },
+    "myTiles.tile11": {
+        "id": "myTiles.tile11",
+        "data": "hwQQABAAAACZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZl3d5mZmZmZmXF3mZmZmZmZcXeZmZmZmZl3d5mZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmQ==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "villageStageTile3"
+    },
+    "myTiles.tile12": {
+        "id": "myTiles.tile12",
+        "data": "hwQQABAAAACZmRGZmZmZmZkZEZGZmZmZmRkRkZmZmZmZGRGRmZmZmZkRERGZmZmZmREREZmZmZmZERERmZmZmZkRERGZmZmZmREREZmZmZmZERERmZmZmZkRERGZmZmZmREREZmZmZmZERERmZmZmZkRERGZmZmZmREREZmZmZmZERERmZmZmQ==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "villageStageTile4"
+    },
+    "myTiles.tile55": {
+        "id": "myTiles.tile55",
+        "data": "hwQQABAAAACZGRGRmZmZmZkZEZGZmZmZmRkRkZmZmZmZmRGZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmQ==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "villageStageTile5"
+    },
+    "myTiles.tile56": {
+        "id": "myTiles.tile56",
+        "data": "hwQQABAAAACZmZmZEZmZmZmZmRkRkZmZmZmZGRGRmZmZmZkRERGZmZmZmREREZmZmZmZERERmZmZmRkRERF3d5mZGREREXF3mZkZERERcXeZmRkRERF3d5mZGREREZGZmZkREREREZmZmRERERERmZmZERERERGZmZkREREREZmZmRERERERmQ==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "villageStageTile6"
+    },
+    "myTiles.tile57": {
+        "id": "myTiles.tile57",
+        "data": "hwQQABAAAACZmRERERERmZmZERERERGZmZkREREREZmZmRERERERmZmZERERERGZmZkREREREZmZmRERERERmZmZERERERGZmZkREREREZmZmRERERERmZmZERERERGZmZkREREREZmZmRERERERmZmZGREREZGZmZkZERERkZmZmRkRERGRmQ==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "villageStageTile7"
+    },
+    "myTiles.tile58": {
+        "id": "myTiles.tile58",
+        "data": "hwQQABAAAACZmRkRERGRmZmZGREREZGZmZmZERERmZmZmZkRERGZmZmZmREREZmZmZmZGRGRmZmZmZkZEZGZmZmZmZkRmZmZmZmZmZkR7u6ZmZmZmRHu7pmZmZmZEe7umZmZmZkR7u6ZmZmZmRHu7pmZmZmZEe7umZmZmZmZmZmZmZmZmZmZmQ==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "villageStageTile8"
+    },
+    "myTiles.tile59": {
+        "id": "myTiles.tile59",
+        "data": "hwQQABAAAAAvIiLy7u7u7i8iIvLu7u7uLyIi8u7u7u4vIiLy7u7u7i8iIvLu7hERLyIi8u7uUVUvIiLy7u5RVS8iIvLu7lFVLyIi8u7uUVUvIiLy7u5RVS8iIvLu7lFVLyIi8u7uEREvIiLy7u7u7i8iIvLu7u7uLyIi8u7u7u4vIiLy7u7u7g==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "villageStageTile9"
+    },
+    "myTiles.tile60": {
+        "id": "myTiles.tile60",
+        "data": "hwQQABAAAAAvIiLy7u7u7i8iIvLu7u7uLyIi8u7u7u4vIiLy7u7u7i8iIvLu7u7uLyIi8u7u7u4vIiLy7u7u7i8iIvLu7u7u7iIi8u7u7u7uIiLy7u7u7u4iIvLu7u7u7iIi8u7u7u7uIiLy7u7u7u4iIvLu7u7uLyIi8u7u7u4vIiLy7u7u7g==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "villageStageTile10"
+    },
+    "myTiles.tile61": {
+        "id": "myTiles.tile61",
+        "data": "hwQQABAAAACZmZmZd3eZmZmZmZlxd5mZmZl3d3F3mZmZmXF3cXeZmXd3cXdxd5mZcXdxd3F3mZlxd3F3cXfu7nF3cXdxd+7ucXdxd3F37u5xd3F3cXfu7nF3cXdxd5mZd3dxd3F3mZmZmXF3cXeZmZmZd3dxd5mZmZmZmXF3mZmZmZmZd3eZmQ==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "villageStageTile11"
+    },
+    "myTiles.tile62": {
+        "id": "myTiles.tile62",
+        "data": "hwQQABAAAADu7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7hER7u7u7u7uVRXu7u7u7u5VFe7u7u7u7lUV7u7u7u7uVRXu7u7u7u5VFe7u7u7u7lUV7u7u7u7uERHu7u7u7u7//////////////////////////////////////////w==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "villageStageTile12"
+    },
+    "myTiles.tile63": {
+        "id": "myTiles.tile63",
+        "data": "hwQQABAAAAD//////////////////////////////////////////+7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7g==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "villageStageTile13"
+    },
+    "myTiles.tile64": {
+        "id": "myTiles.tile64",
+        "data": "hwQQABAAAAARERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERHu7hEREREREe7uERERERER7u4RERERERHu7hEREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREQ==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "villageStageTile14"
+    },
+    "myTiles.tile65": {
+        "id": "myTiles.tile65",
+        "data": "hwQQABAAAAAREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREQ==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "villageStageTile15"
+    },
+    "myTiles.tile66": {
+        "id": "myTiles.tile66",
+        "data": "hwQQABAAAAAiIiIiIiIiIiIiIiIiIiIiIiL///////8iIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiLdzMzMzMwiIt3MzMzMzCIi3czMzMzMIiLdzMzMzMwiIt3MzMXMzCIi3czMzMzMIiLdzMzMzMwiIt3MzMzMzA==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "villageStageTile16"
+    },
+    "myTiles.tile67": {
+        "id": "myTiles.tile67",
+        "data": "hwQQABAAAAAiIt3MzMzMzCIi3czMzMzMIiLdzMzMzMwiIt3MzMzMzCIi3czMzMzMIiLdzMzMzMwiIt3MzMzMzCIi3czMzMzMIiLdzMzMzMwiIt3MzMzMzCIi3czMzMzMIiLdzMzMzMwiIt3MzMzMzCIi3czMzMzMIiLdzMzMzMwiIt3MzMzMzA==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "villageStageTile17"
+    },
+    "myTiles.tile68": {
+        "id": "myTiles.tile68",
+        "data": "hwQQABAAAAAiIt3MzMzMzCIi3czMzMzMIiLdzMzMzMwiIt3MzMzMzCIi3czMzMzMIiLdzMzMzMwiIt3MzMzMzCIi3czMzMzMIiLdzMzMxcwiIt3MzMzMzCIi3czMzMzMIiLdzMzMzMwiIt3MzMzMzCIi3czMzMzMIiLdzMzMzMwiIt3MzMzMzA==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "villageStageTile18"
+    },
+    "myTiles.tile69": {
+        "id": "myTiles.tile69",
+        "data": "hwQQABAAAAAiIt3MwczMzCIi3czMzMzMIiLdzMzMzMwiIt3MzMzMzCIi3czMzMzMIiLdzMzMzMwiIt3MzMzMzCIi3czMzMzMIiIiIiIiIiIiIiIiIiIiIiIi////////IiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIg==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "villageStageTile19"
+    },
+    "myTiles.tile70": {
+        "id": "myTiles.tile70",
+        "data": "hwQQABAAAAAiIiIiIiIiIiIiIiIiIiIi//////////8iIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIizMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzA==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "villageStageTile20"
+    },
+    "myTiles.tile71": {
+        "id": "myTiles.tile71",
+        "data": "hwQQABAAAADMzMzMzMzFzMzMzMzMzMzMzMzBzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMxczMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzA==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "villageStageTile21"
+    },
+    "myTiles.tile72": {
+        "id": "myTiles.tile72",
+        "data": "hwQQABAAAADMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMxczMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzA==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "villageStageTile22"
+    },
+    "myTiles.tile73": {
+        "id": "myTiles.tile73",
+        "data": "hwQQABAAAADMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzFzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMIiIiIiIiIiIiIiIiIiIiIv//////////IiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIg==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "villageStageTile23"
+    },
+    "myTiles.tile74": {
+        "id": "myTiles.tile74",
+        "data": "hwQQABAAAAAvIiL+7u7u7i8iIv7u7u7uLyIi/u7u7u4vIiL+7u7u7i8iIv7u7hERLyIi/u7uUVUvIiL+7u5RVS8iIv7u7lFVLyIi/u7uUVUvIiL+7u5RVS8iIv7u7lFVLyIi/u7uEREvIiL+7u7u7i8iIv7u7u7uLyIi/u7u7u4vIiL+7u7u7g==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "villageStageTile24"
+    },
+    "myTiles.tile75": {
+        "id": "myTiles.tile75",
+        "data": "hwQQABAAAAAvIiL+7u7u7i8iIv7u7u7uLyIi/u7u7u4vIiL+7u7u7i8iIv7u7u7uLyIi/u7u7u4vIiL+7u7u7i8iIv7u7u7uLyIi/u7u7u4vIiL+7u7u7i8iIv7u7u7uLyIi/u7u7u4vIiL+7u7u7i8iIv7u7u7uLyIi/u7u7u4vIiL+7u7u7g==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "villageStageTile25"
+    },
+    "myTiles.tile76": {
+        "id": "myTiles.tile76",
+        "data": "hwQQABAAAAAiIuXu/u7+7iIi5e7+7v7u///l7v7u/u4iIuXu/u7+7iIi5e7+7v7uIiLl7v7u/u4iIuXu/u7+7iIi5e7+7v7uzMzl7v7u/u7MzOXu/u7+7szM5e7+7v7uzMzl7v7u/u7MzOXu/u7+7szM5e7+7v7uzMzl7v7u/u7MzOXu/u7+7g==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "villageStageTile26"
+    },
+    "myTiles.tile77": {
+        "id": "myTiles.tile77",
+        "data": "hwQQABAAAADMzOXu/u7+7szM5e7+7v7uzMzl7v7u/u7MzOXu/u7+7szM5e7+7v7uzMzl7v7u/u7MzOXu/u7+7szM5e7+7v7uzMzl7v7u/u7MzOXu/u7+7szM5e7+7v7uzMzl7v7u/u7MzOXu/u7+7szM5e7+7v7uzMzl7v7u/u7MzOXu/u7+7g==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "villageStageTile27"
+    },
+    "myTiles.tile78": {
+        "id": "myTiles.tile78",
+        "data": "hwQQABAAAADMzOXu/u7+7szM5e7+7v7uzMzl7v7u/u7MzOXu/u7+7szM5e7+7v7uzMzl7v7u/u7MzOXu/u7+7szM5e7+7v7uIiLl7v7u/u4iIuXu/u7+7v//5e7+7v7uIiLl7v7u/u4iIuXu/u7+7iIi5e7+7v7uIiLl7v7u/u4iIuXu/u7+7g==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "villageStageTile28"
+    },
+    "myTiles.tile79": {
+        "id": "myTiles.tile79",
+        "data": "hwQQABAAAADu7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7hER7u7u7u7uVRXu7u7u7u5VFe7u7u7u7lUV7u7u7u7uVRXu7u7u7u5VFe7u7u7u7lUV7u7u7u7uERHu7u7u7u7/////////7//////////v/////////+//////////7w==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "villageStageTile29"
+    },
+    "myTiles.tile80": {
+        "id": "myTiles.tile80",
+        "data": "hwQQABAAAAD/////////7//////////v/////////+//////////7+7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7g==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "villageStageTile30"
+    },
+    "myTiles.tile81": {
+        "id": "myTiles.tile81",
+        "data": "hwQQABAAAAAREREREREZERERERERERkRERERERERGREREREREREZERERERERERkRERERERERGREREREREREZERERERERERkRERERERERGREREREREREZERERERERERkRERERERERGREREREREREZERERERERERkRERERERERGREREREREREZEQ==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "villageStageTile31"
+    },
+    "myTiles.tile82": {
+        "id": "myTiles.tile82",
+        "data": "hwQQABAAAAAZERERERERERkRERERERERGREREREREREZERERERERERkRERERERERGREREREREREZERERERERERkRERERERERGREREREREREZERERERERERkRERERERERGREREREREREZERERERERERkRERERERERGREREREREREZEREREREREQ==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "villageStageTile32"
+    },
+    "myTiles.tile83": {
+        "id": "myTiles.tile83",
+        "data": "hwQQABAAAAAZERkRERERERkRGRERERERGREZEREREREZERkRERERERkRGRERERERGREZEREREREZERkRERERERkRGRERERERGREZEREREREZERkRERERERkRGRERERERGREZEREREREZERkRERERERkRGRERERERGREZEREREREZERkREREREQ==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "villageStageTile33"
+    },
+    "myTiles.tile84": {
+        "id": "myTiles.tile84",
+        "data": "hwQQABAAAAAZERkRERERERkRGRERERERGREZEREREREZERkRERERERkRGRERERERGREZEREREREZERkRERERERkRGRERERERGREREREREREZERERERERERkRERERERERGREREREREREZERERERERERkRERERERERGREREREREREZEREREREREQ==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "villageStageTile34"
+    },
+    "myTiles.tile85": {
+        "id": "myTiles.tile85",
+        "data": "hwQQABAAAAAZERERGRERERkREREZERERGRERERkREREZERERGRERERkREREZERERGRERERkREREZERERGRERERkREREZERERGRERERkREREZERERGRERERkREREZERERGRERERkREREZERERGRERERkREREZERERGRERERkREREZERERGREREQ==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "villageStageTile35"
+    },
+    "myTiles.tile86": {
+        "id": "myTiles.tile86",
+        "data": "hwQQABAAAAAZERERERERERkRERERERERGREREREREREZERERERERERkRERERERERGREREREREREZERERERERERkRERERERERGREZEREREREZERkRERERERkRGRERERERGREZEREREREZERkRERERERkRGRERERERGREZEREREREZERkREREREQ==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "villageStageTile36"
+    },
     "级别1": {
         "id": "级别1",
-        "mimeType": "application/mkcd-tilemap",
         "data": "MTAxMDAwMTAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMA==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
+        "mimeType": "application/mkcd-tilemap",
+        "displayName": "emptyTilemap",
         "tileset": [
             "myTiles.transparency16"
-        ],
-        "displayName": "emptyTilemap"
+        ]
     },
     "levelScale1": {
         "id": "levelScale1",
-        "mimeType": "application/mkcd-tilemap",
         "data": "MTAyMDAwMTAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDEwMjAxMDEwMTAxMDEwMjAxMDEwMTAxMDEwMjAxMDEwMTAxMDEwMjAxMDEwMTAxMDEwMjAxMDEwMTAxMDEwMTAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMA==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
+        "mimeType": "application/mkcd-tilemap",
+        "displayName": "levelScale",
         "tileset": [
             "myTiles.transparency16",
             "myTiles.tile1",
             "myTiles.tile2"
-        ],
-        "displayName": "levelScale"
+        ]
     },
     "levelSquare1": {
         "id": "levelSquare1",
-        "mimeType": "application/mkcd-tilemap",
         "data": "MTAyODAwMDgwMDA1MDcwNzA3MDcwNzAxMDcwNzA2MDgwODA1MDcwNzA3MDcwNzA3MDcwNjA4MDkwYTBhMDcwNjA4MDgwODA1MDQwNjA4MDgwODBiMGIwYjBiMDUwNzAyMDIwMjAyMDIwMjAxMDYwODA4MDUwNzAyMDIwMjAyMDIwNzA2MDgwOTBhMGEwNzA2MDgwODA4MDUwNDA2MDgwODA4MGIwYjBiMGIwNTAxMDQwNDA0MDQwNDA0MDcwNjA4MDgwNTA3MDcwNzA3MDcwNzA3MDYwODA5MGEwYTA3MDYwODA4MDgwNTA0MDYwODA4MDgwYjBiMGIwYjA1MDQwNDA0MDQwNDAxMDQwNzA2MDgwODA1MDcwNzA3MDcwNzA3MDcwNjA4MDkwYTBhMDcwNjA4MDgwODA1MDQwNjA4MDgwODBiMGIwYjBiMDUwNDAxMDQwNDA0MDQwNDA0MDYwODA4MDUwNzA3MDcwNzA3MDcwNzA2MDgwOTBhMGEwNzA2MDgwODA4MDUwNDA2MDgwODA4MGIwYjBiMGIwNTA0MDQwNDA0MDEwNDA0MDQwNjA4MDgwNTA3MDcwNzA3MDcwNzA3MDYwODA5MGEwYTA3MDYwODA4MDgwNTA0MDYwODA4MDgwYjBiMGIwYjAzMDMwMzAzMDMwMzAzMDMwMzAzMDMwMzAzMDMwMzAzMDMwMzAzMDMwMzAzMDMwMzAzMDMwMzAzMDMwMzAzMDMwODA4MDgwODBiMGIwYjBiMDMwMzAzMDMwMzAzMDMwMzAzMDMwMzAzMDMwMzAzMDMwMzAzMDMwMzAzMDMwMzAzMDMwMzAzMDMwMzAzMDMwMzA4MDgwODA4MGIwYjBiMGIwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMjAwMDAwMDAwMjAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDIwMDAwMDAwMDIwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAyMDAwMDAwMDAyMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMjAwMDAwMDAwMjAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDIwMDAwMDAwMDIwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAyMDAwMDAwMDAyMDAwMDAyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIwMjAwMDAwMDAwMjAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDIwMDAwMA==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
+        "mimeType": "application/mkcd-tilemap",
+        "displayName": "levelSquare",
         "tileset": [
             "myTiles.transparency16",
             "sprites.castle.tileGrass2",
@@ -347,24 +834,76 @@
             "myTiles.tile5",
             "sprites.builtin.brick",
             "sprites.castle.tileDarkGrass3"
-        ],
-        "displayName": "levelSquare"
+        ]
     },
     "level2": {
         "id": "level2",
-        "mimeType": "application/mkcd-tilemap",
         "data": "MTAxMDAwMTAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMTAxMDEwMTAxMDEwMTAxMDEwMTAxMDEwMTAxMDEwMTAyMDIwMjAyMDIwMjAyMDIwMjAyMDIwMjAyMDIwMjAyMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMA==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
+        "mimeType": "application/mkcd-tilemap",
+        "displayName": "level2",
         "tileset": [
             "myTiles.transparency16",
             "myTiles.tile8",
             "myTiles.tile7"
-        ],
-        "displayName": "level2"
+        ]
+    },
+    "villageStage": {
+        "id": "villageStage",
+        "data": "MTAxNDAwMDgwMDAxMDIwMzA0MDUwNjA0MDcwODA5MDcwODA2MDQwNDAxMDIwMDAwMDAwYTBiMGMwNDA0MDQwNDBjMGEwYjBjMDQwNDA0MDQwYTBiMDAwMDAwMGQwZTBmMTAxMDEwMTAwZjBkMGUwZjEwMTAxMDEwMGQwZTEwMTAxMDEwMTAxMDExMTIxMzE0MTAxMDEwMTAxMDEwMTAxMDEwMTAxMDEwMTAxMDEwMTAxNTE2MTcxODEwMTAxMDEwMTAxMDEwMTAxMDEwMTAxMDEwMTkxYTEwMWIxYzFjMWQxMDE5MWExMDEwMTAxMDEwMTAxMDEwMTAxMDFlMWYyMDEwMTAxMDEwMjAxZTFmMTAxMDEwMTAxMDEwMTAxMDEwMTAyMTIyMjMyMTI0MjQyMTI1MjIyMTEwMTAxMDEwMTAxMDEwMTAxMDEwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAyMDIyMDIwMDAwMDAwMDAwMDAwMDIwMjIwMjAwMDAwMDAwMDAwMDAwMjAyMjAyMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMA==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
+        "mimeType": "application/mkcd-tilemap",
+        "displayName": "villageStage",
+        "tileset": [
+            "myTiles.transparency16",
+            "myTiles.villageStageTile0",
+            "myTiles.tile9",
+            "myTiles.tile11",
+            "myTiles.tile40",
+            "myTiles.tile12",
+            "myTiles.tile55",
+            "myTiles.tile56",
+            "myTiles.tile57",
+            "myTiles.tile58",
+            "myTiles.tile59",
+            "myTiles.tile60",
+            "myTiles.tile61",
+            "myTiles.tile62",
+            "myTiles.tile63",
+            "myTiles.tile64",
+            "myTiles.tile65",
+            "myTiles.tile66",
+            "myTiles.tile67",
+            "myTiles.tile68",
+            "myTiles.tile69",
+            "myTiles.tile70",
+            "myTiles.tile71",
+            "myTiles.tile72",
+            "myTiles.tile73",
+            "myTiles.tile74",
+            "myTiles.tile75",
+            "myTiles.tile76",
+            "myTiles.tile77",
+            "myTiles.tile78",
+            "myTiles.tile79",
+            "myTiles.tile80",
+            "myTiles.tile81",
+            "myTiles.tile82",
+            "myTiles.tile83",
+            "myTiles.tile84",
+            "myTiles.tile85",
+            "myTiles.tile86"
+        ]
     },
     "级别2": {
         "id": "级别2",
+        "data": "MTAxZDAwMGMwMDAxMDIxZTAzMDQwNTFlMDYxZTFlMWUxZTFlMWUxZTFlMWUxZTFlMWUxZTFlMWUxZTFlMWUxZTFlMWUwNzA4MWUwOTBhMGIwYzBkMWUxZTFlMWUyMzFmMjAxZTFlMWUyMzFmMjAxZTFlMWUxZTFlMWUxZTFlMWUwZTBlMGYwZjBmMGYwZTBlMWUxZTFlMjUyMTIyMWUxZTFlMjUyMTIyMWUxZTFlMWUxZTFlMWUxZTFlMGYwZjEwMTAxMDEwMGYwZjFlMWUyMzI3MjEyNjFlMWUyMzI3MjEyNjFlMWUxZjIwMWUxZTFlMWUxZTEwMTAxMDEwMTAxMDEwMTAxZTFlMjUyYTI0MjIxZTFlMjUyYTI0MjIxZTIzMjEyMjFlMWUxZTFlMWUxNTE1MTExMjExMTIxNTE1MWUxZTI3MjUyODI5MWUxZTI3MjUyODI5MWUyNTI0MjYxZTFlMWUxZTFjMTcxNzEzMTQxMzE0MTcxNzFkMTYyZDFhMmUyZTJlMWExYTJlMmUzNjFkMjcyMTIyMWUxZTFlMWUxYzE2MTYxZDE2MWQxZDE2MTYxZDFkMmQyYjJmMTYyZjJkMmIyZjE2MmYxZDM0MjgyOTFhMWEzODM4MWIxYjFiMWIxYjFiMWIxYjFiMmMxZDFhMWExYjFiMWIxYTJiMWQxZDFkMWQzNTFhMWExYTM5MzgzNzE5MTkxYTFhMWExYTFhMWExOTE5MWQzMTE4MTgxODE4MTgxODE4MTgxODE4MzMxYTM5MzkzOTM4MzgxYTFhMWExYTFhMWExYTFhMWExYTFhMzIxYTFhMWExYTFhMWExYTFhMWExYTFhMWExYTFhMWExYTFhMTgxODE4MTgxODE4MTgxODE4MTgxODMwMTgxODE4MTgxODE4MTgxODE4MTgxODE4MTgxODE4MTgxODAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAyMDIyMjIyMjIyMjIwMjAwMDAwMDAwMDAwMDAwMDAwMjAwMDAwMDAwMjAwMDAwMDAyMDIyMjIyMjIyMjIwMDAwMDAwMDAwMDIwMDAwMDAwMDAwMDAwMDAwMDIwMDAwMDAwMDIwMjAwMDAwMDAwMDAwMDAwMDIwMDAwMDAwMDAwMDIyMjIyMjIyMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMA==",
+        "dataEncoding": "base64",
+        "namespace": "myTiles.",
         "mimeType": "application/mkcd-tilemap",
-        "data": "MTAxZDAwMGMwMDAxMDIxZTAzMDQwNTFlMDYxZTFlMWUxZTFlMWUxZTFlMWUxZTFlMWUxZTFlMWUxZTFlMWUxZTFlMWUwNzA4MWUwOTBhMGIwYzBkMWUxZTFlMWUyMzFmMjAxZTFlMWUyMzFmMjAxZTFlMWUxZTFlMWUxZTFlMWUwZTBlMGYwZjBmMGYwZTBlMWUxZTFlMjUyMTIyMWUxZTFlMjUyMTIyMWUxZTFlMWUxZTFlMWUxZTFlMGYwZjEwMTAxMDEwMGYwZjFlMWUyMzI3MjEyNjFlMWUyMzI3MjEyNjFlMWUxZjIwMWUxZTFlMWUxZTEwMTAxMDEwMTAxMDEwMTAxZTFlMjUyYTI0MjIxZTFlMjUyYTI0MjIxZTIzMjEyMjFlMWUxZTFlMWUxNTE1MTExMjExMTIxNTE1MWUxZTI3MjUyODI5MWUxZTI3MjUyODI5MWUyNTI0MjYxZTFlMWUxZTFjMTcxNzEzMTQxMzE0MTcxNzFkMTYyZDFhMmUyZTJlMWExYTJlMmUzNjFkMjcyMTIyMWUxZTFlMWUxYzE2MTYxZDE2MWQxZDE2MTYxZDFkMmQyYjJmMTYyZjJkMmIyZjE2MmYxZDM0MjgyOTFhMWEzODM4MWIxYjFiMWIxYjFiMWIxYjFiMmMwMDFhMWExYjFiMWIxYTJiMWQxZDFkMWQzNTFhMWExYTM5MzgzNzE5MTkxYTFhMWExYTFhMWExOTE5MDAzMTE4MTgxODE4MTgxODE4MTgxODE4MzMxYTM5MzkzOTM4MzgxYTFhMWExYTFhMWExYTFhMWExYTFhMzIxYTFhMWExYTFhMWExYTFhMWExYTFhMWExYTFhMWExYTFhMTgxODE4MTgxODE4MTgxODE4MTgxODMwMTgxODE4MTgxODE4MTgxODE4MTgxODE4MTgxODE4MTgxODAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMA==",
+        "displayName": "schoolScene",
         "tileset": [
             "myTiles.transparency16",
             "myTiles.tile13",
@@ -424,8 +963,138 @@
             "sprites.castle.tileDarkGrass2",
             "sprites.castle.tileDarkGrass3",
             "sprites.castle.tileDarkGrass1"
+        ]
+    },
+    "villageDepartTile0": {
+        "data": "hwQQABAAAACZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZ4ZmZmZmZmZnhmZmZmZmZ4eGZmZmZmZnh4ZmZmZmZ4eHhmZmZmZnh4eGZmZmZ4eHh4ZmZmZnh4eHhmZmZ7uHh4eGZmZnu4eHh4Q==",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "villageDepartTile0"
+    },
+    "villageDepartTile1": {
+        "data": "hwQQABAAAACZmRnu4eHh4ZmZme7h4eHhmZmZmeHh4eGZmZmZ4eHh4ZmZ4e7u4eHhmZnh7u7h4eGZmeHu7pnh4ZmZmZmZmeHhmZmZmZmZmeGZmZmZmZmZ4ZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmQ==",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "villageDepartTile1"
+    },
+    "villageDepartTile2": {
+        "data": "hwQQABAAAAARERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERER//////8fERHf3d3d3R0REd/d3d3dHRER3/3//90dERHf/f//3R0REd/9+fnd/RER3/3//939ERHf3d3d3f0REd/d3f///xER393d7+7+EQ==",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "villageDepartTile2"
+    },
+    "villageDepartTile3": {
+        "data": "hwQQABAAAAAR393d7+7+ERHf3d3vXv4REd/d3f///xER3/3//90dERHf/f//3R0REd/9+fndHRER3/3//90dERHf3d3d3R0REd/d3d3d/RER////////EREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREQ==",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "villageDepartTile3"
+    },
+    "villageDepartTile4": {
+        "data": "hwQQABAAAAARERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERER4RERERERERHhERERERER4eERERERERHh4RERERER4eHhERERERHh4eERERER4eHh4RERERHh4eHhERER7uHh4eERERHu4eHh4Q==",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "villageDepartTile4"
+    },
+    "villageDepartTile5": {
+        "data": "hwQQABAAAAARERHu4eHh4REREe7h4eHhEREREeHh4eERERER4eHh4RER4e7u4eHhERHh7u7h4eEREeHu7hHh4REREREREeHhEREREREREeERERERERER4REREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREQ==",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "villageDepartTile5"
+    },
+    "villageDepartTile6": {
+        "data": "hwQQABAAAAAREREZERERERERERkRERERERERGREREREREXcXERERERERdxcRERERERF3cXcRERF3F3dxdxEREXEXd3F37u4Rdxd3cXfu7hF3F3dxdxERERERd3F3ERERERF3FxEREREREXcXERERERERERkRERERERERGREREREREREZEREREQ==",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "villageDepartTile6"
+    },
+    "villageDepartTile7": {
+        "data": "hwQQABAAAAAREREZERERERERERkRERERERERGREREREREREZERERERERERkRERERERERGREREREREREZERERERERERkRERERERERGREREREREREZERERERERERkRERERERERGREREREREREZERERERERERkRERERERERGREREREREREZEREREQ==",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "villageDepartTile7"
+    },
+    "villageDepartTile8": {
+        "data": "hwQQABAAAAARERERERkRERERERERGREREREREREZEREREXcXERkRERERdxcRGRERERF3cXcZERF3F3dxdxkREXEXd3F37u4Rdxd3cXfu7hF3F3dxdxkRERERd3F3GRERERF3FxEZEREREXcXERkRERERERERGREREREREREZERERERERERkREQ==",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "villageDepartTile8"
+    },
+    "villageDepartTile9": {
+        "data": "hwQQABAAAAARERERERkRERERERERGREREREREREZERERERERERkRERERERERGREREREREREZERERERERERkRERERERERGREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREQ==",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "villageDepartTile9"
+    },
+    "villageDepartTile10": {
+        "data": "hwQQABAAAAARERkRERERERERGREREREREREZERERERERERkRERERERERGREREREREREZERERERERERkRERERERERGREREREREREZERERERERERkRERERERERGREREREREREZERERERERERkRERERERERGREREREREREZERERERERERkREREREQ==",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "villageDepartTile10"
+    },
+    "villageDepartTile11": {
+        "data": "hwQQABAAAAAREREREREZERERERERERkRERERERERGREREXcXEREZERERdxcRERkRERF3cXcRGRF3F3dxdxEZEXEXd3F37u4Rdxd3cXfu7hF3F3dxdxERERERd3F3ERERERF3FxEREREREXcXEREREREREREREREREREREREREREREREREREREQ==",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "villageDepartTile11"
+    },
+    "villageDepartTile12": {
+        "data": "hwQQABAAAAARERERGREREREREREZERERERERERkRERERERERGREREREREREZERERERERERkRERERERERGREREREREREZERERERERERkRERERERERGREREREREREZERERERERERkRERERERERGREREREREREZERERERERERkRERERERERGREREQ==",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "villageDepartTile12"
+    },
+    "villageDepartTile13": {
+        "data": "hwQQABAAAAARERER4e7u7hERERHh7u7uEREREeHu7u4RERER4e7u7hERERHh7u7uEREREeHu7u4RERER4e7u7hERERHh7u7uEREREeHu7u4RERER4e7u7hERERHh7u7uEREREeHu7u4RERER4e7u7hERERHh7u7uEREREeHu7u4RERER4e7u7g==",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "villageDepartTile13"
+    },
+    "villageDepartTile14": {
+        "data": "hwQQABAAAAAR7u7u4e7u7hHu7u7h7u7uEe7u7uHu7u4R7u7u4e7u7hHu7u7h7u7uEe7u7uHu7u4R7u7u4e7u7hHu7u7h7u7uEe7u7uHu7u4R7u7u4e7u7hHu7u7h7u7uEe7u7uHu7u4R7u7u4e7u7hHu7u7h7u7uEe7u7uHu7u4R7u7u4e7u7g==",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "villageDepartTile14"
+    },
+    "villageDepartTile15": {
+        "data": "hwQQABAAAADu7u7u7u4R7u7u7u7u7hHu7u7u7u7uEe7u7u7u7u4R7u7u7u7u7hHu7u7u7u7uEe7u7u7u7u4R7u7u7u7u7hHu7u7u7u7uEe7u7u7u7u4R7u7u7u7u7hHu7u7u7u7uEe7u7u7u7u4R7u7u7u7u7hHu7u7u7u7uEe7u7u7u7u4R7g==",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "villageDepartTile15"
+    },
+    "villageDepartTile16": {
+        "data": "hwQQABAAAAAe/////+4R7h6fmZ/57hHuHp+Zn/nuEe4en5mf+e4R7h6fmZ/57hHuHp+Zn/nuEe4en5mf+e4R7h6fmZ/57hHuHv/////uEe4en5mf+e4R7h6fmZ/57hHuHp+Zn/nuEe4en5mf+e4R7h6fmZ/57hHuHp+Zn/nuEe4e/////+4R7g==",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "villageDepartTile16"
+    },
+    "villageDepart": {
+        "id": "villageDepart",
+        "mimeType": "application/mkcd-tilemap",
+        "data": "MTAwYTAwMDgwMDAxMDEwMTAxMDEwMTAxMDEwMTAxMDIwMzAxMDEwMjAzMDEwMTAyMDMwNDA1MDYwNzA0MDUwNjA3MDQwNTA4MDgwNDA1MDgwODA0MDUwODA4MDkwYTA4MGIwYzA4MGQwODBlMGYwODBkMGQwZDA4MDgxMDEwMDgwODA4MTExMjEyMTIxMjEyMTIxMTA4MTMxMzE0MTMxMzEzMTQxMzEzMTMwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMA==",
+        "tileset": [
+            "myTiles.myTiles.transparency16",
+            "myTiles.myTiles.tile40",
+            "myTiles.villageDepartTile0",
+            "myTiles.villageDepartTile1",
+            "myTiles.villageDepartTile2",
+            "myTiles.villageDepartTile3",
+            "myTiles.villageDepartTile4",
+            "myTiles.villageDepartTile5",
+            "myTiles.myTiles.tile65",
+            "myTiles.villageDepartTile6",
+            "myTiles.villageDepartTile7",
+            "myTiles.villageDepartTile8",
+            "myTiles.villageDepartTile9",
+            "myTiles.villageDepartTile10",
+            "myTiles.myTiles.tile81",
+            "myTiles.villageDepartTile11",
+            "myTiles.villageDepartTile12",
+            "myTiles.villageDepartTile13",
+            "myTiles.villageDepartTile14",
+            "myTiles.villageDepartTile15",
+            "myTiles.villageDepartTile16"
         ],
-        "displayName": "schoolScene"
+        "displayName": "villageDepart"
     },
     "*": {
         "mimeType": "image/x-mkcd-f4",
