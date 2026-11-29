@@ -870,8 +870,12 @@ function showPages(pageName: string) {
                 Equivalent.clearInterval(halter);
 	            fleet.cars.forEach(car => {
                     car.setVelocity(0, 0);
-                    car.sayText(`${Math.floor(car.x)}/${Math.round(paintings.fleetHaltX)}`);
-	            });
+                });
+                if (Debug.isFleetDebug2) {
+                    [fleet.cars[0], fleet.cars[fleet.cars.length - 1]].forEach(car => {
+                        car.sayText(`${Math.floor(car.x)}/${Math.round(paintings.fleetHaltX)}`);
+                    });
+                }
 	            onCarReady();
 	          }
 	        }, 100);
@@ -883,10 +887,20 @@ function showPages(pageName: string) {
 
             const paintings = {
                 performerArea: new Rectangle(4.25 * tileW, 4.6 * tileH, 7.25 * tileW, 5.2 * tileH),
+                furtherArea: new Rectangle(10, 2, 10, 7),
+                performerMargin: 3,
                 portalArea: {
 					x: tileW,
 					y: 7.5 * tileH
-            	}
+                },
+                playerInitLoc: {
+                    x: 3 * tileW,
+                    y: 7 * tileH
+                },
+                introInitLoc: {
+                    x: 5 * tileW,
+                    y: 7 * tileH
+                }
 			};
 
             const dialogs = {
@@ -898,15 +912,26 @@ function showPages(pageName: string) {
                 )
             };
 
-            // This is NOT CORRECT
             tiles.setTilemap(assets.tilemap`villageStage`);
+            // Set position of player and performer to avoid performer's stucking in stage
+
+            playerSprite.setPosition(paintings.playerInitLoc.x, paintings.playerInitLoc.y);
+            introSprite.setPosition(paintings.introInitLoc.x, paintings.introInitLoc.y);
+
+            Debug.assert(!paintings.performerArea.within(playerSprite.x, playerSprite.y), `Player Sprite stuck at ${playerSprite.x},${playerSprite.y}`);
+            Debug.assert(!paintings.performerArea.within(introSprite.x, introSprite.y), `Intro Sprite stuck at ${introSprite.x},${introSprite.y}`);
 
             // Generate random performer
             const numberOfPerformer = 2;
             const performers: Sprite[] = [];
             for (let i = 0; i < numberOfPerformer; i++) {
                 const performer = CombinedMotions.builtins.villager3(SpriteKind.ParadeWalker, -1);
-                const initLocation = paintings.performerArea.pickRandom(2);
+                let initLocation: { x: number; y: number; } = {x: 0, y: 0};
+                do {
+                    initLocation = paintings.performerArea.pickRandom(2);
+                } while (!performers.some(p => {
+                    return distance(p.x, p.y, initLocation.x, initLocation.y) < paintings.performerMargin;
+                }));
                 performer.sprite.vx = randint(-3, 3);
                 performer.sprite.setPosition(initLocation.x, initLocation.y);
                 performer.sprite.setFlag(SpriteFlag.GhostThroughWalls, true);   // Because stage is set as wall
@@ -921,6 +946,10 @@ function showPages(pageName: string) {
                             performers[i].vx = -performers[i].vx;
                             performers[j].vx = -performers[j].vx;
                         }
+                    }
+                    // Also bounce around to avoid leaving the stage area
+                    if (!paintings.performerArea.within(performers[i].x, performers[i].y)) {
+                        performers[i].vx = -performers[i].vx;
                     }
                 }
             }, 1);
@@ -948,6 +977,9 @@ function showPages(pageName: string) {
 
                 // TODO: Use similar indication toward another situation
                 // I consider either campfire or firework. To be done
+                paintings.furtherArea.forEach((x, y) => {
+                    tiles.setWallAt(tiles.getTileLocation(x, y), false);
+                });
             };
 
             introSpeaker.onDialogFinish = () => {
@@ -1081,6 +1113,7 @@ function showPages(pageName: string) {
 namespace Debug {
     export const forcedOverride: boolean = Debug.isDebug;
     export const forcedJump: string = ""; // to debug: scene1970enroute
+    export const isFleetDebug2: boolean = false;
 }
 
 function init () {
