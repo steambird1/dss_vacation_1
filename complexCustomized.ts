@@ -1041,4 +1041,46 @@ namespace Customized {
 `;
   }
 
+      // Wooden desk
+      export namespace desk {
+        export const result = img`
+. . . . . . . . . . . . . . . .
+. . . . . . . . . . . . . . . .
+. . . . . . . . . . . . . . . .
+. . . . . . . . . . . . . . . .
+. . d d d d d d d d d d d d . .
+. . e e e d e e e d e e e e . .
+. . e e e e e d e e e e e e . .
+. . . d e e e e e e e d e . . .
+. . . e e . . . . . . e e . . .
+. . . e e . . . . . . e e . . .
+. . . e e . . . . . . e e . . .
+. . . e e . . . . . . e e . . .
+. . . e e . . . . . . e e . . .
+. . . . . . . . . . . . . . . .
+. . . . . . . . . . . . . . . .
+. . . . . . . . . . . . . . . .
+`;
+  }
+      
+      export namespace mooncake {
+            export const result = img`
+. . . . . . . . . . . . . . . .
+. . . . . . . . . . . . . . . .
+. . . . . d d d d d d . . . . .
+. . . d d d d e e d d d d . . .
+. . d d d d e d d e d d d d . .
+. . d d d e d 4 4 d e d d d . .
+. . e d d d e 4 4 e d d d e . .
+. . e e e d d e e d d e e e . .
+. . e e e e e e e e e e e e . .
+. . e e e e e e e e e e e e . .
+. . . e e e e e e e e e e . . .
+. . . . e e e e e e e e . . . .
+. . . . . . e e e e . . . . . .
+. . . . . . . . . . . . . . . .
+. . . . . . . . . . . . . . . .
+. . . . . . . . . . . . . . . .
+`;
+      }
 }
