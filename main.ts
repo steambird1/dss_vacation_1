@@ -522,15 +522,23 @@ function showPages(pageName: string) {
             );
             deferredCleans.push(new EventLoader(() => {
                 // debug
-                game.showLongText("Destory parader!", DialogLayout.Bottom);
+                if (Debug.isDebugParaderDestroy) {
+                    game.showLongText("Destory parader!", DialogLayout.Bottom);
+                }
+                
                 // end
                 Equivalent.clearInterval(marineEffectId);
+                // Deactive before destroy (will this work?)
+                paraders.forEach(p => {
+                    p.deactivate(true);
+                });
                 sprites.destroyAllSpritesOfKind(SpriteKind.ParadeWalker);
                 sprites.destroyAllSpritesOfKind(SpriteKind.Police);
                 sprites.destroyAllSpritesOfKind(SpriteKind.NormalCrowd);
                 // debug
-                game.showLongText("Parader destroyed **", DialogLayout.Bottom);
-                // end
+                if (Debug.isDebugParaderDestroy) {
+                    game.showLongText("Parader destroyed **", DialogLayout.Bottom);
+                }
             }));
 
             let crowdLineupX = 28 * tileW;
@@ -1320,6 +1328,7 @@ namespace Debug {
     export const forcedOverride: boolean = Debug.isDebug;
     export const forcedJump: string = ""; // to debug: scene1970enroute
     export const isFleetDebug2: boolean = false;
+    export const isDebugParaderDestroy: boolean = true;
 }
 
 function init () {
