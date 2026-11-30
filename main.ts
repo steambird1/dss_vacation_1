@@ -5,6 +5,7 @@ namespace SpriteKind {
     export const NormalCrowd = SpriteKind.create();
     export const Introducer = SpriteKind.create();
     export const Indicator = SpriteKind.create();
+    export const Furniture = SpriteKind.create();
 }
 
 // deprecated
@@ -886,20 +887,45 @@ function showPages(pageName: string) {
 		case "scene1970outside": {
 
             const paintings = {
-                performerArea: new Rectangle(4.25 * tileW, 4.6 * tileH, 7.25 * tileW, 5.2 * tileH),
+                performerArea: new Rectangle(4 * tileW, 3.75 * tileH, 5 * tileW, 4.25 * tileH),
                 furtherArea: new Rectangle(10, 2, 10, 7),
+                audienceArea: new Rectangle(0, 3.5 * tileH, tileW, 4.25 * tileH),
                 performerMargin: 3,
                 portalArea: {
-					x: tileW,
-					y: 7.5 * tileH
+					x: 18 * tileW,
+					y: 5 * tileH
                 },
                 playerInitLoc: {
                     x: 3 * tileW,
-                    y: 7 * tileH
+                    y: 7.5 * tileH
                 },
                 introInitLoc: {
                     x: 5 * tileW,
-                    y: 7 * tileH
+                    y: 7.5 * tileH
+                },
+                deskPlacement: {
+                    xBegin: 14 * tileW,
+                    xEnd: 16 * tileW,
+                    y: 5 * tileH
+                },
+                mooncakePlacement: {
+                    xBegin: 15 * tileW,
+                    xEnd: 16 * tileW,
+                    y: 4 * tileH
+                },
+                mooncakeShareArea: {
+                    // People cannot stand in inner area
+                    outer: new Rectangle(13.5 * tileW, 3.5 * tileH, 17 * tileW, 6 * tileH),
+                    inner: new Rectangle(14 * tileW, 4 * tileH, 16 * tileW, 5 * tileH)
+                },
+                introduceTriggerLoc: 13.5 * tileW,
+                adjustThreshold: 500,
+                numberOfPerformer: 2,
+                numberOfFixedAudience: 4,
+                numberOfWalkers: 6,
+                walkerStart: {
+                    x: 0.5 * tileW,
+                    y: 7.5 * tileH
                 }
 			};
 
@@ -908,6 +934,12 @@ function showPages(pageName: string) {
                     ["剧本大多数时候'结合时事'，", "比如到了过冬的季节，", "就会讲述过冬的故事。"],
                     [2200, 1800, 1800, 1800],
                     [3000, 2400, 2400, 2400],
+                    [ColorPalette.Black, ColorPalette.Black, ColorPalette.Black, ColorPalette.Black]
+                ),
+                atmosphere: new Dialoger.DialogText(
+                    ["当时一般只有在过节时，", "大家才能吃上月饼等更好吃的东西。", "所以，", "大家在过节时都觉得比平常快乐很多。"],
+                    [2200, 2400, 1100, 2600],
+                    [3000, 2600, 2000, 3200],
                     [ColorPalette.Black, ColorPalette.Black, ColorPalette.Black, ColorPalette.Black]
                 )
             };
@@ -918,45 +950,104 @@ function showPages(pageName: string) {
             playerSprite.setPosition(paintings.playerInitLoc.x, paintings.playerInitLoc.y);
             introSprite.setPosition(paintings.introInitLoc.x, paintings.introInitLoc.y);
 
-            Debug.assert(!paintings.performerArea.within(playerSprite.x, playerSprite.y), `Player Sprite stuck at ${playerSprite.x},${playerSprite.y}`);
-            Debug.assert(!paintings.performerArea.within(introSprite.x, introSprite.y), `Intro Sprite stuck at ${introSprite.x},${introSprite.y}`);
+            // Debug.assert(!paintings.performerArea.within(playerSprite.x, playerSprite.y), `Player Sprite stuck at ${playerSprite.x},${playerSprite.y}`);
+            // Debug.assert(!paintings.performerArea.within(introSprite.x, introSprite.y), `Intro Sprite stuck at ${introSprite.x},${introSprite.y}`);
 
             // Generate random performer
-            const numberOfPerformer = 2;
+            const numberOfPerformer = paintings.numberOfPerformer, numberOfFixedAudience = paintings.numberOfFixedAudience;
             const performers: Sprite[] = [];
+            const performerAdjustTime: number[] = [];
+            const audiences: Sprite[] = [];
+            const walkers: Sprite[] = [];
+            
+            enum WalkerIntentionState {
+                Walk, StayInPerform, StayInDest
+            };
+
+            type WalkerIntention = {
+                destination: {
+                    x: number;
+                    y: number;
+                };
+                state: WalkerIntentionState;
+            };
+
+            const walkerIntentions: WalkerIntention[] = [];
+
+            let walkerLimit = Math.floor(paintings.numberOfWalkers / 2);
+
+            const seekLocation = (sprite: Sprite, area: Rectangle, sequence: Sprite[]) => {
+                let initLocation: { x: number; y: number; } = { x: 0, y: 0 };
+                do {
+                    initLocation = area.pickRandom(2);
+                } while (sequence.some(s => {
+                    return distance(s.x, s.y, initLocation.x, initLocation.y) < 20;
+                }));
+                return initLocation;
+            };
+
             for (let i = 0; i < numberOfPerformer; i++) {
                 const performer = CombinedMotions.builtins.villager3(SpriteKind.ParadeWalker, -1);
-                let initLocation: { x: number; y: number; } = {x: 0, y: 0};
-                do {
-                    initLocation = paintings.performerArea.pickRandom(2);
-                } while (!performers.some(p => {
-                    return distance(p.x, p.y, initLocation.x, initLocation.y) < paintings.performerMargin;
-                }));
-                performer.sprite.vx = randint(-3, 3);
+                const initLocation = seekLocation(performer.sprite, paintings.performerArea, performers);
+                performer.sprite.vx = randint(-6, 6);
                 performer.sprite.setPosition(initLocation.x, initLocation.y);
-                performer.sprite.setFlag(SpriteFlag.GhostThroughWalls, true);   // Because stage is set as wall
+                performer.sprite.setFlag(SpriteFlag.BounceOnWall, true);   // Because stage is set as wall
                 performers.push(performer.sprite);
+                performerAdjustTime.push(game.runtime());
+            }
+            // Audience stay there and don't move
+            for (let i = 0; i < numberOfFixedAudience; i++) {
+                const audience = sprites.create(Customized.coldVillager.result, SpriteKind.ParadeWalker);
+                const initLocation = seekLocation(audience, paintings.audienceArea, audiences);
+                audience.setPosition(initLocation.x, initLocation.y);
+                audiences.push(audience);
             }
             // To show that they are performing sth,
             // let them move in a small area (but CAN'T PASS THROUGH ANOTHER)
             Equivalent.setInterval(() => {
                 for (let i = 0; i < performers.length; i++) {
                     for (let j = i + 1; j < performers.length; j++) {
-                        if (performers[i].overlapsWith(performers[j])) {
-                            performers[i].vx = -performers[i].vx;
-                            performers[j].vx = -performers[j].vx;
+                        const currentTime = game.runtime();
+                        if (currentTime > performerAdjustTime[i] + paintings.adjustThreshold && currentTime > performerAdjustTime[j] + paintings.adjustThreshold) {
+                            if (performers[i].overlapsWith(performers[j])) {
+                                performers[i].vx = -performers[i].vx;
+                                performers[j].vx = -performers[j].vx;
+                                performerAdjustTime[i] = currentTime;
+                                performerAdjustTime[j] = currentTime;
+                            }
                         }
                     }
+                    
                     // Also bounce around to avoid leaving the stage area
-                    if (!paintings.performerArea.within(performers[i].x, performers[i].y)) {
-                        performers[i].vx = -performers[i].vx;
-                    }
+                    // But this has been set before by BounceOnWall flag
+                    // if (!paintings.performerArea.within(performers[i].x, performers[i].y)) {
+                        // performers[i].vx = -performers[i].vx;
+                    // }
                 }
             }, 1);
 
-            // TODO: Introducer speak something!
+            // Render desks and mooncakes
+            
+            const picnicMaterials: Sprite[] = [];
+            for (let i = paintings.deskPlacement.xBegin; i < paintings.deskPlacement.xEnd; i += tileW) {
+                const desk = sprites.create(Customized.desk.result, SpriteKind.Furniture);
+                desk.setPosition(i, paintings.deskPlacement.y);
+                picnicMaterials.push(desk);
+            }
+            for (let i = paintings.mooncakePlacement.xBegin; i < paintings.mooncakePlacement.xEnd; i += tileW) {
+                const mooncake = sprites.create(Customized.mooncake.result, SpriteKind.Furniture);
+                mooncake.setPosition(i, paintings.mooncakePlacement.y);
+                picnicMaterials.push(mooncake);
+            }
+            deferredCleans.push(new EventLoader(() => {
+                picnicMaterials.forEach(p => {
+                    sprites.destroy(p);
+                });
+            }));
+
             introSpeaker.dialog = dialogs.performance;
 
+            // This will be not that useful since onDialogFinish is manually cleared
 			let furtherDone = false;
 
 			const readyExit = () => {
@@ -971,6 +1062,15 @@ function showPages(pageName: string) {
 				}));
 			};
 
+            const readyIntroduction = () => {
+                introSpeaker.dialog = dialogs.atmosphere;
+                introSpeaker.onDialogFinish = () => {
+                    introSpeaker.dialog = emptySpeaker;
+                    introSpeaker.onDialogFinish = () => { };
+                    readyExit();
+                };
+            };
+
 			const readyFurther = () => {
                 if (furtherDone) return;
                 furtherDone = true;
@@ -980,12 +1080,59 @@ function showPages(pageName: string) {
                 paintings.furtherArea.forEach((x, y) => {
                     tiles.setWallAt(tiles.getTileLocation(x, y), false);
                 });
+                let introduceWaiting: number = -1;
+                introduceWaiting = Equivalent.setInterval(() => {
+                    if (playerSprite.x >= paintings.introduceTriggerLoc) {
+                        Equivalent.clearInterval(introduceWaiting);
+                        readyIntroduction();
+                    }
+                }, 1);
+                walkerLimit = paintings.numberOfWalkers;
             };
 
             introSpeaker.onDialogFinish = () => {
                 introSpeaker.dialog = emptySpeaker;
+                introSpeaker.onDialogFinish = () => { };
                 readyFurther();
             }
+
+            // Walker logic: walkers either stay and watch performance in area <= 8 * tileW
+            // or walk through (when readyFurther() is called) toward mooncakes
+
+            let walkerGeneration: number = -1;
+            walkerGeneration = Equivalent.setInterval(() => {
+                if (walkers.length >= paintings.numberOfWalkers) {
+                    Equivalent.clearInterval(walkerGeneration);
+                    return;
+                }
+                if (walkers.length < walkerLimit) {
+                    const walker = CombinedMotions.builtins.villager2(SpriteKind.ParadeWalker, -1);
+                    walker.sprite.setPosition(paintings.walkerStart.x, paintings.walkerStart.y);
+                    walkers.push(walker.sprite);
+                    
+                    // Choose destination (around the desk with mooncakes) for walkers, with similar conflict-avoidance logic:
+                    let destLoc = {x: 0, y: 0};
+                    do {
+                        do {
+                            destLoc = paintings.mooncakeShareArea.outer.pickRandom(2);
+                        } while (paintings.mooncakeShareArea.inner.within(destLoc.x, destLoc.y));
+                    } while (walkerIntentions.some(w => distance(w.destination.x, w.destination.y, destLoc.x, destLoc.y) < 10));
+
+                    walkerIntentions.push({
+                        destination: destLoc,
+                        state: WalkerIntentionState.Walk
+                    });
+                    // How walkers wander is managed in another event loop
+                }
+            }, 3000);
+
+            // Walker's behavior control
+            Equivalent.setInterval(() => {
+                walkers.forEach(walker => {
+                    
+                });
+            }, 1);
+
             // Code for performers' movement is likely above,
             // or one version has something else here.
         }

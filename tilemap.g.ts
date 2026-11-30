@@ -2338,11 +2338,11 @@ namespace myTiles {
             case "villageStage":return tiles.createTilemap(hex`1400080001020304050604070809070806040401020404040a0b0c040404040c0a0b0c040404040a0b0404040d0e0f101010100f0d0e0f101010100d0e10101010101011121314101010101010101010101010101010101516171810101010101010101010101010191a101b1c1c1d10191a101010101010101010101e1f2010101010201e1f101010102827101010102122232124242125222110102727282727261010`, img`
 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 
 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 
-. . . . . . . . . . 2 . . . . . . . . . 
-. . . 2 2 2 2 . . . 2 . . . . . . . . . 
-. . . 2 2 2 2 . . . 2 . . . . . . . . . 
-. . . 2 2 2 2 . . . 2 . . . . . . . . . 
-. . . . . . . . . . 2 . . . . . . . . . 
+. . 2 2 2 2 2 2 . 2 2 . . . . . . . . . 
+. . 2 . . . . 2 . 2 2 . . . . . . . . . 
+. . 2 . . . . 2 . 2 2 . . . . . . . . . 
+. . 2 . . . . 2 . 2 2 . . . . . . . . . 
+2 2 2 2 2 2 2 2 2 2 2 . . . . . . . . . 
 . . . . . . . . . . 2 . . . . . . . . . 
 `, [myTiles.transparency16,myTiles.villageStageTile0,myTiles.tile9,myTiles.tile11,myTiles.tile40,myTiles.tile12,myTiles.tile55,myTiles.tile56,myTiles.tile57,myTiles.tile58,myTiles.tile59,myTiles.tile60,myTiles.tile61,myTiles.tile62,myTiles.tile63,myTiles.tile64,myTiles.tile65,myTiles.tile66,myTiles.tile67,myTiles.tile68,myTiles.tile69,myTiles.tile70,myTiles.tile71,myTiles.tile72,myTiles.tile73,myTiles.tile74,myTiles.tile75,myTiles.tile76,myTiles.tile77,myTiles.tile78,myTiles.tile79,myTiles.tile80,myTiles.tile81,myTiles.tile82,myTiles.tile83,myTiles.tile84,myTiles.tile85,myTiles.tile86,myTiles.tile94,myTiles.tile96,myTiles.tile98], TileScale.Sixteen);
         }

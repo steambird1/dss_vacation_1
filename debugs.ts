@@ -34,7 +34,7 @@ namespace Debug {
 
     export function assert(condit: boolean, errText: string) {
         if (!skipAssertions) {
-            panic(`Assertion failed: ${errText}`);
+            if (!condit) panic(`Assertion failed: ${errText}`);
         }
     }
 }
