@@ -1,4 +1,8 @@
 
+namespace Debug {
+    export const isShowingMoveStatus: boolean = false;
+}
+
 namespace SpriteActions {
 
     const events = new EventLoaders<EventLoader>();
@@ -26,9 +30,15 @@ namespace SpriteActions {
             if (distance(this.sprite.x, this.sprite.y, this.targetX, this.targetY) < this.threshold) {
                 this.eventTarget.enabled = false;
                 this.sprite.setVelocity(0, 0);
+                if (Debug.isShowingMoveStatus) {
+                    this.sprite.sayText(`Arrived at ${this.targetX},${this.targetY}`);
+                }
             } else {
                 this.sprite.setVelocity(sgn(this.targetX - this.sprite.x) * this.moveSpeed, 
-                                        sgn(this.targetY - this.sprite.y) * this.moveSpeed);
+                    sgn(this.targetY - this.sprite.y) * this.moveSpeed);
+                if (Debug.isShowingMoveStatus) {
+                    this.sprite.sayText(`Moving to ${this.targetX},${this.targetY}`);
+                }
             }
 
         }

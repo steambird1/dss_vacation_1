@@ -210,6 +210,7 @@ Equivalent.init();
 Equivalent.pushScene();
 CombinedMotions.load(buttonEvents);
 Dialoger.load();
+SpriteActions.init();
 
 // Globals begin
 
@@ -567,6 +568,7 @@ function showPages(pageName: string) {
                 policeSpeaker.onDialog = (id) => false;
 
                 const currentCrowd: CombinedMotions.SimpleMover[] = [];   // current number
+                const movementRegistry: (SpriteActions.MovementTask | null)[] = [];
                 let policeBarrierLoc = 0, lastSpawnCall = 0;
                 const maxCrowdCount = 6;
                 const spawnTimeLimit = 600;
@@ -578,9 +580,9 @@ function showPages(pageName: string) {
                     if (currentCrowd.length < maxCrowdCount && game.runtime() >= lastSpawnCall + spawnTimeLimit) {
                         const newcomer = CombinedMotions.builtins.villager2(SpriteKind.NormalCrowd, -1);
                         currentCrowd.push(newcomer);
+                        movementRegistry.push(null);
                         newcomer.sprite.setPosition((26.5 - currentCrowd.length * 0.3) * tileW, tileH);
                         lastSpawnCall = game.runtime();
-                        // currentCrowd.push(curMover);
                     }
                     // TODO: Paschal ovum for player: if you cross BEFORE that time,
                     // you will get a dialog of "be rush!"
@@ -589,7 +591,9 @@ function showPages(pageName: string) {
                         if (crowd.sprite.x >= 28 * tileW) {
                             // The crowd shall line up to watch firework play.
                             if (crowdLineupY <= 4.5 * tileH) {
-                                new SpriteActions.MovementTask(crowdLineupX, crowdLineupY, 2, 20, crowd.sprite);
+                                if (!movementRegistry[i]) {
+                                    movementRegistry[i] = new SpriteActions.MovementTask(crowdLineupX, crowdLineupY, 2, 20, crowd.sprite);
+                                }
                                 crowdLineupX += 20;
                                 if (crowdLineupX >= 33 * tileW) {
                                     crowdLineupX = 28 * tileW;
@@ -659,7 +663,7 @@ function showPages(pageName: string) {
                         // TODO: If further plot requires, add removal of barriers
                         Equivalent.clearInterval(policeSetBarrier);
                     }
-                }, 2500);
+                }, 6000);
                 const thresholdX = policeSetTileId * tileW;
                 const indicator = new Indication(() => (playerSprite.x > thresholdX && introSprite.x > thresholdX), 90, 110, 100);
 				indicator.autoDestroy = true;
@@ -711,7 +715,6 @@ function showPages(pageName: string) {
             };
             tiles.setWallAt(tiles.getTileLocation(9, 7), true); // Leave allowed only after the dialog
             controller.moveSprite(playerSprite, 30, 30);
-            scene.cameraFollowSprite(playerSprite);
             showIntroduction(1 << 1, "靠近中间的人物了解该场景。", "");
         }
 
@@ -927,7 +930,7 @@ function showPages(pageName: string) {
                     inner: new Rectangle(14 * tileW, 4 * tileH, 16 * tileW, 5 * tileH)
                 },
                 introduceTriggerLoc: 13.5 * tileW,
-                adjustThreshold: 500,
+                adjustThreshold: 1000,
                 numberOfPerformer: 2,
                 numberOfFixedAudience: 4,
                 numberOfWalkers: 6,
@@ -987,6 +990,7 @@ function showPages(pageName: string) {
                 };
                 state: WalkerIntentionState;
                 lastJudgment: number;
+                taskAssigned: boolean;
             };
 
             const walkerIntentions: WalkerIntention[] = [];
@@ -996,9 +1000,12 @@ function showPages(pageName: string) {
             const seekLocation = (sprite: Sprite, area: Rectangle, sequence: Sprite[]) => {
                 let initLocation: { x: number; y: number; } = { x: 0, y: 0 };
                 do {
+                    if (Debug.isDebugLocSel) {
+                        Debug.showDebugText(`Seeking location in area ${area.x1},${area.y1},${area.x2},${area.y2}`);
+                    }
                     initLocation = area.pickRandom(2);
                 } while (sequence.some(s => {
-                    return distance(s.x, s.y, initLocation.x, initLocation.y) < 20;
+                    return distance(s.x, s.y, initLocation.x, initLocation.y) < 5;
                 }));
                 return initLocation;
             };
@@ -1131,20 +1138,27 @@ function showPages(pageName: string) {
                     do {
                         do {
                             destLoc = paintings.mooncakeShareArea.outer.pickRandom(2);
+                            if (Debug.isDebugLocSel) {
+                                Debug.showDebugText("Seeking location for walker...");
+                            }
                         } while (paintings.mooncakeShareArea.inner.within(destLoc.x, destLoc.y));
                     } while (walkerIntentions.some(w => distance(w.destination.x, w.destination.y, destLoc.x, destLoc.y) < 10));
 
                     walkerIntentions.push({
                         destination: destLoc,
                         state: WalkerIntentionState.Walk,
-                        lastJudgment: game.runtime()
+                        lastJudgment: game.runtime(),
+                        taskAssigned: false
                     });
                     // How walkers wander is managed in another event loop
                 }
             }, 3000);
 
             // Walker's behavior control
+            const movementTasks: SpriteActions.MovementTask[] = [];
+
             Equivalent.setInterval(() => {
+                let arrivalCount = 0;
                 for (let i = 0; i < walkers.length; i++) {
                     const walker = walkers[i];
                     const intention = walkerIntentions[i];
@@ -1187,16 +1201,35 @@ function showPages(pageName: string) {
                         case WalkerIntentionState.Walk:
                             walker.vx = 12;
                             break;
-                        case WalkerIntentionState.StayInPerform:
                         case WalkerIntentionState.StayInDest:
+                            arrivalCount++;
+                            walker.vx = 0;
+                            walker.vy = 0;
+                            break;
+                        case WalkerIntentionState.StayInPerform:
                         case WalkerIntentionState.TemporaryStay:
                             walker.vx = 0;
                             walker.vy = 0;
                             break;
                         case WalkerIntentionState.WalkOnly:
-                            new SpriteActions.MovementTask(intention.destination.x, intention.destination.y, 2, 20, walker);
+                            if (!intention.taskAssigned) {
+                                intention.taskAssigned = true;
+                                // if (Debug.isDebugMovement) {
+                                    // walker.sayText(`Moving to ${intention.destination.x},${intention.destination.y}`);
+                                // }
+
+                                // TO FIX: THIS SOMEHOW DOESN'T WORK. I GUESS IT'S GC - TO BE CONSIDERED.
+                                const movement = new SpriteActions.MovementTask(intention.destination.x, intention.destination.y, 5, 20, walker);
+                                movementTasks.push(movement);
+                            }
                             break;
                     }
+                    if (Debug.isDebugMovement) {
+                        walker.sayText(`${intention.state}|${intention.taskAssigned}`);
+                    }
+                }
+                if (arrivalCount >= paintings.numberOfWalkers) {
+                    readyExit();
                 }
             }, 1);
 
@@ -1328,7 +1361,9 @@ namespace Debug {
     export const forcedOverride: boolean = Debug.isDebug;
     export const forcedJump: string = ""; // to debug: scene1970enroute
     export const isFleetDebug2: boolean = false;
-    export const isDebugParaderDestroy: boolean = true;
+    export const isDebugParaderDestroy: boolean = false;
+    export const isDebugLocSel: boolean = false;
+    export const isDebugMovement: boolean = false;
 }
 
 function init () {
@@ -1351,6 +1386,9 @@ function init () {
     ["introFlags", "scene1970int"].forEach(i => {
         setDefaultFor(i);
     });
+
+    // This should be part of the very initialization:
+    scene.cameraFollowSprite(playerSprite);
 
     if (Debug.forcedJump !== "") {
         showPages(Debug.forcedJump);
