@@ -960,8 +960,16 @@ function showPages(pageName: string) {
             const audiences: Sprite[] = [];
             const walkers: Sprite[] = [];
             
+            /**
+             * The change is: Walk <=> StayInPerform (with some probability) BEFORE reaching furtherArea 
+             * (NOTE: cannot directly use within because paintings.furtherArea is about tile ID)
+             * 
+             * TemporaryStay is a state if the person has walked onto furtherArea and readyFurther is not available.
+             * 
+             * After passing furtherArea, can only be in state WalkOnly before reaching destination, then StayInDest
+             */
             enum WalkerIntentionState {
-                Walk, StayInPerform, StayInDest
+                Walk, WalkOnly, StayInPerform, TemporaryStay, StayInDest
             };
 
             type WalkerIntention = {
@@ -970,6 +978,7 @@ function showPages(pageName: string) {
                     y: number;
                 };
                 state: WalkerIntentionState;
+                lastJudgment: number;
             };
 
             const walkerIntentions: WalkerIntention[] = [];
@@ -1047,7 +1056,6 @@ function showPages(pageName: string) {
 
             introSpeaker.dialog = dialogs.performance;
 
-            // This will be not that useful since onDialogFinish is manually cleared
 			let furtherDone = false;
 
 			const readyExit = () => {
@@ -1120,7 +1128,8 @@ function showPages(pageName: string) {
 
                     walkerIntentions.push({
                         destination: destLoc,
-                        state: WalkerIntentionState.Walk
+                        state: WalkerIntentionState.Walk,
+                        lastJudgment: game.runtime()
                     });
                     // How walkers wander is managed in another event loop
                 }
@@ -1128,9 +1137,59 @@ function showPages(pageName: string) {
 
             // Walker's behavior control
             Equivalent.setInterval(() => {
-                walkers.forEach(walker => {
-                    
-                });
+                for (let i = 0; i < walkers.length; i++) {
+                    const walker = walkers[i];
+                    const intention = walkerIntentions[i];
+                    // First update the state of the walker
+                    if (distance(walker.x, walker.y, intention.destination.x, intention.destination.y) < 3) {
+                        intention.state = WalkerIntentionState.StayInDest;
+                    } else {
+                        if (walker.x < (paintings.furtherArea.x1 - 0.5) * tileW) {
+                            // Randomly switch between Walk and StayInPerform
+                            
+                            if (game.runtime() > intention.lastJudgment + 1500) {
+                                if (randint(0, 100) < 10) {
+                                    if (intention.state === WalkerIntentionState.Walk) {
+                                        intention.state = WalkerIntentionState.StayInPerform;
+                                    } else if (intention.state === WalkerIntentionState.StayInPerform) {
+                                        intention.state = WalkerIntentionState.Walk;
+                                    }
+                                }
+                                intention.lastJudgment = game.runtime();
+                            }
+                        } else {
+                            if (furtherDone) {
+                                if (intention.state !== WalkerIntentionState.StayInPerform) {
+                                    intention.state = WalkerIntentionState.WalkOnly;
+                                } else {
+                                    if (game.runtime() > intention.lastJudgment + 1500) {
+                                        if (randint(0, 100) < 20) {
+                                            intention.state = WalkerIntentionState.WalkOnly;
+                                        }
+                                        intention.lastJudgment = game.runtime();
+                                    }
+                                }
+                            } else if (intention.state === WalkerIntentionState.Walk) {
+                                intention.state = WalkerIntentionState.TemporaryStay;
+                            }
+                        }
+                    }
+                    // Then decide how the walker move accordingly
+                    switch (intention.state) {
+                        case WalkerIntentionState.Walk:
+                            walker.vx = 12;
+                            break;
+                        case WalkerIntentionState.StayInPerform:
+                        case WalkerIntentionState.StayInDest:
+                        case WalkerIntentionState.TemporaryStay:
+                            walker.vx = 0;
+                            walker.vy = 0;
+                            break;
+                        case WalkerIntentionState.WalkOnly:
+                            new SpriteActions.MovementTask(intention.destination.x, intention.destination.y, 2, 20, walker);
+                            break;
+                    }
+                }
             }, 1);
 
             // Code for performers' movement is likely above,
