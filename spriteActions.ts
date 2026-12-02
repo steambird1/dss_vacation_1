@@ -13,6 +13,8 @@ namespace SpriteActions {
         threshold: number;
         moveSpeed: number;
         sprite: Sprite;
+        suppressed: boolean;
+        onArrival: () => void;
         eventTarget: EventLoader;
 
         constructor(targetX: number, targetY: number, threshold: number, 
@@ -23,13 +25,20 @@ namespace SpriteActions {
             this.threshold = threshold;
             this.moveSpeed = moveSpeed;
             this.eventTarget = new EventLoader(() => this.execute(), true);
+			this.suppressed = false;
+			this.onArrival = () => {};
             events.push(this.eventTarget);
         }
 
         execute() {
+        	if (this.suppressed) {
+        		// Temporary pause.
+        		return;
+        	}
             if (distance(this.sprite.x, this.sprite.y, this.targetX, this.targetY) < this.threshold) {
                 this.eventTarget.enabled = false;
                 this.sprite.setVelocity(0, 0);
+                this.onArrival();
                 if (Debug.isShowingMoveStatus) {
                     this.sprite.sayText(`Arrived at ${this.targetX},${this.targetY}`);
                 }

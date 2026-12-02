@@ -271,6 +271,7 @@ buttonEvents.pressHandler[ButtonManager.ButtonIds.right].push(new EventLoader(()
 // Crash logic - to be written later
 function crash() {
     // TODO...
+    Debug.panic("crash() has been called");
 }
 
 // id must be in format of 1<<...
@@ -363,6 +364,58 @@ const globalStatus = {
   introLoc: IntroLocation.Unset
 };
 
+// This house can be reused for both 1990-home scene and 2010,
+// with only a small number of differences.
+function renderModernHouse() {
+	const paintings = {
+		// Parader configuration... This is to be adjusted with 
+		xBase: 4 * tileW,
+		xFrom: 4 * tileW,
+		xTo: 5.5 * tileW,
+		yBase: 3.5 * tileH
+	};
+
+	// The main work is about initializing paraders in the television area, in some ways:
+	const paraders = ParadeManager.loadParadeGroup(
+		[() => {
+			const parader = new CombinedMotions.SimpleMover(
+				sprites.create(sprites.builtin.villager2WalkFront1), -1
+			);
+			characterAnimations.loopFrames(parader.sprite,
+				[
+					sprites.builtin.villager2WalkLeft1,
+					sprites.builtin.villager2WalkLeft2,
+					sprites.builtin.villager2WalkLeft3
+				], 500, characterAnimations.rule(Predicate.MovingLeft)
+			);
+			return parader;
+		}, () => {
+			const parader = new CombinedMotions.SimpleMover(
+				sprites.create(sprites.builtin.villager1WalkFront1), -1
+			);
+			characterAnimations.loopFrames(parader.sprite,
+				[
+					sprites.builtin.villager1WalkLeft1,
+					sprites.builtin.villager1WalkLeft2,
+					sprites.builtin.villager1WalkLeft3
+				], 500, characterAnimations.rule(Predicate.MovingLeft)
+			);
+			return parader;
+		}], `0 1 0`, 0, paintings.xBase, paintings.yBase, paintings.xFrom, paintings.xTo, 5, 5, 5
+	);
+
+	deferredCleans.push(() => {
+		paraders.forEach(parader => {
+			parader.deactivate();	
+		});
+	});
+
+	return {
+		paintings: paintings,
+		paraders: paraders	
+	};
+}
+
 function showPages(pageName: string) {
 
     const normalPlayerConfig = (state: boolean) => {
@@ -398,6 +451,21 @@ function showPages(pageName: string) {
       globalStatus.introLoc = IntroLocation.Unset;
     }
       break;
+    }
+
+    switch (pageName) {
+    	case "scene1990home":
+    	case "scene2010":
+    	{
+    		scene.cameraFollowSprite(introSprite);
+    		playerMover.configKeys(false);
+    	}
+    		break;
+    	default:
+    	{
+    		scene.cameraFollowSprite(playerSprite);
+    	}
+    		break;
     }
 
     scene.setBackgroundImage(img``);
@@ -1290,13 +1358,10 @@ function showPages(pageName: string) {
         }
 			break;
 		case "scene1990": {
-			// TODO: For this scene instead consider forcing spot
+			// For this scene instead consider forcing spot
 			//
 			// IMPORTANT SETTING: With REDUCED PARTICIPATION
 			// we suggest a reduction of connection in today's festivals.
-			//
-			// TODO: Must edit the map, placing things together
-			// in order to make everything continuous.
 
 			const paintings = {
 				wallArea: new Rectangle(0, 5 * tileH, 9 * tileW, 5 * tileH),
@@ -1305,7 +1370,13 @@ function showPages(pageName: string) {
 					x: 0.5 * tileW,
 					y: 8 * tileH
 				},
-				pupilCount: 6
+				pupilCount: 6,
+				goingHomeTarget: {
+					// To be adjusted in accordance with the actual scene configuration
+					x: 20 * tileW,
+					y: 7.5 * tileH
+				},
+				daughterSpeed: 16
 			};
 
 			const dialogs = {
@@ -1324,17 +1395,34 @@ function showPages(pageName: string) {
 				pupilList.push(pupil);
 			}
 
+			
+
 			// Add the special pupil
+			// TODO: Require frames for daughter's move
 			const daughter = sprites.create(Customized.pupil1.steady, SpriteKind.Introducer);
 			const daughterLoc = paintings.pupilDistArea.pickRandom(1);
 			daughter.setPosition(daughterLoc.x, daughterLoc.y);
 			daughter.sayText(dialogs.cheers, 1500);
 
-			// TODO: Speaker picking up...
+			// Speaker picking up
 			introSprite.setFlag(SpriteFlag.Invisible, true);
 
 			const goingHome = () => {
-
+				const daughterMove = new SpriteAction.MovementTask(paintings.goingHomeTarget.x, paintings.goingHomeTarget.y, 5, paintings.daughterSpeed, daughter);
+				introFollower.speed = paintings.daughterSpeed - 2;
+				Equivalent.setInterval(() => {
+					if (distance(daughter.x, daughter.y, introSprite.x, introSprite.y) > 8) {
+						daughterMove.suppressed = true;
+						daughter.setVelocity(0, 0);
+					} else {
+						daughterMove.suppressed = false;
+					}
+				}, 1);
+				daughter.onArrival = () => {
+					daughter.onArrival = () => {};
+					// Move finished, now enter home
+					transferToPage("scene1990home", () => {}, 1000);
+				}
 			};
 
 			Equivalent.setTimeout(() => {
@@ -1352,6 +1440,19 @@ function showPages(pageName: string) {
 
 		}
 			break;
+	  case "scene1990home": {
+	  		const rendered = renderModernHouse();
+
+	  		const paintings = {
+	  			house: rendered.paintings
+	  		};
+
+	  		// TODO: For 1990 scene, let the daughter watch TV, while introducer will speak
+	  		// about the holiday.
+
+	  		
+	  }
+	  		break;
       default:
             crash();
     }
