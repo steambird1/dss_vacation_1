@@ -1395,11 +1395,10 @@ function showPages(pageName: string) {
 				pupilList.push(pupil);
 			}
 
-			
-
 			// Add the special pupil
-			// TODO: Require frames for daughter's move
-			const daughter = sprites.create(Customized.pupil1.steady, SpriteKind.Introducer);
+            // TODO: Require frames for daughter's move
+            const daughterMover = Customized.pupil1.movingConstructor(SpriteKind.Introducer, 8);
+			const daughter = daughterMover.sprite;
 			const daughterLoc = paintings.pupilDistArea.pickRandom(1);
 			daughter.setPosition(daughterLoc.x, daughterLoc.y);
 			daughter.sayText(dialogs.cheers, 1500);
