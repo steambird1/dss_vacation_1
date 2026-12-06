@@ -401,14 +401,14 @@ function renderModernHouse() {
 				], 500, characterAnimations.rule(Predicate.MovingLeft)
 			);
 			return parader;
-		}], `0 1 0`, 0, paintings.xBase, paintings.yBase, paintings.xFrom, paintings.xTo, 5, 5, 5
+		}], `0 1 0`, 0, paintings.xBase, paintings.yBase, paintings.xFrom, paintings.xTo, 5, 5
 	);
 
-	deferredCleans.push(() => {
+	deferredCleans.push(new EventLoader(() => {
 		paraders.forEach(parader => {
 			parader.deactivate();	
 		});
-	});
+	}));
 
 	return {
 		paintings: paintings,
@@ -458,7 +458,7 @@ function showPages(pageName: string) {
     	case "scene2010":
     	{
     		scene.cameraFollowSprite(introSprite);
-    		playerMover.configKeys(false);
+    		playerMover.configButtons(false);
     	}
     		break;
     	default:
@@ -1408,7 +1408,7 @@ function showPages(pageName: string) {
 			introSprite.setFlag(SpriteFlag.Invisible, true);
 
 			const goingHome = () => {
-				const daughterMove = new SpriteAction.MovementTask(paintings.goingHomeTarget.x, paintings.goingHomeTarget.y, 5, paintings.daughterSpeed, daughter);
+				const daughterMove = new SpriteActions.MovementTask(paintings.goingHomeTarget.x, paintings.goingHomeTarget.y, 5, paintings.daughterSpeed, daughter);
 				introFollower.speed = paintings.daughterSpeed - 2;
 				Equivalent.setInterval(() => {
 					if (distance(daughter.x, daughter.y, introSprite.x, introSprite.y) > 8) {
@@ -1418,8 +1418,8 @@ function showPages(pageName: string) {
 						daughterMove.suppressed = false;
 					}
 				}, 1);
-				daughter.onArrival = () => {
-					daughter.onArrival = () => {};
+				daughterMove.onArrival = () => {
+					daughterMove.onArrival = () => {};
 					// Move finished, now enter home
 					transferToPage("scene1990home", () => {}, 1000);
 				}
