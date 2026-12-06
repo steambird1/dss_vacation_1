@@ -258,7 +258,7 @@ const introSpeaker = new Dialoger.DialogSprite(introSprite,
     [playerSprite],
     emptySpeaker,
     3 * tileW, 5 * tileW);
-const introFollower = new CombinedMotions.EventRestrictedFollower(introSprite, playerSprite, 20);
+const introFollower = new CombinedMotions.EventRestrictedFollower(introSprite, playerSprite, 15);
 
 
 const deferredCleans = new EventLoaders<EventLoader>();
@@ -454,16 +454,19 @@ function showPages(pageName: string) {
     }
 
     switch (pageName) {
+        case "scene1990":
     	case "scene1990home":
     	case "scene2010":
     	{
     		scene.cameraFollowSprite(introSprite);
-    		playerMover.configButtons(false);
+                playerMover.configButtons(false);
+                introFollower.speed = 12;
     	}
     		break;
     	default:
     	{
-    		scene.cameraFollowSprite(playerSprite);
+                scene.cameraFollowSprite(playerSprite);
+                introFollower.speed = 15;
     	}
     		break;
     }
@@ -1357,85 +1360,103 @@ function showPages(pageName: string) {
             };
         }
 			break;
-		case "scene1990": {
-			// For this scene instead consider forcing spot
-			//
-			// IMPORTANT SETTING: With REDUCED PARTICIPATION
-			// we suggest a reduction of connection in today's festivals.
+        case "scene1990": {
+            // For this scene instead consider forcing spot
+            //
+            // IMPORTANT SETTING: With REDUCED PARTICIPATION
+            // we suggest a reduction of connection in today's festivals.
+            //
+            // TODO: **HERE SHOULD BE METAL DOORS!**
+            // TODO: The daughter is IN THE WALL, which is unreasonable.
 
-			const paintings = {
-				wallArea: new Rectangle(0, 5 * tileH, 9 * tileW, 5 * tileH),
-				pupilDistArea: new Rectangle(0.5 * tileW, 6 * tileH, 9 * tileW, 7.5 * tileH),
-				pickupStart: {
-					x: 0.5 * tileW,
-					y: 8 * tileH
-				},
-				pupilCount: 6,
-				goingHomeTarget: {
-					// To be adjusted in accordance with the actual scene configuration
-					x: 20 * tileW,
-					y: 7.5 * tileH
-				},
-				daughterSpeed: 16
-			};
+            const paintings = {
+                wallArea: new Rectangle(0, 5 * tileH, 9 * tileW, 5 * tileH),
+                pupilDistArea: new Rectangle(0.5 * tileW, 6 * tileH, 9 * tileW, 7.5 * tileH),
+                pickupStart: {
+                    x: 0.5 * tileW,
+                    y: 8 * tileH
+                },
+                pupilCount: 6,
+                goingHomeTarget: {
+                    // To be adjusted in accordance with the actual scene configuration
+                    x: 20 * tileW,
+                    y: 7.5 * tileH
+                },
+                daughterSpeed: 16
+            };
 
-			const dialogs = {
-				cheers: "放假啦！"
-			};
+            const dialogs = {
+                cheers: "放假啦！"
+            };
             /*
-			const schoolMap = Customized.primarySchool.result;
-			schoolMap.wallAreas.push(paintings.wallArea);
-			tiles.setTilemap(schoolMap.outputTilemap());
+            const schoolMap = Customized.primarySchool.result;
+            schoolMap.wallAreas.push(paintings.wallArea);
+            tiles.setTilemap(schoolMap.outputTilemap());
             */
-			const pupilList = [];
-			for (let i = 0; i < paintings.pupilCount; i++) {
-				const pupil = sprites.create(Customized.pupil2.steady, SpriteKind.ParadeWalker);
-				const pupilLoc = paintings.pupilDistArea.pickRandom(1);
-				pupil.setPosition(pupilLoc.x, pupilLoc.y);
-				pupilList.push(pupil);
-			}
+            
+            tiles.setTilemap(assets.tilemap`schoolScene`);
 
-			// Add the special pupil
+            const pupilList = [];
+            for (let i = 0; i < paintings.pupilCount; i++) {
+                const pupil = sprites.create(Customized.pupil2.steady, SpriteKind.ParadeWalker);
+                const pupilLoc = paintings.pupilDistArea.pickRandom(1);
+                pupil.setPosition(pupilLoc.x, pupilLoc.y);
+                pupilList.push(pupil);
+            }
+
+            // Add the special pupil
             // TODO: Require frames for daughter's move
-            const daughterMover = Customized.pupil1.movingConstructor(SpriteKind.Introducer, 8);
-			const daughter = daughterMover.sprite;
-			const daughterLoc = paintings.pupilDistArea.pickRandom(1);
-			daughter.setPosition(daughterLoc.x, daughterLoc.y);
-			daughter.sayText(dialogs.cheers, 1500);
+            const daughterMover = Customized.pupil1.movingConstructor(SpriteKind.Introducer, -1);
+            const daughter = daughterMover.sprite;
+            const daughterLoc = paintings.pupilDistArea.pickRandom(1);
+            daughter.setPosition(daughterLoc.x, daughterLoc.y);
+            daughter.sayText(dialogs.cheers, 1500);
 
-			// Speaker picking up
-			introSprite.setFlag(SpriteFlag.Invisible, true);
+            // Speaker picking up
+            introSprite.setFlag(SpriteFlag.Invisible, false);
 
-			const goingHome = () => {
-				const daughterMove = new SpriteActions.MovementTask(paintings.goingHomeTarget.x, paintings.goingHomeTarget.y, 5, paintings.daughterSpeed, daughter);
-				introFollower.speed = paintings.daughterSpeed - 2;
-				Equivalent.setInterval(() => {
-					if (distance(daughter.x, daughter.y, introSprite.x, introSprite.y) > 8) {
-						daughterMove.suppressed = true;
-						daughter.setVelocity(0, 0);
-					} else {
-						daughterMove.suppressed = false;
-					}
-				}, 1);
-				daughterMove.onArrival = () => {
-					daughterMove.onArrival = () => {};
-					// Move finished, now enter home
-					transferToPage("scene1990home", () => {}, 1000);
-				}
-			};
+            const goingHome = () => {
+                const daughterMove = new SpriteActions.MovementTask(paintings.goingHomeTarget.x, paintings.goingHomeTarget.y, 5, paintings.daughterSpeed, daughter);
+                introFollower.speed = paintings.daughterSpeed - 2;
+                Equivalent.setInterval(() => {
+                    if (distance(daughter.x, daughter.y, introSprite.x, introSprite.y) > 8) {
+                        daughterMove.suppressed = true;
+                        daughter.setVelocity(0, 0);
+                    } else {
+                        daughterMove.suppressed = false;
+                    }
+                }, 1);
+                daughterMove.onArrival = () => {
+                    daughterMove.onArrival = () => { };
+                    // Move finished, now enter home
+                    transferToPage("scene1990home", () => { }, 1000);
+                }
+            };
 
-			Equivalent.setTimeout(() => {
-				introSprite.setFlag(SpriteFlag.Invisible, false);
-				introSprite.setPosition(paintings.pickupStart.x, paintings.pickupStart.y);
-				introFollower.currentFollowing = daughter;
-				introFollower.follow();
-				introFollower.onStateChange = (oldState, newState) => {
-					if (newState === CombinedMotions.FollowingState.unfollowing) {
-						introFollower.onStateChange = (_v1, _v2) => { };
-						goingHome();
-					}
-				};
-			}, 2500);
+            Equivalent.setTimeout(() => {
+                // introSprite.setFlag(SpriteFlag.Invisible, false);
+                introSprite.setPosition(paintings.pickupStart.x, paintings.pickupStart.y);
+                introFollower.currentFollowing = daughter;
+                introFollower.follow();
+                introFollower.onStateChange = (oldState, newState) => {
+                    if (Debug.isDebugPickup) {
+                        Debug.showDebugText(`State: ${oldState} -> ${newState}`)
+                    }
+                    if (newState === CombinedMotions.FollowingState.unfollowing) {
+                        introFollower.onStateChange = (_v1, _v2) => { };
+                        if (Debug.isDebugPickup) {
+                            Debug.showDebugText("Picked up!");
+                        }
+                        goingHome();
+                    }
+                };
+            }, 2500);
+            
+            if (Debug.isDebugPickup) {
+                Equivalent.setInterval(() => {
+                    introSprite.sayText(Math.floor(distance(introSprite.x, introSprite.y, daughter.x, daughter.y)));
+                }, 1);
+            }
 
 		}
 			break;
@@ -1464,6 +1485,7 @@ namespace Debug {
     export const isDebugParaderDestroy: boolean = false;
     export const isDebugLocSel: boolean = false;
     export const isDebugMovement: boolean = false;
+    export const isDebugPickup: boolean = true;
 }
 
 function init () {
@@ -1479,6 +1501,7 @@ function init () {
     settings.writeNumber("unlocked0", 1);
     if (Debug.isDebug) {
         settings.writeNumber("unlocked1", 1);
+        settings.writeNumber("unlocked2", 1);
     }
     if (!settings.exists("currentSel")) {
         settings.writeNumber("currentSel", 0);
