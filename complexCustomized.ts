@@ -981,6 +981,7 @@ namespace Customized {
   单个房屋大小不要超过 2 tiles * 2 tiles。
   */
 
+  // Pupil 1 is also used for daughter in scene1990 (which will become mother in scene2010)
   export namespace pupil1 {
     export const steady = img`
 . . . . . . . . . . . . . . . .
@@ -1000,24 +1001,151 @@ namespace Customized {
 . . . . . 8 8 . . 8 8 . . . . .
 . . . . f f f . . f f f . . . .
 `;
-    export const moving1 = img`
-. . . . . . . . . . . . . . . .
-. . . . f f f f f f f f . . . .
-. . . . f f f f f f f f . . . .
-. . . . . f d d d d f . . . . .
-. . . . . d d d d d d . . . . .
-. . . . d d f d d f d d . . . .
-. . . . . 3 d d d d 3 . . . . .
-. . . . . d d 2 2 d d . . . . .
-. . . 8 . . . d d . . . . . . .
-. . . 8 8 8 1 2 2 1 8 8 . . . .
-. . . 8 8 8 2 2 2 2 8 8 8 . . .
-. . . d 8 8 8 2 2 8 8 8 8 . . .
-. . . . 8 e e e e e e 8 8 . . .
-. . . . . d d . . d d . d . . .
-. . . . . d d . . f f f . . . .
-. . . . f f f . . . . . . . . .
-`;
+    
+    export namespace movingDown {
+      // --- result 1 ---
+
+      const result1 = img`
+      . . . . . . . . . . . . . . . .
+      . . . . f f f f f f f f . . . .
+      . . . . f f f f f f f f . . . .
+      . . . . f f d d d d f f . . . .
+      . . . . f d d d d d d f . . . .
+      . . . . d d f d d f d d . . . .
+      . . . . f 3 d d d d 3 f . . . .
+      . . . . . d d 2 2 d d . . . . .
+      . . . . . . . d d . . . . . . .
+      . . . b b b 1 2 2 1 b b b . . .
+      . . . b b b 2 2 2 2 b b b . . .
+      . . . b b b b 2 2 b b b b . . .
+      . . . d b e e e e e e b d . . .
+      . . . . . a a . . a a . . . . .
+      . . . . . a a . . a a . . . . .
+      . . . . f f f . . f f f . . . .
+      `;
+
+      // --- result 2 ---
+
+      const result2 = img`
+      . . . . . . . . . . . . . . . .
+      . . . . f f f f f f f f . . . .
+      . . . . f f f f f f f f . . . .
+      . . . . f f d d d d f f . . . .
+      . . . . f d d d d d d f . . . .
+      . . . . d d f d d f d d . . . .
+      . . . . f 3 d d d d 3 f . . . .
+      . . . . . d d 2 2 d d . . . . .
+      . . . . . . . d d . . . . . . .
+      . . . b b b 1 2 2 1 b b b . . .
+      . . . b b b 2 2 2 2 b b b . . .
+      . . . b b b b 2 2 b b b b . . .
+      . . . d b e e e e e e b d . . .
+      . . . . . a a . . a a . . . . .
+      . . . . f f f . . a a . . . . .
+      . . . . . . . . . f f f . . . .
+      `;
+
+      // --- result 3 ---
+
+      const result3 = img`
+      . . . . . . . . . . . . . . . .
+      . . . . f f f f f f f f . . . .
+      . . . . f f f f f f f f . . . .
+      . . . . f f d d d d f f . . . .
+      . . . . f d d d d d d f . . . .
+      . . . . d d f d d f d d . . . .
+      . . . . f 3 d d d d 3 f . . . .
+      . . . . . d d 2 2 d d . . . . .
+      . . . . . . . d d . . . . . . .
+      . . . b b b 1 2 2 1 b b b . . .
+      . . . b b b 2 2 2 2 b b b . . .
+      . . . b b b b 2 2 b b b b . . .
+      . . . d b e e e e e e b d . . .
+      . . . . . a a . . a a . . . . .
+      . . . . . a a . . f f f . . . .
+      . . . . f f f . . . . . . . . .
+      `;
+
+      export const result = [result1, result2, result3];
+    }
+
+    export namespace movingRight {
+      // --- result 1 ---
+
+      const result1 = img`
+      . . . . . . . . . . . . . . . .
+      . . . . f f f f f f f f . . . .
+      . . . . f f f f f f f f . . . .
+      . . . . f f d d d d f f . . . .
+      . . . . f d d d d d d f . . . .
+      . . . . d d f d d f d d . . . .
+      . . . . f 3 d d d d 3 f . . . .
+      . . . . . d d 2 2 d d . . . . .
+      . . . . . . . d d . . . . . . .
+      . . . b b b 1 2 2 1 b b b . . .
+      . . . b b b 2 2 2 2 b b b . . .
+      . . . b b b b 2 2 b b b b . . .
+      . . . d b e e e e e e b d . . .
+      . . . . . a a . . a a . . . . .
+      . . . . . a a . . a a . . . . .
+      . . . . f f f . . f f f . . . .
+      `;
+
+      // --- result 2 ---
+
+      const result2 = img`
+      . . . . . . . . . . . . . . . .
+      . . . . f f f f f f f f . . . .
+      . . . . f f f f f f f f . . . .
+      . . . . f f d d d d f f . . . .
+      . . . . f d d d d d d f . . . .
+      . . . . d d f d d f d d . . . .
+      . . . . f 3 d d d d 3 f . . . .
+      . . . . . d d 2 2 d d . . . . .
+      . . . . . . . d d . . . . . . .
+      . . . b b b 1 2 2 1 b b b . . .
+      . . . b b b 2 2 2 2 b b b . . .
+      . . . b b b b 2 2 b b b b . . .
+      . . . d b e e e e e e b d . . .
+      . . . . . a a . . a a . . . . .
+      . . . . f f f . . a a . . . . .
+      . . . . . . . . . f f f . . . .
+      `;
+
+      // --- result 3 ---
+
+      const result3 = img`
+      . . . . . . . . . . . . . . . .
+      . . . . f f f f f f f f . . . .
+      . . . . f f f f f f f f . . . .
+      . . . . f f d d d d f f . . . .
+      . . . . f d d d d d d f . . . .
+      . . . . d d f d d f d d . . . .
+      . . . . f 3 d d d d 3 f . . . .
+      . . . . . d d 2 2 d d . . . . .
+      . . . . . . . d d . . . . . . .
+      . . . b b b 1 2 2 1 b b b . . .
+      . . . b b b 2 2 2 2 b b b . . .
+      . . . b b b b 2 2 b b b b . . .
+      . . . d b e e e e e e b d . . .
+      . . . . . a a . . a a . . . . .
+      . . . . . a a . . f f f . . . .
+      . . . . f f f . . . . . . . . .
+      `;
+
+      export const result = [result1, result2, result3];
+    }
+
+    export const movingConstructor = CombinedMotions.makeConstructor(
+      steady,
+      [
+        [steady],
+        movingDown.result,
+        [steady],
+        movingRight.result
+      ]
+    );
+    
   }
 
   export namespace pupil2 {
@@ -1104,4 +1232,68 @@ namespace Customized {
 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
 `;
   }
+
+  export namespace television {
+    export const result = img`
+. . . . . . . . . . . . . . . .
+. . . . f . . . . . . f . . . .
+. . . . . f f . . . f . . . . .
+. . . . . . . f . f . . . . . .
+. f f f f f f f f f f f f f f .
+. f f f f f f f f f f f d d f .
+. f f 6 6 6 6 6 6 6 6 f f f f .
+. f f 6 9 9 9 9 9 6 6 f f 5 f .
+. f f 6 9 6 6 6 6 6 6 f e e f .
+. f f 6 9 6 6 6 6 6 6 f f f f .
+. f f 6 9 6 6 6 6 8 8 f f 4 f .
+. f f 6 6 6 6 6 6 8 8 f e e f .
+. f f f f f f f f f f f e 2 f .
+. f f f f f f f f f f f f f f .
+. . . e e . . . . . . e e . . .
+. . . f f . . . . . . f f . . .
+`;
+  }
+
+  export namespace draft {
+    export const result = img`
+. . . . . . . . . . . . . . . .
+. . . . . . . . . e e . . . . .
+. . . e e e e e e d d e . . . .
+. . . e d d d d e e d e . . . .
+. . . e d f f f f e e . . . . .
+. . . e d d d d d d e e e . . .
+. . . e d f f f f f f e e . . .
+. . . e d d d d d d d e e . . .
+. . . e d f f f f f d e e . . .
+. . . e d d d d d d d e e . . .
+. . . e d f f f f d d e e . . .
+. . . e e e e e e e e e e . . .
+. . . . e e e e e e e e . . . .
+. . . . . . . . . . . . . . . .
+. . . . . . . . . . . . . . . .
+. . . . . . . . . . . . . . . .
+`;
+  }
+
+  export namespace oldPhoto {
+    export const result = img`
+. . . . . . . . . . . . . . . .
+. 1 1 1 1 1 1 1 1 1 1 1 1 1 1 .
+. 1 d d d d d d d d d d d d 1 .
+. 1 d e d d d e e e d d e d 1 .
+. 1 d d d d e d d e e d d d 1 .
+. 1 d d d d e e e e e d d d 1 .
+. 1 d d d d e e e e e d d d 1 .
+. 1 d d d d d e e e d d d d 1 .
+. 1 d d d e e e e e e d d d 1 .
+. 1 d d d e e e e e e e d d 1 .
+. 1 d d e e e e e e e d d d 1 .
+. 1 d d d e e e e e e d d d 1 .
+. 1 1 1 1 1 1 1 1 1 1 1 1 1 1 .
+. 1 1 1 1 e e e e e e 1 1 1 1 .
+. 1 1 1 1 1 1 1 1 1 1 1 1 1 1 .
+. . . . . . . . . . . . . . . .
+`;
+  }
+
 }
