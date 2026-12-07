@@ -440,19 +440,20 @@ namespace Backpack {
 		unloadAsScene() {
 			this.sprite = null;
 		}
-	}
+    }
+    
+    type ConfigType = {
+        beginX: number, endX: number,
+        beginY: number,
+        splitX: number, splitY: number,
+        indicateX: number, indicateY: number, indicateR: number,
+        stepX: number | undefined
+    };
 
 	export class InventoryDisplayer {
-
-		type ConfigType = {
-			beginX: number, endX: number,
-			beginY: number,
-			splitX: number, splitY: number,
-			indicateX: number, indicateY: number, indicateR: number
-		};
 	
 		items: BackpackObject[];
-		infoGen: (BackpackObject) => string;
+		infoGen: (src: BackpackObject) => string;
 		protected config: ConfigType;
 		protected currFocusItem: number;
 
@@ -460,7 +461,7 @@ namespace Backpack {
 		protected dynamicInfoSprite: Sprite | null;
 		protected staticInfoSprite: Sprite | null;
 
-		constructor(items: BackpackObject[], infoGen: (BackpackObject) => string) {
+		constructor(items: BackpackObject[], infoGen: (src: BackpackObject) => string) {
 			this.items = items;
 			this.infoGen = infoGen;
 			this.currFocusItem = 0;
@@ -473,7 +474,8 @@ namespace Backpack {
 				splitY: 2,
 				indicateX: -1,
 				indicateY: 0,
-				indicateR: 0
+                indicateR: 0,
+                stepX: undefined
 			};
 			this.config = defaultConfig;
 			this.dynamicInfoSprite = null;
@@ -491,11 +493,9 @@ namespace Backpack {
 			const config = this.config;
 		
 			game.pushScene();
-			scene.setBackgroundColor(ColorPalette.DarkBrown);
+			scene.setBackgroundColor(ColorPalette.Blonde);
 
 			let currentX = config.beginX, currentY = config.beginY;
-			const emptyImage = emptyTile;
-			const indicateImage = moveIndicator(config.indicateR);
 			
 			for (let i = 0; i < this.items.length; i++) {
 				const item = this.items[i];
@@ -520,7 +520,8 @@ namespace Backpack {
 			return tiles.getTileLocation(config.beginX + config.splitX * (itemId % config.stepX), config.beginY + config.splitY * Math.floor(itemId / config.stepX));
 		}
 
-		changeFocus(itemId: number) {
+        changeFocus(itemId: number) {
+            const indicateImage = moveIndicator(this.config.indicateR);
 			tiles.setTileAt(this.calculateLocation(this.currFocusItem), emptyTile);
 			tiles.setTileAt(this.calculateLocation(itemId), indicateImage);
 			this.currFocusItem = itemId;
@@ -1565,7 +1566,7 @@ function showPages(pageName: string) {
                 initialSpot: {
                 	x: 3.5 * tileW,
                 	y: 6.5 * tileH
-                }
+                },
                 pickupStart: {
                     x: 0.5 * tileW,
                     y: 8 * tileH
@@ -1674,7 +1675,7 @@ function showPages(pageName: string) {
 	  		// about the holiday.
 
 			const dialogs = {
-				main: new Dialog.DialogText(
+				main: new Dialoger.DialogText(
 					["随着时代发展，我们更多地选择在家里看电视。", "生活也更方便和舒适，", "不用盼着节日才能吃好吃的。"],
 					[2300, 1900, 2400],
 					[3000, 2500, 4200],
@@ -1691,131 +1692,132 @@ function showPages(pageName: string) {
 			};
 
 			const daughter = sprites.create(Customized.pupil1.steady, SpriteKind.Introducer);
-			daugher.setPosition(paintings.daugherLoc.x, paintings.daughterLoc.y);
+			daughter.setPosition(paintings.daughterLoc.x, paintings.daughterLoc.y);
 	  		
 	  }
 	  		break;
-	  	case "scene2010": {
-	  		const roles = {
-	  			Introducer: 0,
-	  			Player: 1	
-	  		};
-	  		const dialogs = {
-	  			inviting: Dialog.splitMultipart([
-	  				{
-	  					role: roles.Introducer,
-	  					text: "你是从未来穿越过来的吧。",
-	  					interval: 1500,
-	  					intervalTotal: 2600,
-	  					color: ColorPalette.Black
-	  				},
-	  				{
-	  					role: roles.Player,
-	  					text: "...",
-	  					interval: 1200,
-	  					intervalTotal: 2200,
-	  					color: ColorPalette.Blue
-	  				},
-	  				{
-	  					role: roles.Introducer,
-	  					text: "现在，我们有了手机等更多高级东西，",
-	  					interval: 2100,
-	  					intervalTotal: 2900,
-	  					color: ColorPalette.Black
-	  				},
-	  				{
-	  					role: roles.Introducer,
-	  					text: "生活也变得越来越舒服，",
-	  					interval: 1900,
-	  					intervalTotal: 2600,
-	  					color: ColorPalette.Black
-	  				},
-	  				{
-	  					role: roles.Introducer,
-	  					text: "但是人们聚在一起过节的时间...",
-	  					interval: 2200,
-	  					intervalTotal: 3000,
-	  					color: ColorPalette.Black
-	  				},
-	  				{
-	  					role: roles.Introducer,
-	  					text: "似乎还在变少。",
-	  					interval: 1200,
-	  					intervalTotal: 2100,
-	  					color: ColorPalette.Black
-	  				},
-	  				{
-	  					role: roles.Player,
-	  					text: "在我那个时代...",
-	  					interval: 1400,
-	  					intervalTotal: 2100,
-	  					color: ColorPalette.Black
-	  				},
-	  				{
-	  					role: roles.Player,
-	  					text: "似乎仍然是这样的。",
-	  					interval: 1800,
-	  					intervalTotal: 2400,
-	  					color: ColorPalette.Black
-	  				},
-	  				{
-	  					role: roles.Introducer,
-	  					text: "但你可以做出自己的选择。",
-	  					interval: 2400,
-	  					intervalTotal: 3900,
-	  					color: ColorPalette.Black
-	  				},
-	  				{
-	  					role: roles.Introducer,
-	  					text: "屋子里有几份东西，你可以挑一些带着。",
-	  					interval: 2600,
-	  					intervalTotal: 3300,
-	  					color: ColorPalette.Blue	/* Change color to suggest interaction */
-	  				},
-	  				{
-	  					role: roles.Player,
-	  					text: "穿越时...只能带上记忆。",
-	  					interval: 1000,
-	  					intervalTotal: 1800,
-	  					color: ColorPalette.Black
-	  				},
-	  				{
-	  					role: roles.Player,
-	  					text: "不过这应该够了。",
-	  					interval: 1500,
-	  					intervalTotal: 2000,
-	  					color: ColorPalette.Black
-	  				}
-	  			])
-	  		};
+        case "scene2010": {
+            const roles = {
+                Introducer: 0,
+                Player: 1
+            };
+            const dialogs = {
+                inviting: Dialoger.splitMultipart([
+                    {
+                        role: roles.Introducer,
+                        text: "你是从未来穿越过来的吧。",
+                        interval: 1500,
+                        intervalTotal: 2600,
+                        color: ColorPalette.Black
+                    },
+                    {
+                        role: roles.Player,
+                        text: "...",
+                        interval: 1200,
+                        intervalTotal: 2200,
+                        color: ColorPalette.Blue
+                    },
+                    {
+                        role: roles.Introducer,
+                        text: "现在，我们有了手机等更多高级东西，",
+                        interval: 2100,
+                        intervalTotal: 2900,
+                        color: ColorPalette.Black
+                    },
+                    {
+                        role: roles.Introducer,
+                        text: "生活也变得越来越舒服，",
+                        interval: 1900,
+                        intervalTotal: 2600,
+                        color: ColorPalette.Black
+                    },
+                    {
+                        role: roles.Introducer,
+                        text: "但是人们聚在一起过节的时间...",
+                        interval: 2200,
+                        intervalTotal: 3000,
+                        color: ColorPalette.Black
+                    },
+                    {
+                        role: roles.Introducer,
+                        text: "似乎还在变少。",
+                        interval: 1200,
+                        intervalTotal: 2100,
+                        color: ColorPalette.Black
+                    },
+                    {
+                        role: roles.Player,
+                        text: "在我那个时代...",
+                        interval: 1400,
+                        intervalTotal: 2100,
+                        color: ColorPalette.Black
+                    },
+                    {
+                        role: roles.Player,
+                        text: "似乎仍然是这样的。",
+                        interval: 1800,
+                        intervalTotal: 2400,
+                        color: ColorPalette.Black
+                    },
+                    {
+                        role: roles.Introducer,
+                        text: "但你可以做出自己的选择。",
+                        interval: 2400,
+                        intervalTotal: 3900,
+                        color: ColorPalette.Black
+                    },
+                    {
+                        role: roles.Introducer,
+                        text: "屋子里有几份东西，你可以挑一些带着。",
+                        interval: 2600,
+                        intervalTotal: 3300,
+                        color: ColorPalette.Blue	/* Change color to suggest interaction */
+                    },
+                    {
+                        role: roles.Player,
+                        text: "穿越时...只能带上记忆。",
+                        interval: 1000,
+                        intervalTotal: 1800,
+                        color: ColorPalette.Black
+                    },
+                    {
+                        role: roles.Player,
+                        text: "不过这应该够了。",
+                        interval: 1500,
+                        intervalTotal: 2000,
+                        color: ColorPalette.Black
+                    }
+                ])
+            };
 
-	  		// Before the conversation is ended, player cannot move freely and has to
-	  		// stay near the entrance.
+            // Before the conversation is ended, player cannot move freely and has to
+            // stay near the entrance.
 
-	  		/* TODO: Sound effect of knocking door */
+            /* TODO: Sound effect of knocking door */
 
-			const backpackDisplay = () => {
+            const backpackDisplay = () => {
 					
-			};
+            };
 
-			const readyPicking = () => {
-				showIntroduction(1 << 5, "靠近可记忆的物品，按 [A] 收集。");
-				showIntroduction(1 << 6, "按 [B] 打开回忆背包，查看已收集的物品。");
+            const readyPicking = () => {
+                showIntroduction(1 << 5, "靠近可记忆的物品，按 [A] 收集。", "");
+                showIntroduction(1 << 6, "按 [B] 打开回忆背包，查看已收集的物品。", "");
 				
-			};
+            };
 
-	  		introSprite.sayText("请进。");
-	  		Equivalent.setTimeout(() => {
-	  			introSpeaker.dialog = dialogs.inviting[roles.Introducer];
-	  			const playerSpeaking = new Dialog.DialogSprite(playerSprite, [introSprite], dialogs.inviting[roles.Player], 3 * tileW, 10 * tileW);
-	  			playerSpeaking.onDialogFinish = () => {
-	  				playerSpeaking.onDialogFinish = () => {};
-					readyPicking();	
-	  			}
-	  		}, 1000);
+            introSprite.sayText("请进。");
+            Equivalent.setTimeout(() => {
+                introSpeaker.dialog = dialogs.inviting[roles.Introducer];
+                const playerSpeaking = new Dialoger.DialogSprite(playerSprite, [introSprite], dialogs.inviting[roles.Player], 3 * tileW, 10 * tileW);
+                playerSpeaking.onDialogFinish = () => {
+                    playerSpeaking.onDialogFinish = () => { };
+                    readyPicking();
+                }
+            }, 1000);
 	  		
-	  	}
-      default:
+        }
+            break;
+        default:
             crash();
     }
 }

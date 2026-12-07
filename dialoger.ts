@@ -200,7 +200,7 @@ namespace Dialoger {
 		let grandInterval = 0;
 		content.forEach(elem => {
 			const curr = roles[elem.role];
-			curr.content.push(elem.content);
+			curr.content.push(elem.text);
 			curr.interval.push(elem.interval);
 			curr.intervalTotal[curr.intervalTotal.length - 1] += roleStatus[elem.role] + grandInterval;
 			curr.intervalTotal.push(elem.intervalTotal);
