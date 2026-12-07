@@ -871,7 +871,7 @@ function showPages(pageName: string) {
 
             introSpeaker.onDialogFinish = () => {
 				const indicator = new Indication(() => false, -90, paintings.gateIndication.x, paintings.gateIndication.y);
-				showIntroduction(1 << 7, "在靠近门的位置按 [A] 出门。", "");
+				showIntroduction(1 << 3, "在靠近门的位置按 [A] 出门。", "");
                 introSpeaker.dialog = emptySpeaker;
 				buttonEvents.buttonA.push(new EventLoader(
 					() => {
@@ -936,7 +936,7 @@ function showPages(pageName: string) {
                 introFollower.follow();
 				introSpeaker.dialog = dialog.getOnCar;
 				introSpeaker.onDialogFinish = () => {
-					showIntroduction(1 << 3, "靠近车辆按 A 上车。", "");
+					showIntroduction(1 << 4, "靠近车辆按 A 上车。", "");
 				}
 
 				// TODO: To have better experience, we can let introSprite stay somewhere
@@ -1629,6 +1629,12 @@ function showPages(pageName: string) {
 	  		Equivalent.setTimeout(() => {
 	  			introSpeaker.dialog = dialogs.inviting[roles.Introducer];
 	  			const playerSpeaking = new Dialog.DialogSprite(playerSprite, [introSprite], dialogs.inviting[roles.Player], 3 * tileW, 10 * tileW);
+	  			playerSpeaking.onDialogFinish = () => {
+	  				playerSpeaking.onDialogFinish = () => {};
+					showIntroduction(1 << 5, "靠近可记忆的物品，按 [A] 收集。");
+					showIntroduction(1 << 6, "按 [B] 打开回忆背包，查看已收集的物品。");
+						
+	  			}
 	  		}, 1000);
 	  		
 	  	}
