@@ -18,6 +18,9 @@ Scene 1990:			Written				--
 Scene 2010:			--					--
 
 Also Major TODO: Music
+Bugfix TODO:
+
+1. Exit-at-gate has no clear prompt
 */
 
 // deprecated
@@ -27,6 +30,7 @@ let moveRightHandler: () => void = function() {};
 namespace Debug {
     export const forcedOverride: boolean = Debug.isDebug;
     export const forcedJump: string = ""; // to debug: scene1970enroute
+    export const isPoliceDispDebug: boolean = false;
     export const isFleetDebug2: boolean = false;
     export const isDebugParaderDestroy: boolean = false;
     export const isDebugLocSel: boolean = false;
@@ -370,7 +374,6 @@ class Portal {
 
 	load(targetAction: () => void): EventLoader {
 		return new EventLoader(() => {
-			showIntroduction(1 << 2, "在门处按 [A] 退出此场景。", "");
 			if (this.sprite.overlapsWith(playerSprite)) {
 				targetAction();
 			}
@@ -453,7 +456,8 @@ namespace Backpack {
 	export class InventoryDisplayer {
 	
 		items: BackpackObject[];
-		infoGen: (src: BackpackObject) => string;
+        infoGen: (src: BackpackObject) => string;
+        staticText: string;
 		protected config: ConfigType;
 		protected currFocusItem: number;
 
@@ -461,12 +465,13 @@ namespace Backpack {
 		protected dynamicInfoSprite: Sprite | null;
 		protected staticInfoSprite: Sprite | null;
 
-		constructor(items: BackpackObject[], infoGen: (src: BackpackObject) => string) {
+		constructor(items: BackpackObject[], staticText: string, infoGen: (src: BackpackObject) => string) {
 			this.items = items;
-			this.infoGen = infoGen;
+            this.infoGen = infoGen;
+            this.staticText = staticText;
 			this.currFocusItem = 0;
 			
-			const defaultConfig = {
+			const defaultConfig: ConfigType = {
 				beginX: 3,
 				endX: 7,
 				beginY: 3,
@@ -488,7 +493,7 @@ namespace Backpack {
 			this.config.stepX = Math.floor((config.endX - config.beginX) / config.splitX);
 		}
 
-		showInventory() {
+		showInventory(registerButtons: number = 1) {
 
 			const config = this.config;
 		
@@ -507,12 +512,32 @@ namespace Backpack {
 					currentX += config.splitX;
 				}
 			}
-
-			/* TODO: Word sprite!!! */
-
 			// Initialize static components
-			
-			this.changeFocus(this.currFocusItem);
+            if (!this.dynamicInfoSprite) {
+                this.dynamicInfoSprite = sprites.create(img`.`, SpriteKind.Indicator);
+            }
+            if (!this.staticInfoSprite) {
+                this.staticInfoSprite = sprites.create(img`.`, SpriteKind.Indicator);
+            }
+            this.staticInfoSprite.sayText(this.staticText);
+            this.dynamicInfoSprite.sayText("");
+            this.changeFocus(this.currFocusItem);
+            
+            // Register buttons for moving
+            if (registerButtons !== 0) {
+                buttonEvents.pressHandler[ButtonManager.ButtonIds.up].push(new EventLoader(() => {
+                    this.changeFocus(this.currFocusItem - this.config.stepX);
+                }));
+                buttonEvents.pressHandler[ButtonManager.ButtonIds.down].push(new EventLoader(() => {
+                    this.changeFocus(this.currFocusItem + this.config.stepX);
+                }));
+                buttonEvents.pressHandler[ButtonManager.ButtonIds.left].push(new EventLoader(() => {
+                    this.changeFocus(this.currFocusItem - 1);
+                }));
+                buttonEvents.pressHandler[ButtonManager.ButtonIds.right].push(new EventLoader(() => {
+                    this.changeFocus(this.currFocusItem + 1);
+                }));
+            }
 		}
 
 		protected calculateLocation(itemId: number) {
@@ -521,6 +546,9 @@ namespace Backpack {
 		}
 
         changeFocus(itemId: number) {
+            if (itemId < 0 || itemId >= this.items.length) {
+                return;
+            }
             const indicateImage = moveIndicator(this.config.indicateR);
 			tiles.setTileAt(this.calculateLocation(this.currFocusItem), emptyTile);
 			tiles.setTileAt(this.calculateLocation(itemId), indicateImage);
@@ -532,8 +560,8 @@ namespace Backpack {
 			}
 		}
 
-		quitInventory() {
-			game.popScene();
+        quitInventory() {
+            // This might not be necessary since scene will be pushed/popped.
 			if (this.dynamicInfoSprite) {
 				sprites.destroy(this.dynamicInfoSprite);
 				this.dynamicInfoSprite = null;
@@ -541,10 +569,15 @@ namespace Backpack {
 			if (this.staticInfoSprite) {
 				sprites.destroy(this.staticInfoSprite);
 				this.staticInfoSprite = null;
-			}
+            }
+            game.popScene();
 		}
 	}
 }
+
+const dunyarzad: Backpack.BackpackObject[] = [
+    new Backpack.BackpackObject(Customized.oldPhoto, {  })
+];
 
 enum IntroLocation {
   Inside, Outside, Unset
@@ -910,7 +943,9 @@ function showPages(pageName: string) {
                             policeBarrierLoc++;
                     }
                     // Debug:
-                    policeSprite.sayText(`${policeBarrierLoc}/${policeBarrierMax}`, undefined, undefined, ColorPalette.Blue);
+                    if (Debug.isPoliceDispDebug) {
+                        policeSprite.sayText(`${policeBarrierLoc}/${policeBarrierMax}`, undefined, undefined, ColorPalette.Blue);
+                    }
                     // End debug
                     
                     policeSprite.setVelocity(0, canProceed ? 3 : 0);
@@ -922,7 +957,7 @@ function showPages(pageName: string) {
                         policeSpeaker.onDialog = (id) => true;  // Force to interrupt dialog
                     }
                     if (policeBarrierLoc === 8) {
-                        // TODO: If further plot requires, add removal of barriers
+                        // TO BE CONSIDERED: If further plot requires, add removal of barriers (likely not needed)
                         Equivalent.clearInterval(policeSetBarrier);
                     }
                 }, 6000);
@@ -936,9 +971,12 @@ function showPages(pageName: string) {
                         status.fireworkReady = true;
                         introSpeaker.dialog = dialog.firework;
                         introSpeaker.onDialogFinish = () => {
-                            // TODO: Ready for departing to the next scene...
+                            // Ready for departing to the next scene...
                             // This requires asset for a door
-                            //
+
+                            // Show introduction right away or the player has to press the button once again
+                            // which is absurd.
+                            showIntroduction(1 << 2, "在门处按 [A] 退出此场景。", "");
                             // Indicator will be destoryed later normally
 							const gateSprite = new Portal(30.5 * tileW, 2.5 * tileH);
 
