@@ -8,9 +8,30 @@ namespace SpriteKind {
     export const Furniture = SpriteKind.create();
 }
 
+/*
+Current status:
+
+Scene 1950:			Written				Tested
+Scene 1970:			Written				Partially Tested
+Scene 1990:			Written				--
+Scene 2010:			--					--
+
+Also Major TODO: Music
+*/
+
 // deprecated
 let moveLeftHandler: () => void = function() {};
 let moveRightHandler: () => void = function() {};
+
+namespace Debug {
+    export const forcedOverride: boolean = Debug.isDebug;
+    export const forcedJump: string = ""; // to debug: scene1970enroute
+    export const isFleetDebug2: boolean = false;
+    export const isDebugParaderDestroy: boolean = false;
+    export const isDebugLocSel: boolean = false;
+    export const isDebugMovement: boolean = false;
+    export const isDebugPickup: boolean = true;
+}
 
 // This class does NOT take over the control of users.
 class ColumnMover {
@@ -549,7 +570,7 @@ function showPages(pageName: string) {
                 traffic: new Dialoger.DialogText(["要走快点了。", "外滩人太多，", "会有交通管制。"], [1200, 1500, 1700], [2000, 2500, 2500], [ColorPalette.Black, ColorPalette.Black, ColorPalette.Black]),
                 trafficPolice: new Dialoger.DialogText(["前面人很多！", "要交通管制了！"], [1400, 1800], [2500, 2400], [ColorPalette.Black, ColorPalette.Black]),
                 firework: new Dialoger.DialogText(
-                    ["这时候，会有烟花表演。", "许多人都会来看。", "尽管当时还是单休，", "大家都会这样享受这个假期"],
+                    ["这时候，会有烟花表演。", "许多人都会来看。", "尽管当时还是单休，", "大家都会这样享受这个假期。"],
                     [1500, 1500, 2000, 2100],
                     [2200, 2200, 2600, 2600],
                     [ColorPalette.Black, ColorPalette.Black, ColorPalette.Black, ColorPalette.Black])
@@ -1371,7 +1392,11 @@ function showPages(pageName: string) {
 
             const paintings = {
                 wallArea: new Rectangle(0, 5 * tileH, 9 * tileW, 5 * tileH),
-                pupilDistArea: new Rectangle(0.5 * tileW, 6 * tileH, 9 * tileW, 7.5 * tileH),
+                pupilDistArea: new Rectangle(0.5 * tileW, 6 * tileH, 6.5 * tileW, 7.5 * tileH),
+                initialSpot: {
+                	x: 3.5 * tileW,
+                	y: 6.5 * tileH
+                }
                 pickupStart: {
                     x: 0.5 * tileW,
                     y: 8 * tileH
@@ -1413,7 +1438,8 @@ function showPages(pageName: string) {
             daughter.sayText(dialogs.cheers, 1500);
 
             // Speaker picking up
-            introSprite.setFlag(SpriteFlag.Invisible, false);
+            introSprite.setPosition(paintings.initialSpot.x, paintings.initialSpot.y);
+            introSprite.setFlag(SpriteFlag.Invisible, true);
 
             const goingHome = () => {
                 const daughterMove = new SpriteActions.MovementTask(paintings.goingHomeTarget.x, paintings.goingHomeTarget.y, 5, paintings.daughterSpeed, daughter);
@@ -1434,7 +1460,7 @@ function showPages(pageName: string) {
             };
 
             Equivalent.setTimeout(() => {
-                // introSprite.setFlag(SpriteFlag.Invisible, false);
+                introSprite.setFlag(SpriteFlag.Invisible, false);
                 introSprite.setPosition(paintings.pickupStart.x, paintings.pickupStart.y);
                 introFollower.currentFollowing = daughter;
                 introFollower.follow();
@@ -1450,7 +1476,7 @@ function showPages(pageName: string) {
                         goingHome();
                     }
                 };
-            }, 2500);
+            }, 1500);
             
             if (Debug.isDebugPickup) {
                 Equivalent.setInterval(() => {
@@ -1464,28 +1490,151 @@ function showPages(pageName: string) {
 	  		const rendered = renderModernHouse();
 
 	  		const paintings = {
-	  			house: rendered.paintings
+	  			house: rendered.paintings,
+	  			speakerLoc: {
+	  				x: 3.5 * tileW,
+	  				y: 4.5 * tileH
+	  			},
+	  			daughterLoc: {
+	  				x: 4.5 * tileW,
+	  				y: 6 * tileH
+	  			}
 	  		};
 
 	  		// TODO: For 1990 scene, let the daughter watch TV, while introducer will speak
 	  		// about the holiday.
 
+			const dialogs = {
+				main: new Dialog.DialogText(
+					["随着时代发展，我们更多地选择在家里看电视。", "生活也更方便和舒适，", "不用盼着节日才能吃好吃的。"],
+					[2300, 1900, 2400],
+					[3000, 2500, 4200],
+					[ColorPalette.Black, ColorPalette.Black, ColorPalette.Black]
+				)	
+			};
+
+			introSpeaker.dialog = dialogs.main;
+			introSprite.setPosition(paintings.speakerLoc.x, paintings.speakerLoc.y);
+			introSpeaker.onDialogFinish = () => {
+				introSpeaker.onDialogFinish = () => {};
+				settings.writeNumber("unlocked3", 1);
+				transferToPage("timeline", () => {}, 1500);
+			};
+
+			const daughter = sprites.create(Customized.pupil1.steady, SpriteKind.Introducer);
+			daugher.setPosition(paintings.daugherLoc.x, paintings.daughterLoc.y);
 	  		
 	  }
 	  		break;
+	  	case "scene2010": {
+	  		const roles = {
+	  			Introducer: 0,
+	  			Player: 1	
+	  		};
+	  		const dialogs = {
+	  			inviting: Dialog.splitMultipart([
+	  				{
+	  					role: roles.Introducer,
+	  					text: "你是从未来穿越过来的吧。",
+	  					interval: 1500,
+	  					intervalTotal: 2600,
+	  					color: ColorPalette.Black
+	  				},
+	  				{
+	  					role: roles.Player,
+	  					text: "...",
+	  					interval: 1200,
+	  					intervalTotal: 2200,
+	  					color: ColorPalette.Blue
+	  				},
+	  				{
+	  					role: roles.Introducer,
+	  					text: "现在，我们有了手机等更多高级东西，",
+	  					interval: 2100,
+	  					intervalTotal: 2900,
+	  					color: ColorPalette.Black
+	  				},
+	  				{
+	  					role: roles.Introducer,
+	  					text: "生活也变得越来越舒服，",
+	  					interval: 1900,
+	  					intervalTotal: 2600,
+	  					color: ColorPalette.Black
+	  				},
+	  				{
+	  					role: roles.Introducer,
+	  					text: "但是人们聚在一起过节的时间...",
+	  					interval: 2200,
+	  					intervalTotal: 3000,
+	  					color: ColorPalette.Black
+	  				},
+	  				{
+	  					role: roles.Introducer,
+	  					text: "似乎还在变少。",
+	  					interval: 1200,
+	  					intervalTotal: 2100,
+	  					color: ColorPalette.Black
+	  				},
+	  				{
+	  					role: roles.Player,
+	  					text: "在我那个时代...",
+	  					interval: 1400,
+	  					intervalTotal: 2100,
+	  					color: ColorPalette.Black
+	  				},
+	  				{
+	  					role: roles.Player,
+	  					text: "似乎仍然是这样的。",
+	  					interval: 1800,
+	  					intervalTotal: 2400,
+	  					color: ColorPalette.Black
+	  				},
+	  				{
+	  					role: roles.Introducer,
+	  					text: "但你可以做出自己的选择。",
+	  					interval: 2400,
+	  					intervalTotal: 3900,
+	  					color: ColorPalette.Black
+	  				},
+	  				{
+	  					role: roles.Introducer,
+	  					text: "屋子里有几份东西，你可以挑一些带着。",
+	  					interval: 2600,
+	  					intervalTotal: 3300,
+	  					color: ColorPalette.Blue	/* Change color to suggest interaction */
+	  				},
+	  				{
+	  					role: roles.Player,
+	  					text: "穿越时...只能带上记忆。",
+	  					interval: 1000,
+	  					intervalTotal: 1800,
+	  					color: ColorPalette.Black
+	  				},
+	  				{
+	  					role: roles.Player,
+	  					text: "不过这应该够了。",
+	  					interval: 1500,
+	  					intervalTotal: 2000,
+	  					color: ColorPalette.Black
+	  				}
+	  			])
+	  		};
+
+	  		// Before the conversation is ended, player cannot move freely and has to
+	  		// stay near the entrance.
+
+	  		/* TODO: Sound effect of knocking door */
+
+	  		introSprite.sayText("请进。");
+	  		Equivalent.setTimeout(() => {
+	  			introSpeaker.dialog = dialogs.inviting[roles.Introducer];
+	  			const playerSpeaking = new Dialog.DialogSprite(playerSprite, [introSprite], dialogs.inviting[roles.Player], 3 * tileW, 10 * tileW);
+	  		}, 1000);
+	  		
+	  	}
       default:
             crash();
     }
-}
-
-namespace Debug {
-    export const forcedOverride: boolean = Debug.isDebug;
-    export const forcedJump: string = ""; // to debug: scene1970enroute
-    export const isFleetDebug2: boolean = false;
-    export const isDebugParaderDestroy: boolean = false;
-    export const isDebugLocSel: boolean = false;
-    export const isDebugMovement: boolean = false;
-    export const isDebugPickup: boolean = true;
 }
 
 function init () {

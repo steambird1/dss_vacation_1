@@ -177,21 +177,41 @@ namespace Dialoger {
 
   }
 
-  // Multiple dialog, between multiple characters instead
-  export function createMultipart(
-    content: string[], interval: number[], intervalTotal: number[], color: number[],
-    dist: number, stopDist: number,
-    sprites: Sprite[], parts: number[]
-  ): DialogSprite[] {
-    const dialogParts: DialogText[] = sprites.map(spr => new DialogText([], [], [], []));
-    const spriteParts: DialogSprite[] = sprites.map((spr, idx) => new DialogSprite(spr, sprites.filter(spr2 => spr2 !== spr),
-        dialogParts[idx], dist, stopDist));
-    for (let i = 0; i < parts.length; i++) {
-      dialogParts[parts[i]].push(content[i], interval[i], intervalTotal[i], color[i]);
-    }
-    return spriteParts;
-  }
+	export function splitMultipart(
+		content: {
+			role: number,
+			text: string,
+			interval: number,
+			intervalTotal: number,
+			color: number
+		}[]
+	): DialogText[] {
+		const roles: DialogText[] = [];
+		const roleStatus: number[] = [];
+		let maxRole = 0;
+		content.forEach(elem => {
+			if (elem.role > maxRole) maxRole = elem.role;
+		})
+		for (let i = 0; i <= maxRole; i++) {
+			roles.push(new DialogText([""], [0], [0], [0]));
+			roleStatus.push(0);
+			// For each role, initially insert empty conversation
+		}
+		let grandInterval = 0;
+		content.forEach(elem => {
+			const curr = roles[elem.role];
+			curr.content.push(elem.content);
+			curr.interval.push(elem.interval);
+			curr.intervalTotal[curr.intervalTotal.length - 1] += roleStatus[elem.role] + grandInterval;
+			curr.intervalTotal.push(elem.intervalTotal);
+			curr.color.push(elem.color);
+			grandInterval += elem.intervalTotal;
+			roleStatus[elem.role] = -grandInterval;
+		});
+		return roles;
+	}
 
+ 
     export function load() {
         game.onUpdate(() => {
             dialogTrigger.run();
