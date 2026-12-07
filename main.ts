@@ -6,6 +6,7 @@ namespace SpriteKind {
     export const Introducer = SpriteKind.create();
     export const Indicator = SpriteKind.create();
     export const Furniture = SpriteKind.create();
+    export const Pickable = SpriteKind.create();
 }
 
 /*
@@ -317,6 +318,15 @@ function transferToPage(pageName: string, transferWork: () => void, sleep: numbe
     }, sleep);
 }
 
+function moveIndicator(degree: number) {
+    const img = assets.image`moveRightIndicator`;
+    if (degree === 90) {
+        return img;
+     } else {
+  		return img.rotated(degree - 90);
+  	 }
+ }
+
 class Indication {
 	sprite: Sprite;
 	autoDestroy: boolean;
@@ -325,15 +335,6 @@ class Indication {
 
 	constructor(predicate: () => boolean, direction: number, locationX: number, locationY: number) {
 		this.autoDestroy = false;
-
-		function moveIndicator(degree: number) {
-	        const img = assets.image`moveRightIndicator`;
-	        if (degree === 90) {
-	            return img;
-	        } else {
-	            return img.rotated(degree - 90);
-	        }
-	    }
 
 	    const indicationSprite = sprites.create(moveIndicator(direction), SpriteKind.Indicator);
 	    indicationSprite.setPosition(locationX, locationY);
@@ -377,12 +378,180 @@ class Portal {
 	}
 }
 
+namespace Backpack {
+
+	// A backpack object should be constructed as a global constant
+	// and be used, instead of being created dynamically.
+	export class BackpackObject {
+		image: Image;
+		location: {
+			x: number, y: number
+		};
+		ident: string;
+		name: string;
+		desc: string;
+		capacity: number;
+		sprite: Sprite | null;		// Must use union type since sprite might not be initialized
+		private label: string;
+
+		constructor(image: Image, location: {x: number, y: number}, ident: string, name: string, desc: string, capacity: number) {
+			this.image = image;
+			this.location = location;
+			this.ident = ident;
+			this.name = name;
+			this.desc = desc;		
+			this.capacity = capacity;
+			this.label = `${this.ident}_remained`;
+			this.sprite = null;	
+			if (settings.readNumber(this.label) === undefined) {
+				settings.writeNumber(this.label, this.capacity);
+			}
+		}
+
+		// Return -1 for any invalid value. For picked use this.capcity - this.remain
+		get remain(): number {
+			const result = settings.readNumber(this.label);
+			if (result === undefined || result < 0) return -1;
+			else return result;
+		}
+
+		pick() {
+			const curPicked = this.remain;
+			if (curPicked > 0) {
+				if (curPicked === 1) {
+					this.sprite.setFlag(SpriteFlag.Invisible, true);
+				}
+				settings.writeNumber(this.label, curPicked - 1);
+			}
+		}
+
+		release() {
+			settings.writeNumber(this.label, this.capacity);
+			if (this.sprite) {
+				this.sprite.setFlag(SpriteFlag.Invisible, false);
+			}
+		}
+
+		loadAsScene(kind: number): Sprite {
+			this.sprite = sprites.create(this.image, kind);
+			return this.sprite;
+		}
+
+		unloadAsScene() {
+			this.sprite = null;
+		}
+	}
+
+	export class InventoryDisplayer {
+
+		type ConfigType = {
+			beginX: number, endX: number,
+			beginY: number,
+			splitX: number, splitY: number,
+			indicateX: number, indicateY: number, indicateR: number
+		};
+	
+		items: BackpackObject[];
+		infoGen: (BackpackObject) => string;
+		protected config: ConfigType;
+		protected currFocusItem: number;
+
+		// Static shall be placed in front.
+		protected dynamicInfoSprite: Sprite | null;
+		protected staticInfoSprite: Sprite | null;
+
+		constructor(items: BackpackObject[], infoGen: (BackpackObject) => string) {
+			this.items = items;
+			this.infoGen = infoGen;
+			this.currFocusItem = 0;
+			
+			const defaultConfig = {
+				beginX: 3,
+				endX: 7,
+				beginY: 3,
+				splitX: 2,
+				splitY: 2,
+				indicateX: -1,
+				indicateY: 0,
+				indicateR: 0
+			};
+			this.config = defaultConfig;
+			this.dynamicInfoSprite = null;
+			this.staticInfoSprite = null;
+			this.configure(defaultConfig);
+		}
+
+		configure(config: ConfigType) {
+			this.config = config;
+			this.config.stepX = Math.floor((config.endX - config.beginX) / config.splitX);
+		}
+
+		showInventory() {
+
+			const config = this.config;
+		
+			game.pushScene();
+			scene.setBackgroundColor(ColorPalette.DarkBrown);
+
+			let currentX = config.beginX, currentY = config.beginY;
+			const emptyImage = emptyTile;
+			const indicateImage = moveIndicator(config.indicateR);
+			
+			for (let i = 0; i < this.items.length; i++) {
+				const item = this.items[i];
+				tiles.setTileAt(tiles.getTileLocation(currentX, currentY), item.image);
+				if (currentX + config.splitX > config.endX) {
+					currentX = config.beginX;
+					currentY += config.splitY;
+				} else {
+					currentX += config.splitX;
+				}
+			}
+
+			/* TODO: Word sprite!!! */
+
+			// Initialize static components
+			
+			this.changeFocus(this.currFocusItem);
+		}
+
+		protected calculateLocation(itemId: number) {
+			const config = this.config;
+			return tiles.getTileLocation(config.beginX + config.splitX * (itemId % config.stepX), config.beginY + config.splitY * Math.floor(itemId / config.stepX));
+		}
+
+		changeFocus(itemId: number) {
+			tiles.setTileAt(this.calculateLocation(this.currFocusItem), emptyTile);
+			tiles.setTileAt(this.calculateLocation(itemId), indicateImage);
+			this.currFocusItem = itemId;
+
+			// Show focus information
+			if (this.dynamicInfoSprite) {
+				this.dynamicInfoSprite.sayText(this.infoGen(this.items[itemId]));
+			}
+		}
+
+		quitInventory() {
+			game.popScene();
+			if (this.dynamicInfoSprite) {
+				sprites.destroy(this.dynamicInfoSprite);
+				this.dynamicInfoSprite = null;
+			}
+			if (this.staticInfoSprite) {
+				sprites.destroy(this.staticInfoSprite);
+				this.staticInfoSprite = null;
+			}
+		}
+	}
+}
+
 enum IntroLocation {
   Inside, Outside, Unset
 }
 
+// This is rarely used right away, only in the 1970.
 const globalStatus = {
-  introLoc: IntroLocation.Unset
+  introLoc: IntroLocation.Unset	/* TODO: have minimum test about its effects */
 };
 
 // This house can be reused for both 1990-home scene and 2010,
@@ -1625,15 +1794,23 @@ function showPages(pageName: string) {
 
 	  		/* TODO: Sound effect of knocking door */
 
+			const backpackDisplay = () => {
+					
+			};
+
+			const readyPicking = () => {
+				showIntroduction(1 << 5, "靠近可记忆的物品，按 [A] 收集。");
+				showIntroduction(1 << 6, "按 [B] 打开回忆背包，查看已收集的物品。");
+				
+			};
+
 	  		introSprite.sayText("请进。");
 	  		Equivalent.setTimeout(() => {
 	  			introSpeaker.dialog = dialogs.inviting[roles.Introducer];
 	  			const playerSpeaking = new Dialog.DialogSprite(playerSprite, [introSprite], dialogs.inviting[roles.Player], 3 * tileW, 10 * tileW);
 	  			playerSpeaking.onDialogFinish = () => {
 	  				playerSpeaking.onDialogFinish = () => {};
-					showIntroduction(1 << 5, "靠近可记忆的物品，按 [A] 收集。");
-					showIntroduction(1 << 6, "按 [B] 打开回忆背包，查看已收集的物品。");
-						
+					readyPicking();	
 	  			}
 	  		}, 1000);
 	  		

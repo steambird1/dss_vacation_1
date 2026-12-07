@@ -1,7 +1,19 @@
 enum ColorPalette {
     Black = 15,
+    Blonde = 14,
+    Brown = 13,
+    DarkPurple = 12,
+    LightPurple = 11,
+    Purple = 10,
+    LightBlue = 9,
     Blue = 8,
-    Red = 2
+    Green = 7,
+    Cyan = 6,
+    Yellow = 5,
+    Orange = 4,
+    Pink = 3,
+    Red = 2,
+    White = 1
 }
 
 class EventLoader {
