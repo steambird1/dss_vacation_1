@@ -17,6 +17,8 @@ namespace Dialoger {
         intervalTotal: number[];
         color: number[];                // Optional
         bgColor: number[];              // Optional
+        defaultColor: number;
+        defaultBgColor: number;
 
         currentId: number;
 
@@ -25,6 +27,9 @@ namespace Dialoger {
             this.interval = interval;
             this.intervalTotal = intervalTotal;
             this.color = color;
+            this.bgColor = [];
+            this.defaultColor = ColorPalette.White;
+            this.defaultBgColor = ColorPalette.Black;
             this.currentId = 0;
         }
 
@@ -42,8 +47,8 @@ namespace Dialoger {
                 this.content[this.currentId],
                 this.interval[this.currentId],
                 undefined,
-                fetchFrom(this.color, this.currentId, ColorPalette.Black),
-                fetchFrom(this.bgColor, this.currentId, ColorPalette.White));
+                fetchFrom(this.color, this.currentId, this.defaultColor),
+                fetchFrom(this.bgColor, this.currentId, this.defaultBgColor));
             this.currentId++;
             return false;
         }
@@ -67,6 +72,15 @@ namespace Dialoger {
 
         get length() {
           return this.content.length;
+        }
+    }
+
+    export class ExtendedDialogText extends DialogText {
+        constructor(content: string[], interval: number[], intervalTotal: number[], color: number[], bgColor: number[], defaultColor: number, defaultBgColor: number) {
+            super(content, interval, intervalTotal, color);
+            this.bgColor = bgColor;
+            this.defaultColor = defaultColor;
+            this.defaultBgColor = defaultBgColor;
         }
     }
 

@@ -1718,7 +1718,18 @@ function showPages(pageName: string) {
             };
 
             const dialogs = {
-
+                moreTrad: new Dialoger.ExtendedDialogText(
+                    ["你似乎更偏向传统的过节方式。", "的确，聚在一起，一起享受节日的美好，", "是值得高兴的事情。", "但在这个时代，或许在独处中...", "也有良辰美景。"],
+                    [2400, 2200, 1800, 3200, 2600],
+                    [2400, 2200, 1800, 3200, 2600],
+                    [],
+                    [],
+                    ColorPalette.White,
+                    ColorPalette.Black
+                ),
+                moreModern: new Dialoger.ExtendedDialogText(
+                    
+                )
             };
 
             const speakerSprite = sprites.create(img`.`, SpriteKind.Indicator);
