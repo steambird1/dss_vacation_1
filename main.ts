@@ -15,7 +15,8 @@ Current status:
 Scene 1950:			Written				Tested
 Scene 1970:			Written				Partially Tested
 Scene 1990:			Written				--
-Scene 2010:			--					--
+Scene 2010:			Written				--
+
 
 Also Major TODO: Music
 Bugfix TODO:
@@ -381,203 +382,18 @@ class Portal {
 	}
 }
 
-namespace Backpack {
-
-	// A backpack object should be constructed as a global constant
-	// and be used, instead of being created dynamically.
-	export class BackpackObject {
-		image: Image;
-		location: {
-			x: number, y: number
-		};
-		ident: string;
-		name: string;
-		desc: string;
-		capacity: number;
-		sprite: Sprite | null;		// Must use union type since sprite might not be initialized
-		private label: string;
-
-		constructor(image: Image, location: {x: number, y: number}, ident: string, name: string, desc: string, capacity: number) {
-			this.image = image;
-			this.location = location;
-			this.ident = ident;
-			this.name = name;
-			this.desc = desc;		
-			this.capacity = capacity;
-			this.label = `${this.ident}_remained`;
-			this.sprite = null;	
-			if (settings.readNumber(this.label) === undefined) {
-				settings.writeNumber(this.label, this.capacity);
-			}
-		}
-
-		// Return -1 for any invalid value. For picked use this.capcity - this.remain
-		get remain(): number {
-			const result = settings.readNumber(this.label);
-			if (result === undefined || result < 0) return -1;
-			else return result;
-		}
-
-		pick() {
-			const curPicked = this.remain;
-			if (curPicked > 0) {
-				if (curPicked === 1) {
-					this.sprite.setFlag(SpriteFlag.Invisible, true);
-				}
-				settings.writeNumber(this.label, curPicked - 1);
-			}
-		}
-
-		release() {
-			settings.writeNumber(this.label, this.capacity);
-			if (this.sprite) {
-				this.sprite.setFlag(SpriteFlag.Invisible, false);
-			}
-		}
-
-		loadAsScene(kind: number): Sprite {
-			this.sprite = sprites.create(this.image, kind);
-			return this.sprite;
-		}
-
-		unloadAsScene() {
-			this.sprite = null;
-		}
-    }
-    
-    type ConfigType = {
-        beginX: number, endX: number,
-        beginY: number,
-        splitX: number, splitY: number,
-        indicateX: number, indicateY: number, indicateR: number,
-        stepX: number | undefined
-    };
-
-	export class InventoryDisplayer {
-	
-		items: BackpackObject[];
-        infoGen: (src: BackpackObject) => string;
-        staticText: string;
-		protected config: ConfigType;
-		protected currFocusItem: number;
-
-		// Static shall be placed in front.
-		protected dynamicInfoSprite: Sprite | null;
-		protected staticInfoSprite: Sprite | null;
-
-		constructor(items: BackpackObject[], staticText: string, infoGen: (src: BackpackObject) => string) {
-			this.items = items;
-            this.infoGen = infoGen;
-            this.staticText = staticText;
-			this.currFocusItem = 0;
-			
-			const defaultConfig: ConfigType = {
-				beginX: 3,
-				endX: 7,
-				beginY: 3,
-				splitX: 2,
-				splitY: 2,
-				indicateX: -1,
-				indicateY: 0,
-                indicateR: 0,
-                stepX: undefined
-			};
-			this.config = defaultConfig;
-			this.dynamicInfoSprite = null;
-			this.staticInfoSprite = null;
-			this.configure(defaultConfig);
-		}
-
-		configure(config: ConfigType) {
-			this.config = config;
-			this.config.stepX = Math.floor((config.endX - config.beginX) / config.splitX);
-		}
-
-		showInventory(registerButtons: number = 1) {
-
-			const config = this.config;
-		
-			game.pushScene();
-			scene.setBackgroundColor(ColorPalette.Blonde);
-
-			let currentX = config.beginX, currentY = config.beginY;
-			
-			for (let i = 0; i < this.items.length; i++) {
-				const item = this.items[i];
-				tiles.setTileAt(tiles.getTileLocation(currentX, currentY), item.image);
-				if (currentX + config.splitX > config.endX) {
-					currentX = config.beginX;
-					currentY += config.splitY;
-				} else {
-					currentX += config.splitX;
-				}
-			}
-			// Initialize static components
-            if (!this.dynamicInfoSprite) {
-                this.dynamicInfoSprite = sprites.create(img`.`, SpriteKind.Indicator);
-            }
-            if (!this.staticInfoSprite) {
-                this.staticInfoSprite = sprites.create(img`.`, SpriteKind.Indicator);
-            }
-            this.staticInfoSprite.sayText(this.staticText);
-            this.dynamicInfoSprite.sayText("");
-            this.changeFocus(this.currFocusItem);
-            
-            // Register buttons for moving
-            if (registerButtons !== 0) {
-                buttonEvents.pressHandler[ButtonManager.ButtonIds.up].push(new EventLoader(() => {
-                    this.changeFocus(this.currFocusItem - this.config.stepX);
-                }));
-                buttonEvents.pressHandler[ButtonManager.ButtonIds.down].push(new EventLoader(() => {
-                    this.changeFocus(this.currFocusItem + this.config.stepX);
-                }));
-                buttonEvents.pressHandler[ButtonManager.ButtonIds.left].push(new EventLoader(() => {
-                    this.changeFocus(this.currFocusItem - 1);
-                }));
-                buttonEvents.pressHandler[ButtonManager.ButtonIds.right].push(new EventLoader(() => {
-                    this.changeFocus(this.currFocusItem + 1);
-                }));
-            }
-		}
-
-		protected calculateLocation(itemId: number) {
-			const config = this.config;
-			return tiles.getTileLocation(config.beginX + config.splitX * (itemId % config.stepX), config.beginY + config.splitY * Math.floor(itemId / config.stepX));
-		}
-
-        changeFocus(itemId: number) {
-            if (itemId < 0 || itemId >= this.items.length) {
-                return;
-            }
-            const indicateImage = moveIndicator(this.config.indicateR);
-			tiles.setTileAt(this.calculateLocation(this.currFocusItem), emptyTile);
-			tiles.setTileAt(this.calculateLocation(itemId), indicateImage);
-			this.currFocusItem = itemId;
-
-			// Show focus information
-			if (this.dynamicInfoSprite) {
-				this.dynamicInfoSprite.sayText(this.infoGen(this.items[itemId]));
-			}
-		}
-
-        quitInventory() {
-            // This might not be necessary since scene will be pushed/popped.
-			if (this.dynamicInfoSprite) {
-				sprites.destroy(this.dynamicInfoSprite);
-				this.dynamicInfoSprite = null;
-			}
-			if (this.staticInfoSprite) {
-				sprites.destroy(this.staticInfoSprite);
-				this.staticInfoSprite = null;
-            }
-            game.popScene();
-		}
-	}
-}
-
 const dunyarzad: Backpack.BackpackObject[] = [
-    new Backpack.BackpackObject(Customized.oldPhoto, {  })
+    new Backpack.BackpackObject(Customized.oldPhoto, { x: 60, y: 98 }, "altfoto", "老照片", "一张老照片，似乎来自那个每个人都参加国庆游行、看烟花的时代。", 5),
+    new Backpack.BackpackObject(Customized.draft, { x: 70, y: 98 }, "draft", "稿纸", "一叠泛黄的稿纸，上面似乎写着几十年前自创的剧本。纸上留下了寒冷与温暖交织的印记。", 5),
+    new Backpack.BackpackObject(Customized.television, { x: 120, y: 72 }, "fernsehen", "电视机", "一台旧电视机，屏幕上似乎已经留下了永久的印记。但看的人似乎越来越少。", 5),
+    new Backpack.BackpackObject(Customized.handy, { x: 130, y: 72 }, "handy", "手机", "一台手机，似乎用得不少，而且还能开机。", 5)
 ];
+
+const inventory = new Backpack.InventoryDisplayer(dunyarzad, (obj) => {
+	return `${obj.name} (已获取 ${obj.capacity - obj.remain} / ${obj.capcity})`;	
+}, (obj) => {
+	return obj.desc;
+});
 
 enum IntroLocation {
   Inside, Outside, Unset
@@ -1739,6 +1555,13 @@ function showPages(pageName: string) {
                 Introducer: 0,
                 Player: 1
             };
+            const paintings = {
+            	portal: {
+            		x: 6 * tileW,
+            		y: 4.5 * tileH,
+            		exitInt: 3000
+            	}	
+            };
             const dialogs = {
                 inviting: Dialoger.splitMultipart([
                     {
@@ -1833,14 +1656,38 @@ function showPages(pageName: string) {
 
             /* TODO: Sound effect of knocking door */
 
+			const finishTeleport = () => {
+				
+			};
+
             const backpackDisplay = () => {
-					
+				inventory.showInventory();
             };
 
             const readyPicking = () => {
                 showIntroduction(1 << 5, "靠近可记忆的物品，按 [A] 收集。", "");
                 showIntroduction(1 << 6, "按 [B] 打开回忆背包，查看已收集的物品。", "");
-				
+				const portal = new Portal(paintings.portal.x, paintings.portal.y);
+				let lastClick: number = -1;
+
+				buttonEvents.buttonB.push(new EventLoader(() => {
+					if (game.runtime() >= lastClick + (paintings.portal.exitInt / 2) &&
+						game.runtime() <= lastClick + paintings.portal.exitInt) {
+						finishTeleport();
+					}
+				}));
+				buttonEvents.buttonA.push(portal.load(() => {
+					lastClick = game.runtime();
+					portal.sprite.sayText("启动传送后，无法再改变物品。", 1500, undefined, ColorPalette.Red);
+					Equivalent.setTimeout(() => {
+						portal.sprite.sayText("按 [B] 启动传送。", 1500, undefined, ColorPalette.Blue);
+					}, 1500);
+				}));
+				buttonEvents.buttonA.push(new EventLoader(() => {
+					if (!portal.sprite.overlapsWith(playerSprite)) {
+						backpackDisplay();
+					}
+				}));
             };
 
             introSprite.sayText("请进。");

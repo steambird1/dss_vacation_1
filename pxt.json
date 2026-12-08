@@ -23,6 +23,7 @@
         "motionInstances.ts",
         "spriteActions.ts",
         "firework.ts",
+        "inventory.ts",
         "customized.ts",
         "complexCustomized.ts"
     ],
