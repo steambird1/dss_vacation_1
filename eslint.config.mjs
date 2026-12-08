@@ -324,6 +324,115 @@ const stsPlugin = {
       },
     },
 
+    // 对象字面量属性直接用 undefined / null 初始化：
+    // pxt 编译器关闭了 strictNullChecks，undefined / null 会被推断为 any，
+    // 用 pxt 自带的 ext-typescript 分支实测报 TS7018
+    // 「Object literal's property 'b' implicitly has an 'any' type」。
+    // 有 contextual type 的位置（带类型标注的变量/字段、有返回类型标注的 return 等）不会报，
+    // 因此本规则只检查“无法从语法上确定 contextual type”的对象字面量；调用实参、
+    // 数组元素、赋值右值等位置保持放行，避免误报（TypeScript 在这些位置也不会报 TS7018）。
+    "no-implicit-any-object-property": {
+      meta: {
+        type: "problem",
+        docs: {
+          description:
+            "禁止对象字面量属性直接用 undefined / null 初始化（pxt 报 TS7018 隐式 any）",
+        },
+        schema: [],
+        messages: {
+          implicitAny:
+            "对象字面量属性 '{{name}}' 的值为 {{value}}：pxt 13.x 实测报 TS7018" +
+            "（Object literal's property '{{name}}' implicitly has an 'any' type），" +
+            "STS 不允许 any；请省略该属性，或给外层对象/变量标注明确的属性类型",
+        },
+      },
+      create(context) {
+        const sourceCode = context.sourceCode || context.getSourceCode();
+        const isUndefined = (n) => n && n.type === "Identifier" && n.name === "undefined";
+        const isNull = (n) => n && n.type === "Literal" && n.value === null;
+
+        function valueKind(n) {
+          if (isUndefined(n)) return "undefined";
+          if (isNull(n)) return "null";
+          return null;
+        }
+
+        /** 对象字面量是否处在能提供 contextual type 的位置（有类型标注的变量/字段/返回值等） */
+        function hasContextualType(objectExpr) {
+          /** @type {any} */
+          let node = objectExpr;
+          while (node && node.parent) {
+            const p = node.parent;
+            // const obj: SomeType = { ... }
+            if (p.type === "VariableDeclarator" && p.init === node) {
+              return !!(p.id && p.id.typeAnnotation);
+            }
+            // class C { field: SomeType = { ... } }
+            if (p.type === "PropertyDefinition" && p.value === node) {
+              return !!p.typeAnnotation;
+            }
+            // return { ... }：函数有返回类型标注时才有 contextual type
+            if (p.type === "ReturnStatement") {
+              /** @type {any} */
+              let fn = p.parent;
+              while (
+                fn &&
+                fn.type !== "FunctionDeclaration" &&
+                fn.type !== "FunctionExpression" &&
+                fn.type !== "ArrowFunctionExpression"
+              ) {
+                fn = fn.parent;
+              }
+              if (!fn) return true;
+              // 箭头函数体 `() => ({ ... })` 的期望返回类型无法从语法上判断 → 保守放行
+              if (fn.type === "ArrowFunctionExpression" && fn.body === p) return true;
+              return !!fn.returnType;
+            }
+            // 嵌套对象：{ outer: { b: undefined } } → 继续向外看外层对象
+            if (
+              p.type === "Property" &&
+              p.value === node &&
+              p.parent &&
+              p.parent.type === "ObjectExpression"
+            ) {
+              node = p.parent;
+              continue;
+            }
+            // 其余位置（实参、数组元素、赋值右值、箭头函数体……）无法从语法上确定，
+            // 可能已有 contextual type，为避免误报一律放行。
+            return true;
+          }
+          return false;
+        }
+
+        return {
+          Property(node) {
+            if (!node.parent || node.parent.type !== "ObjectExpression") return; // 排除对象解构
+            const kind = valueKind(node.value);
+            if (!kind) return;
+            // 用户自己声明了同名 undefined（遮蔽全局）时不按内建 undefined 处理
+            if (isUndefined(node.value)) {
+              const v = findVariable(sourceCode, node.value, "undefined");
+              if (v && Array.isArray(v.defs) && v.defs.length > 0) return;
+            }
+            if (hasContextualType(node.parent)) return;
+            const key = node.key;
+            const name =
+              !node.computed && key && key.type === "Identifier"
+                ? key.name
+                : !node.computed && key && key.type === "Literal"
+                  ? String(key.value)
+                  : "?";
+            context.report({
+              node: node.value,
+              messageId: "implicitAny",
+              data: { name, value: kind },
+            });
+          },
+        };
+      },
+    },
+
     /* ---- 被移除的动态特性 ---------------------------------------- */
 
     // 函数重载：出现“无函数体的签名声明”后又有同名声明/实现
@@ -1377,6 +1486,8 @@ export default [
       "sts/no-typeof": "warn",
       // 编译器实测不支持 → error（restrictions.md 待补 void 一节）
       "sts/no-void-expression": "error",
+      // 对象字面量属性写成 undefined / null → 编译器推断为 any（TS7018）→ error
+      "sts/no-implicit-any-object-property": "error",
 
       // 动态特性
       "sts/no-function-overload": "error",
