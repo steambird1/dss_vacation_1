@@ -1,5 +1,7 @@
 namespace Backpack {
 
+	let buttons: ButtonManager.Manager | undefined = undefined;
+
 	// A backpack object should be constructed as a global constant
 	// and be used, instead of being created dynamically.
 	export class BackpackObject {
@@ -35,13 +37,17 @@ namespace Backpack {
 			else return result;
 		}
 
+		get picked(): number {
+			return this.capacity - this.remain;
+		}
+
 		pick() {
-			const curPicked = this.remain;
-			if (curPicked > 0) {
-				if (curPicked === 1) {
+			const curRemain = this.remain;
+			if (curRemain > 0) {
+				if (curRemain === 1) {
 					this.sprite.setFlag(SpriteFlag.Invisible, true);
 				}
-				settings.writeNumber(this.label, curPicked - 1);
+				settings.writeNumber(this.label, curRemain - 1);
 			}
 		}
 
@@ -172,7 +178,10 @@ namespace Backpack {
                     this.changeFocus(this.currFocusItem + 1);
                 }));
             }
-            if (registerButtons > 1) {
+			if (registerButtons > 1) {
+				if (!buttons) {
+					Debug.panic("No button support while button is requested in inventory system");
+				}
             	buttons.buttonA.push(new EventLoader(() => {
             		this.buttonACallback();
             	}));
@@ -182,12 +191,12 @@ namespace Backpack {
 
             	const resetButtons = () => {
             		this.buttonACallback = showDetail;
-            		this.buttonBCallback = this.quitInventory;
+					this.buttonBCallback = () => { this.quitInventory(); };
             	};
 
             	const showDetail = () => {
             		this.staticInfoSprite.sayText(this.config.detailText);
-            		this.detailInfoSprite.sayText(this.detailGen(this.currFocusItem));
+            		this.dynamicInfoSprite.sayText(this.detailGen(this.items[this.currFocusItem]));
             		this.buttonACallback = () => {
             			resetDisplay();
             			resetButtons();
@@ -239,5 +248,9 @@ namespace Backpack {
 		get currItem() {
 			return this.currFocusItem;
 		}
+	}
+
+	export function init(initButtons: ButtonManager.Manager) {
+		buttons = initButtons;
 	}
 }

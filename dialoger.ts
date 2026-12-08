@@ -15,7 +15,8 @@ namespace Dialoger {
         content: string[];
         interval: number[];
         intervalTotal: number[];
-        color: number[];
+        color: number[];                // Optional
+        bgColor: number[];              // Optional
 
         currentId: number;
 
@@ -36,7 +37,13 @@ namespace Dialoger {
                 this.reset();
                 return true;
             }
-            sprite.sayText(this.content[this.currentId], this.interval[this.currentId], undefined, this.color[this.currentId]);
+            
+            sprite.sayText(
+                this.content[this.currentId],
+                this.interval[this.currentId],
+                undefined,
+                fetchFrom(this.color, this.currentId, ColorPalette.Black),
+                fetchFrom(this.bgColor, this.currentId, ColorPalette.White));
             this.currentId++;
             return false;
         }

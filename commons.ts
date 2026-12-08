@@ -81,6 +81,10 @@ function sgn(x: number) {
     return 0;
 }
 
+function fetchFrom<T>(arr: T[], id: number, norm: T) : T {
+    return id < arr.length ? arr[id] : norm;
+};
+
 /**
  * This equivalent provides substitution of setTimeout / setInterval.
  *

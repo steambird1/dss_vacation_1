@@ -238,6 +238,7 @@ Equivalent.pushScene();
 CombinedMotions.load(buttonEvents);
 Dialoger.load();
 SpriteActions.init();
+Backpack.init(buttonEvents);
 
 // Globals begin
 
@@ -383,14 +384,14 @@ class Portal {
 }
 
 const dunyarzad: Backpack.BackpackObject[] = [
-    new Backpack.BackpackObject(Customized.oldPhoto, { x: 60, y: 98 }, "altfoto", "老照片", "一张老照片，似乎来自那个每个人都参加国庆游行、看烟花的时代。", 5),
-    new Backpack.BackpackObject(Customized.draft, { x: 70, y: 98 }, "draft", "稿纸", "一叠泛黄的稿纸，上面似乎写着几十年前自创的剧本。纸上留下了寒冷与温暖交织的印记。", 5),
-    new Backpack.BackpackObject(Customized.television, { x: 120, y: 72 }, "fernsehen", "电视机", "一台旧电视机，屏幕上似乎已经留下了永久的印记。但看的人似乎越来越少。", 5),
-    new Backpack.BackpackObject(Customized.handy, { x: 130, y: 72 }, "handy", "手机", "一台手机，似乎用得不少，而且还能开机。", 5)
+    new Backpack.BackpackObject(Customized.oldPhoto.result, { x: 60, y: 98 }, "altfoto", "老照片", "一张老照片，似乎来自那个每个人都参加国庆游行、看烟花的时代。", 5),
+    new Backpack.BackpackObject(Customized.draft.result, { x: 70, y: 98 }, "draft", "稿纸", "一叠泛黄的稿纸，上面似乎写着几十年前自创的剧本。纸上留下了寒冷与温暖交织的印记。", 5),
+    new Backpack.BackpackObject(Customized.television.result, { x: 120, y: 72 }, "fernsehen", "电视机", "一台旧电视机，屏幕上似乎已经留下了永久的印记。但看的人似乎越来越少。", 5),
+    new Backpack.BackpackObject(Customized.handy.result, { x: 130, y: 72 }, "handy", "手机", "一台手机，似乎用得不少，而且还能开机。", 5)
 ];
 
 const inventory = new Backpack.InventoryDisplayer(dunyarzad, (obj) => {
-	return `${obj.name} (已获取 ${obj.capacity - obj.remain} / ${obj.capcity})`;	
+	return `${obj.name} (已获取 ${obj.capacity - obj.remain} / ${obj.capacity})`;	
 }, (obj) => {
 	return obj.desc;
 });
@@ -582,7 +583,7 @@ function showPages(pageName: string) {
                     ["在那个时候...", "我们参加这样的盛大游行。", "很多学校都会参加。", "学校们会有自己的特色方阵。"],
                     [1500, 3000, 3000, 4000],
                     [1500, 1000, 1000, 9000],
-                    [ColorPalette.Black, ColorPalette.Black, ColorPalette.Black, ColorPalette.Black]
+                    []
                 ),
                 // Special dialog for 1950 scene...
                 // TODO: also consider a dialog for "after-that" (telling that there is a traffic control)
@@ -592,7 +593,7 @@ function showPages(pageName: string) {
                     ["这时候，会有烟花表演。", "许多人都会来看。", "尽管当时还是单休，", "大家都会这样享受这个假期。"],
                     [1500, 1500, 2000, 2100],
                     [2200, 2200, 2600, 2600],
-                    [ColorPalette.Black, ColorPalette.Black, ColorPalette.Black, ColorPalette.Black])
+                    [])
             };
             const status = {
               firstDialogDone: false,              // Used to unlock paschal ovum, if to be provided
@@ -868,7 +869,7 @@ function showPages(pageName: string) {
                     ["在这个年代，", "我们自己在学校里编写剧本，", "然后向村民们演出。"],
                     [1300, 2200, 2100],
                     [1900, 2900, 2600],
-                    [ColorPalette.Black, ColorPalette.Black, ColorPalette.Black]
+                    []
                     )
             };
 
@@ -940,7 +941,7 @@ function showPages(pageName: string) {
 					["车来了，快上车吧。", "我们去临近的村庄表演。"],
 					[1200, 1800],
 					[1600, 2100],
-					[ColorPalette.Black, ColorPalette.Black]
+					[]
 				)
 			};
 
@@ -1061,13 +1062,13 @@ function showPages(pageName: string) {
                     ["剧本大多数时候'结合时事'，", "比如到了过冬的季节，", "就会讲述过冬的故事。"],
                     [2200, 1800, 1800, 1800],
                     [3000, 2400, 2400, 2400],
-                    [ColorPalette.Black, ColorPalette.Black, ColorPalette.Black, ColorPalette.Black]
+                    []
                 ),
                 atmosphere: new Dialoger.DialogText(
                     ["当时一般只有在过节时，", "大家才能吃上月饼等更好吃的东西。", "所以，", "大家在过节时都觉得比平常快乐很多。"],
                     [2200, 2400, 1100, 2600],
                     [3000, 2600, 2000, 3200],
-                    [ColorPalette.Black, ColorPalette.Black, ColorPalette.Black, ColorPalette.Black]
+                    []
                 )
             };
 
@@ -1369,7 +1370,7 @@ function showPages(pageName: string) {
                     ["在这个时代，", "知识青年响应国家号召，", "前往边远地区支援建设。", "我的外婆在这个时期前往了东北。"],
                     [1400, 2000, 2000, 2400],
                     [2000, 2800, 4000, 4000],
-                    [ColorPalette.Black, ColorPalette.Black, ColorPalette.Black, ColorPalette.Black])
+                    [])
         };
           // Must be stayed somewhere
             const paintings = {
@@ -1533,7 +1534,7 @@ function showPages(pageName: string) {
 					["随着时代发展，我们更多地选择在家里看电视。", "生活也更方便和舒适，", "不用盼着节日才能吃好吃的。"],
 					[2300, 1900, 2400],
 					[3000, 2500, 4200],
-					[ColorPalette.Black, ColorPalette.Black, ColorPalette.Black]
+					[]
 				)	
 			};
 
@@ -1657,7 +1658,7 @@ function showPages(pageName: string) {
             /* TODO: Sound effect of knocking door */
 
 			const finishTeleport = () => {
-				
+                transferToPage("terminate", () => { }, 1500);
 			};
 
             const backpackDisplay = () => {
@@ -1702,12 +1703,45 @@ function showPages(pageName: string) {
 	  		
         }
             break;
+        case "terminate": {
+            normalPlayerConfig(false);
+            scene.setBackgroundColor(ColorPalette.Black);
+
+            const trad = inventory.items[0].picked + inventory.items[1].picked;
+            const modern = inventory.items[2].picked + inventory.items[3].picked;
+
+            const paintings = {
+                speakerLoc: {
+                    x: 5 * tileW,
+                    y: 5.5 * tileH
+                }
+            };
+
+            const dialogs = {
+
+            };
+
+            const speakerSprite = sprites.create(img`.`, SpriteKind.Indicator);
+            speakerSprite.setPosition(paintings.speakerLoc.x, paintings.speakerLoc.y);
+            let dialog: Dialoger.DialogText | undefined = undefined;
+
+            if (trad > modern) {
+
+            } else if (trad === modern) {
+
+            } else {
+
+            }
+
+
+        }
+            break;
         default:
             crash();
     }
 }
 
-function init () {
+function init() {
     const forcedOverride = Debug.forcedOverride;
     const setDefaultFor = (key: string) => {
         if (forcedOverride || !settings.exists(key)) {
