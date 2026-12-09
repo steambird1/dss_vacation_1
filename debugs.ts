@@ -1,6 +1,6 @@
 namespace Debug {
 
-    export const isDebug: boolean = true;
+    export const isDebug: boolean = false;
     export const skipAssertions: boolean = false;
 
     export function replaceWalls() {

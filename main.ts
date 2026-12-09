@@ -1754,7 +1754,7 @@ function showPages(pageName: string) {
             speaker.onDialogFinish = () => {
                 speaker.onDialogFinish = () => { };
                 // Terminate the game
-                game.over(true, effects.smiles);
+                game.over(undefined, Firework.backgroundEffect);
             }
 
         }

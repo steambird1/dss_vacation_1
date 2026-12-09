@@ -187,14 +187,16 @@ namespace Backpack {
             	}));
             	buttons.buttonB.push(new EventLoader(() => {
             		this.buttonBCallback();
-            	}));
+				}));
+				
+				let showDetail: () => void | undefined;
 
             	const resetButtons = () => {
             		this.buttonACallback = showDetail;
 					this.buttonBCallback = () => { this.quitInventory(); };
             	};
 
-            	const showDetail = () => {
+            	showDetail = () => {
             		this.staticInfoSprite.sayText(this.config.detailText);
             		this.dynamicInfoSprite.sayText(this.detailGen(this.items[this.currFocusItem]));
             		this.buttonACallback = () => {

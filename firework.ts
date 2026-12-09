@@ -68,4 +68,50 @@ namespace Firework {
             spark.destroy();
         }, duration + 200);
     }
+
+    export class BackgroundBurstFactory extends BurstFactory {
+        burstInterval: number; burstDuration: number;
+        centerX: number; centerY: number; nextBurst: number; burstEnd: number;
+
+        constructor(anchor: particles.ParticleAnchor, burstInterval: number = 700, burstDuration: number = 220) {
+            super(anchor);
+            this.burstInterval = burstInterval;
+            this.burstDuration = burstDuration;
+            this.centerX = anchor.x;
+            this.centerY = anchor.y;
+            this.nextBurst = 0;
+            this.burstEnd = 0;
+        }
+
+        createParticle(anchor: particles.ParticleAnchor): particles.Particle {
+            const w = anchor.width ? anchor.width : 0;
+            const h = anchor.height ? anchor.height : 0;
+            if (w < 50 || h < 50) return super.createParticle(anchor);   // 绑精灵时退化为单点爆散
+
+            const now = game.runtime();
+            if (now >= this.nextBurst) {                                  // 每 700ms 换一个随机爆心
+                const left = anchor.x - (w >> 1);
+                const top = anchor.y - (h >> 1);
+                this.centerX = left + randint(8, w - 8);
+                this.centerY = top + randint(8, h - 8);
+                this.nextBurst = now + this.burstInterval;
+                this.burstEnd = now + this.burstDuration;
+            }
+            if (now > this.burstEnd) return null;                         // 间歇期不发射，ParticleSource 会跳过
+
+            const p = super.createParticle(anchor);
+            p._x = Fx8(this.centerX);                                     // 把整组火花搬到本次爆心
+            p._y = Fx8(this.centerY);
+            return p;
+        }
+    }
+
+    export const backgroundEffect = new effects.ScreenEffect(
+        280, 220, 900,
+        function (anchor: particles.ParticleAnchor, particlesPerSecond: number): particles.ParticleSource {
+            const src = new particles.ParticleSource(anchor, particlesPerSecond, new BackgroundBurstFactory(anchor));
+            src.setAcceleration(0, 120);                                  // 与原 effect 一致的轻微重力
+            return src;
+        }
+    );
 }
