@@ -1706,6 +1706,8 @@ function showPages(pageName: string) {
         case "terminate": {
             normalPlayerConfig(false);
             scene.setBackgroundColor(ColorPalette.Black);
+            // Use the time tunnel background...
+            tiles.setCurrentTilemap(Customized.timeTunnel.tilemap);
 
             const trad = inventory.items[0].picked + inventory.items[1].picked;
             const modern = inventory.items[2].picked + inventory.items[3].picked;
@@ -1728,22 +1730,32 @@ function showPages(pageName: string) {
                     ColorPalette.Black
                 ),
                 moreModern: new Dialoger.ExtendedDialogText(
-                    
+                    ["你似乎更偏向现代的过节方式。", "的确，电视、电脑和手机...", "给了我们许多自由的快乐。", "但在这个时代，或许寻找三五好友同行，", "也许也是美好的事情。"],
+                    [2400, 2000, 2200, 3200, 2600],
+                    [2400, 2000, 2200, 3200, 2600],
+                    [],
+                    [],
+                    ColorPalette.White,
+                    ColorPalette.Black
                 )
             };
 
             const speakerSprite = sprites.create(img`.`, SpriteKind.Indicator);
             speakerSprite.setPosition(paintings.speakerLoc.x, paintings.speakerLoc.y);
-            let dialog: Dialoger.DialogText | undefined = undefined;
+            let dialog: Dialoger.DialogText | undefined;
 
             if (trad > modern) {
-
-            } else if (trad === modern) {
-
+                dialog = dialogs.moreTrad;
             } else {
-
+                dialog = dialogs.moreModern;
             }
 
+            const speaker = new Dialoger.DialogSpriteBase(speakerSprite, dialog);
+            speaker.onDialogFinish = () => {
+                speaker.onDialogFinish = () => { };
+                // Terminate the game
+                game.over(true, effects.smiles);
+            }
 
         }
             break;

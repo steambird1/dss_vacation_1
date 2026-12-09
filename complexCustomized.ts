@@ -2297,6 +2297,209 @@ export const result = new CombinedTiles([
   tile25, tile39, tile40, tile41, tile42, tile43, tile44, tile45, tile46, tile25,
 ], 10, 8);
 
-	}
+  }
+  
+  export namespace timeTunnel {
+    // tile1: used 1 time
+
+const tile1 = img`
+c c c c c c c c c c c c c c c c
+c c c c 5 c c c c c c c c c c c
+c c 1 8 8 8 8 1 8 8 8 8 8 8 8 8
+c c 8 5 8 8 8 8 8 8 8 8 8 8 8 8
+c 5 8 8 6 6 6 6 6 6 6 6 6 6 6 6
+c c 8 8 6 6 6 6 6 6 1 6 6 6 6 6
+c c 8 8 6 6 1 a a a a a a a a a
+c c 1 8 6 6 a a a a a a a a a a
+c c 8 8 6 6 a a 8 8 8 8 8 8 8 8
+c c 8 8 6 6 a a 8 5 8 8 8 8 8 8
+c c 8 8 6 1 a a 8 8 6 6 6 6 6 6
+c c 8 8 6 6 a a 8 8 6 6 6 6 6 6
+c c 8 8 6 6 a a 8 8 6 6 1 9 9 9
+c c 8 8 6 6 a a 8 8 6 6 9 1 9 9
+c c 8 8 6 6 a a 8 8 6 6 9 9 1 1
+c c 8 8 6 6 a a 8 8 6 6 9 9 1 1
+`;
+
+// tile2: used 8 times
+
+const tile2 = img`
+c c c c c c c c c c c c c c c c
+c c 1 c c c c c c 5 c c c c c c
+8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8
+8 8 8 8 5 8 8 8 8 8 8 8 1 8 8 8
+6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6
+6 6 6 6 6 6 6 1 6 6 6 6 6 5 6 6
+a a a a a a a a a a a a a a a a
+a 5 a a a a a a a a 1 a a a a a
+8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8
+8 8 8 8 8 8 1 8 8 8 8 8 8 8 5 8
+6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6
+6 6 6 3 6 6 6 6 6 6 6 1 6 6 6 6
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 8 9 9 9 1 9 9 9 9 9 9
+1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+`;
+
+// tile3: used 1 time
+
+const tile3 = img`
+c c c c c c c c c c c c c c c c
+c c c c c c c c c c c 5 c c c c
+8 8 8 8 8 8 8 8 1 8 8 8 8 1 c c
+8 8 8 8 8 8 8 8 8 8 8 8 5 8 c c
+6 6 6 6 6 6 6 6 6 6 6 6 8 8 5 c
+6 6 6 6 6 1 6 6 6 6 6 6 8 8 c c
+a a a a a a a a a 1 6 6 8 8 c c
+a a a a a a a a a a 6 6 8 1 c c
+8 8 8 8 8 8 8 8 a a 6 6 8 8 c c
+8 8 8 8 8 8 5 8 a a 6 6 8 8 c c
+6 6 6 6 6 6 8 8 a a 1 6 8 8 c c
+6 6 6 6 6 6 8 8 a a 6 6 8 8 c c
+9 9 9 1 6 6 8 8 a a 6 6 8 8 c c
+9 9 1 9 6 6 8 8 a a 6 6 8 8 c c
+1 1 9 9 6 6 8 8 a a 6 6 8 8 c c
+1 1 9 9 6 6 8 8 a a 6 6 8 8 c c
+`;
+
+// tile4: used 6 times
+
+const tile4 = img`
+c c 8 8 6 6 a a 8 8 6 6 9 9 1 1
+c c 8 8 6 6 a a 8 5 6 6 9 9 1 1
+c c 8 8 6 5 a a 8 8 6 6 9 9 1 1
+c c 8 1 6 6 a a 8 8 6 6 9 9 1 1
+c c 8 8 6 6 a a 8 8 6 1 9 9 1 1
+c c 8 8 6 6 a 1 8 8 6 6 9 9 1 1
+c 5 8 8 6 6 a a 8 8 6 6 9 1 1 1
+c c 8 8 6 6 a a 8 8 6 6 9 9 1 1
+c c 8 8 6 1 a a 8 8 6 6 9 9 1 1
+c c 8 8 6 6 a a 8 1 6 6 9 9 1 1
+c c 8 8 6 6 a a 8 8 6 6 9 8 1 1
+c c 8 5 6 6 a a 8 8 6 6 9 9 1 1
+c c 8 8 6 6 a a 8 8 6 3 9 9 1 1
+c 1 8 8 6 6 a a 8 8 6 6 9 9 1 1
+c c 8 8 6 6 a 5 8 8 6 6 9 9 1 1
+c c 8 8 6 6 a a 8 8 6 6 9 9 1 1
+`;
+
+// tile5: used 48 times
+
+const tile5 = img`
+. . . . . . . . . . . . . . . .
+. . . . . . . . . . . . . . . .
+. . . . . . . . . . . . . . . .
+. . . . . . . . . . . . . . . .
+. . . . . . . . . . . . . . . .
+. . . . . . . . . . . . . . . .
+. . . . . . . . . . . . . . . .
+. . . . . . . . . . . . . . . .
+. . . . . . . . . . . . . . . .
+. . . . . . . . . . . . . . . .
+. . . . . . . . . . . . . . . .
+. . . . . . . . . . . . . . . .
+. . . . . . . . . . . . . . . .
+. . . . . . . . . . . . . . . .
+. . . . . . . . . . . . . . . .
+. . . . . . . . . . . . . . . .
+`;
+
+// tile6: used 6 times
+
+const tile6 = img`
+1 1 9 9 6 6 8 8 a a 6 6 8 8 c c
+1 1 9 9 6 6 8 8 5 a 6 6 8 8 c c
+1 1 9 9 6 6 8 8 a a 6 6 8 8 1 c
+1 1 9 9 3 6 8 8 a a 6 6 8 8 c c
+1 1 9 9 6 6 8 8 a a 6 6 5 8 c c
+1 1 8 9 6 6 8 8 a a 6 6 8 8 c c
+1 1 9 9 6 6 1 8 a a 6 6 8 8 c c
+1 1 9 9 6 6 8 8 a a 1 6 8 8 c c
+1 1 9 9 6 6 8 8 a a 6 6 8 8 c c
+1 1 1 9 6 6 8 8 a a 6 6 8 8 5 c
+1 1 9 9 6 6 8 8 1 a 6 6 8 8 c c
+1 1 9 9 1 6 8 8 a a 6 6 8 8 c c
+1 1 9 9 6 6 8 8 a a 6 6 1 8 c c
+1 1 9 9 6 6 8 8 a a 5 6 8 8 c c
+1 1 9 9 6 6 5 8 a a 6 6 8 8 c c
+1 1 9 9 6 6 8 8 a a 6 6 8 8 c c
+`;
+
+// tile7: used 1 time
+
+const tile7 = img`
+c c 8 8 6 6 a a 8 8 6 6 9 9 1 1
+c c 8 8 6 6 a a 8 8 6 6 9 9 1 1
+c c 8 8 6 6 a a 8 8 6 6 9 1 9 9
+c c 8 8 6 6 a a 8 8 6 6 1 9 9 9
+c c 8 8 6 6 a a 8 8 6 6 6 6 6 6
+c c 8 8 6 1 a a 8 8 6 6 6 6 6 6
+c c 8 8 6 6 a a 8 5 8 8 8 8 8 8
+c c 8 8 6 6 a a 8 8 8 8 8 8 8 8
+c c 1 8 6 6 a a a a a a a a a a
+c c 8 8 6 6 1 a a a a a a a a a
+c c 8 8 6 6 6 6 6 6 1 6 6 6 6 6
+c 5 8 8 6 6 6 6 6 6 6 6 6 6 6 6
+c c 8 5 8 8 8 8 8 8 8 8 8 8 8 8
+c c 1 8 8 8 8 1 8 8 8 8 8 8 8 8
+c c c c 5 c c c c c c c c c c c
+c c c c c c c c c c c c c c c c
+`;
+
+// tile8: used 8 times
+
+const tile8 = img`
+1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+9 9 9 9 9 9 1 9 9 9 8 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+6 6 6 6 1 6 6 6 6 6 6 6 3 6 6 6
+6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6
+8 5 8 8 8 8 8 8 8 1 8 8 8 8 8 8
+8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8
+a a a a a 1 a a a a a a a a 5 a
+a a a a a a a a a a a a a a a a
+6 6 5 6 6 6 6 6 1 6 6 6 6 6 6 6
+6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6
+8 8 8 1 8 8 8 8 8 8 8 5 8 8 8 8
+8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8
+c c c c c c 5 c c c c c c 1 c c
+c c c c c c c c c c c c c c c c
+`;
+
+// tile9: used 1 time
+
+const tile9 = img`
+1 1 9 9 6 6 8 8 a a 6 6 8 8 c c
+1 1 9 9 6 6 8 8 a a 6 6 8 8 c c
+9 9 1 9 6 6 8 8 a a 6 6 8 8 c c
+9 9 9 1 6 6 8 8 a a 6 6 8 8 c c
+6 6 6 6 6 6 8 8 a a 6 6 8 8 c c
+6 6 6 6 6 6 8 8 a a 1 6 8 8 c c
+8 8 8 8 8 8 5 8 a a 6 6 8 8 c c
+8 8 8 8 8 8 8 8 a a 6 6 8 8 c c
+a a a a a a a a a a 6 6 8 1 c c
+a a a a a a a a a 1 6 6 8 8 c c
+6 6 6 6 6 1 6 6 6 6 6 6 8 8 c c
+6 6 6 6 6 6 6 6 6 6 6 6 8 8 5 c
+8 8 8 8 8 8 8 8 8 8 8 8 5 8 c c
+8 8 8 8 8 8 8 8 1 8 8 8 8 1 c c
+c c c c c c c c c c c 5 c c c c
+c c c c c c c c c c c c c c c c
+`;
+
+export const result = new CombinedTiles([
+  tile1, tile2, tile2, tile2, tile2, tile2, tile2, tile2, tile2, tile3,
+  tile4, tile5, tile5, tile5, tile5, tile5, tile5, tile5, tile5, tile6,
+  tile4, tile5, tile5, tile5, tile5, tile5, tile5, tile5, tile5, tile6,
+  tile4, tile5, tile5, tile5, tile5, tile5, tile5, tile5, tile5, tile6,
+  tile4, tile5, tile5, tile5, tile5, tile5, tile5, tile5, tile5, tile6,
+  tile4, tile5, tile5, tile5, tile5, tile5, tile5, tile5, tile5, tile6,
+  tile4, tile5, tile5, tile5, tile5, tile5, tile5, tile5, tile5, tile6,
+  tile7, tile8, tile8, tile8, tile8, tile8, tile8, tile8, tile8, tile9,
+], 10, 8);
+    export const tilemap = result.outputTilemap();
+  }
 
 }
