@@ -1467,15 +1467,23 @@ function showPages(pageName: string) {
             introSprite.setFlag(SpriteFlag.Invisible, true);
 
             const goingHome = () => {
-                const daughterMove = new SpriteActions.MovementTask(paintings.goingHomeTarget.x, paintings.goingHomeTarget.y, 5, paintings.daughterSpeed, daughter);
+                // TODO: DEBUG: ALREADY CALLED THIS, BUT NO ACTION
+                const daughterMove = new SpriteActions.WallAvoidingMovementTask(paintings.goingHomeTarget.x, paintings.goingHomeTarget.y, 5, paintings.daughterSpeed, daughter);
                 introFollower.speed = paintings.daughterSpeed - 2;
                 Equivalent.setInterval(() => {
-                    if (distance(daughter.x, daughter.y, introSprite.x, introSprite.y) > 8) {
+                    if (distance(daughter.x, daughter.y, introSprite.x, introSprite.y) > 30) {
+                        if (Debug.isDebugPickup) {
+                            daughter.startEffect(effects.coolRadial, 500);
+                        }
                         daughterMove.suppressed = true;
                         daughter.setVelocity(0, 0);
                     } else {
+                        if (Debug.isDebugPickup) {
+                            daughter.startEffect(effects.warmRadial, 500);
+                        }
                         daughterMove.suppressed = false;
                     }
+                    introFollower.follow();
                 }, 1);
                 daughterMove.onArrival = () => {
                     daughterMove.onArrival = () => { };
@@ -1489,15 +1497,15 @@ function showPages(pageName: string) {
                 introSprite.setPosition(paintings.pickupStart.x, paintings.pickupStart.y);
                 introFollower.currentFollowing = daughter;
                 introFollower.follow();
-                introFollower.onStateChange = (oldState, newState) => {
-                    if (Debug.isDebugPickup) {
-                        Debug.showDebugText(`State: ${oldState} -> ${newState}`)
-                    }
+                introFollower.onStateChange = (newState, oldState) => {
+                    // if (Debug.isDebugPickup) {
+                        // Debug.showDebugText(`State: ${oldState} -> ${newState}`)
+                    // }
                     if (newState === CombinedMotions.FollowingState.unfollowing) {
                         introFollower.onStateChange = (_v1, _v2) => { };
-                        if (Debug.isDebugPickup) {
-                            Debug.showDebugText("Picked up!");
-                        }
+                        // if (Debug.isDebugPickup) {
+                            // Debug.showDebugText("Picked up!");
+                        // }
                         goingHome();
                     }
                 };

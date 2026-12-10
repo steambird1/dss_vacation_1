@@ -6,8 +6,10 @@ namespace Debug {
         Particle
     }
 
-    export const debugMotions = false;
+    export const debugMotions: boolean = false;
     export const showFollowState: FollowStateDisplay = FollowStateDisplay.None;
+    export const announceStateChange: boolean = false;
+    export const breakEventState: boolean = false;
 }
 
 namespace CombinedMotions {
@@ -141,21 +143,22 @@ namespace CombinedMotions {
                     this.sprite.sayText(`Dist: ${dist}`, 1000, false, dist < this.minDistance ? ColorPalette.Red : ColorPalette.Blue);
                 }
                 if (dist < this.minDistance) {
-                    this.sprite.unfollow();
+                    this.unfollow();
                 } else {
-                    this.sprite.follow(this.currentFollowing, this.speed, this.turnRate);
+                    this.follow();
                 }
             }, false);
             followerEvents.push(this.myEvent);
         }
 
         follow() {
-            if (Debug.showFollowState === Debug.FollowStateDisplay.Particle) this.sprite.startEffect(effects.warmRadial, 1000);
+            
+            this.sprite.follow(this.currentFollowing, this.speed, this.turnRate);
             this.myEvent.enabled = true;
         }
 
         unfollow() {
-            if (Debug.showFollowState === Debug.FollowStateDisplay.Particle) this.sprite.startEffect(effects.coolRadial, 1000);
+            
             this.sprite.unfollow();
             this.myEvent.enabled = false;
         }
@@ -177,19 +180,27 @@ namespace CombinedMotions {
 			this.onStateChange = (_var1, _var2) => {};
 		}
 
-		setState(state: FollowingState) {
-			if (this.currentState !== state) {
+        setState(state: FollowingState) {
+            
+            if (this.currentState !== state) {
+                if (Debug.announceStateChange) {
+                    Debug.showDebugText(`State changed to ${state}`);
+                }
 				this.onStateChange(state, this.currentState);
 				this.currentState = state;
 			}
 		}
 
-		follow(): void {
+        follow(): void {
+            if (Debug.breakEventState) Debug.showDebugText("<Following>");
+            else if (Debug.showFollowState === Debug.FollowStateDisplay.Particle) this.sprite.startEffect(effects.warmRadial, 1000);
 			this.setState(FollowingState.following);
 			super.follow();
 		}
 
-		unfollow(): void {
+        unfollow(): void {
+            if (Debug.breakEventState) Debug.showDebugText("<Unfollowing>");
+            else if (Debug.showFollowState === Debug.FollowStateDisplay.Particle) this.sprite.startEffect(effects.coolRadial, 1000);
 			this.setState(FollowingState.unfollowing);
 			super.unfollow();
 		}
