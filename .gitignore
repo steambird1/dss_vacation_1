@@ -11,4 +11,5 @@ _site
 .header.json
 .simstate.json
 tmp.ts
+tmpOut.ts
 *.bak

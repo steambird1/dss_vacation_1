@@ -1151,5 +1151,461 @@
             "sprites.castle.tileDarkGrass3",
             "sprites.castle.tileDarkGrass1"
         ]
+    },
+    "myTiles.modernHouseTile0": {
+        "data": "hwQQABAAAADd3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3Q==",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "modernHouseTile0",
+        "id": "myTiles.modernHouseTile0",
+        "namespace": "myTiles.",
+        "dataEncoding": "base64"
+    },
+    "myTiles.modernHouseTile1": {
+        "data": "hwQQABAAAADd3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3f/////d3d3d/////93d3d3/////3d3d3f/////d3d3d///d3d3d3d3///3/3d3d3f///f/d3d3d///9/w==",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "modernHouseTile1",
+        "id": "myTiles.modernHouseTile1",
+        "namespace": "myTiles.",
+        "dataEncoding": "base64"
+    },
+    "myTiles.modernHouseTile2": {
+        "data": "hwQQABAAAADd3d3d///9/93d3d3///3/3d3d3f///f/d3d3d///9/93d3d3///3/3d3d3f///f/d3d3d///9/93d3d3///3/3d3d3f///f/d3d3d///9/93d3d3///3/3d3d3f///f/d3d3d///9/93d3d3///3/3d3d3f///f/d3d3d///9/w==",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "modernHouseTile2",
+        "id": "myTiles.modernHouseTile2",
+        "namespace": "myTiles.",
+        "dataEncoding": "base64"
+    },
+    "myTiles.modernHouseTile3": {
+        "data": "hwQQABAAAADd3d3d///9/93d3d3///3/3d3d3f///f/d3d3d///d3d3d3d3/////3d3d3f/////d3d3d/////93d3d3/////3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3Q==",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "modernHouseTile3",
+        "id": "myTiles.modernHouseTile3",
+        "namespace": "myTiles.",
+        "dataEncoding": "base64"
+    },
+    "myTiles.modernHouseTile4": {
+        "data": "hwQQABAAAADd3d3d3d3d3d3d3d3d3d3d3d3d3VRVVVXd3d3dVFVVVd3d3d1UVVVV3d3d3VRVVVXd3d3dVFVVVd3d3d1UVVVV3d3d3VRVVVXd3d3dVFVVVd3d3d1UVVVV3d3d3VRVVVXd3d3dVFVVVd3d3d1UVVVV3d3d3d3d3d3d3d3d3d3d3Q==",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "modernHouseTile4",
+        "id": "myTiles.modernHouseTile4",
+        "namespace": "myTiles.",
+        "dataEncoding": "base64"
+    },
+    "myTiles.modernHouseTile5": {
+        "data": "hwQQABAAAADu7u7u7u7u7t7d3d3d3d3t3kRERERERO3eRERERERE7d5ERERVRETt3kRVRVVERO3eVFVVVURE7d5VVVVVRETt3lVVVVVERO3eVVVVVURE7d5UVVVVRETt3kRVRVVERO3eRERERERE7d5ERERERETt3t3d3d3d3e3u7u7u7u7u7g==",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "modernHouseTile5",
+        "id": "myTiles.modernHouseTile5",
+        "namespace": "myTiles.",
+        "dataEncoding": "base64"
+    },
+    "myTiles.modernHouseTile6": {
+        "data": "hwQQABAAAADd3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d///////////////////////////////////////////d3d3d3d3d3f///////////////////////////////w==",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "modernHouseTile6",
+        "id": "myTiles.modernHouseTile6",
+        "namespace": "myTiles.",
+        "dataEncoding": "base64"
+    },
+    "myTiles.modernHouseTile7": {
+        "data": "hwQQABAAAAAREREREREREZGZmZmZmZmZkZmZmZmZmZmRmZmZmZmZmZGZmZmZmZmZkZmZmZmZmZmRmZkREZmZmZGZmRERmZmZkZmZERGZmZmRmZkREZmZmZGZmRERmZmZkZmZERGZmZmRmZkREZmZmZGZmRERmZmZkZmZERGZmZmRmZkREZmZmQ==",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "modernHouseTile7",
+        "id": "myTiles.modernHouseTile7",
+        "namespace": "myTiles.",
+        "dataEncoding": "base64"
+    },
+    "myTiles.modernHouseTile8": {
+        "data": "hwQQABAAAACRmZmZmZmZmZGZmZmZmZmZkZmZmZmZmZmRmZmZmZmZmZGZmZmZmZmZkZmZmZmZmZmRmZmZmZkRkZGZmZmZmRGRkZmZmZmZEZGRmZmZmZkRkZGZmZmZmRGRkZmZmZmZEZGRmZmZmZkRkZGZmZmZmRGRkZmZmZmZmZmRmZmZmZmZmQ==",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "modernHouseTile8",
+        "id": "myTiles.modernHouseTile8",
+        "namespace": "myTiles.",
+        "dataEncoding": "base64"
+    },
+    "myTiles.modernHouseTile9": {
+        "data": "hwQQABAAAACRmZmZmZmZmZGZmZmZmZmZkZmZmZmZmZmRmZmZmZmZmZGZERGZmZmZkZkREZmZmZmRmRERmZmZmZGZERGZmZmZkZkREZmZmZmRmRERmZmZmZGZmZmZmZmZkZmZmZmZmZmRmZmZmZmZmZGZmZmZmZmZkZmZmZmZmZmRmZmZmZmZmQ==",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "modernHouseTile9",
+        "id": "myTiles.modernHouseTile9",
+        "namespace": "myTiles.",
+        "dataEncoding": "base64"
+    },
+    "myTiles.modernHouseTile10": {
+        "data": "hwQQABAAAAD////////////////////////////////d3d3d3d3d3f//////////////////////////////////////////3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3Q==",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "modernHouseTile10",
+        "id": "myTiles.modernHouseTile10",
+        "namespace": "myTiles.",
+        "dataEncoding": "base64"
+    },
+    "myTiles.modernHouseTile11": {
+        "data": "hwQQABAAAAAREREREREREdHd3d3d3d3d0ZmZmZmZmRnRmZmZmZmZGdGZmZmZmZkZ0ZmZmZmZmRnRmZkREZmZGdGZmRERmZkZ0ZmZERGZmRnRmZkREZmZGdGZmRERmZkZ0ZmZERGZmRnRmZkREZmZGdGZmRERmZkZ0ZmZmZmZmRnREREREREREQ==",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "modernHouseTile11",
+        "id": "myTiles.modernHouseTile11",
+        "namespace": "myTiles.",
+        "dataEncoding": "base64"
+    },
+    "myTiles.modernHouseTile12": {
+        "data": "hwQQABAAAADRmZmZmZmZGdGZmZmZmZkZ0ZmZmZmZmRnRmZmZmZmZGdGZmZmZEZEZ0ZmZmZkRkRnRmZmZmRGRGdGZmZmZEZEZ0ZmZmZkRkRnRmZmZmRGRGdGZmZmZmZkZ0ZmZmZmZmRnRmZmZmZmZGdGZmZmZmZkZ0d3d3d3d3d0REREREREREQ==",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "modernHouseTile12",
+        "id": "myTiles.modernHouseTile12",
+        "namespace": "myTiles.",
+        "dataEncoding": "base64"
+    },
+    "myTiles.modernHouseTile13": {
+        "data": "hwQQABAAAAAREREREREREZmZmZmZmXd3mZmZmZmZd3eZmZmZmZl3d5mZmZmZmXd3mZmZmZmZd3eZmZmZmZl3d5mZmZmZmXd3mZmZmZmZd3eZmZmZmZl3d5mZmZmZmXd3mZmZmZmZd3eZmZmZmZl3d5mZmZmZmXd3mZmZmZmZd3eZmZmZmZl3dw==",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "modernHouseTile13",
+        "id": "myTiles.modernHouseTile13",
+        "namespace": "myTiles.",
+        "dataEncoding": "base64"
+    },
+    "myTiles.modernHouseTile14": {
+        "data": "hwQQABAAAACZmZmZmZl3d5mZmZmZmXd3mZmZmZmZd3eZmZmZmZl3d5mZmZmZmXd3mZmZmZmZd3eZmZmZmZl3d5mZmZmZmXd3mZmZmZmZd3eZmZmZmZl3d5mZmZmZmXd3mZmZmZmZd3eZmZmZmZl3d5mZmZmZmXd3mZmZmZmZd3eZmZmZmZl3dw==",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "modernHouseTile14",
+        "id": "myTiles.modernHouseTile14",
+        "namespace": "myTiles.",
+        "dataEncoding": "base64"
+    },
+    "myTiles.modernHouseTile15": {
+        "data": "hwQQABAAAAAREREREREREd3d3d3d3d0dmZmZmZmZmR2ZmZmZmZmZHZmZmZmZmZkdmZmZmZmZmR2ZmZmZmZmZHZmZmZmZmZkdmZmZmZmZmR2ZmZmZmZmZHZmZmZmZmZkdmZmZmZmZmR2ZmZmZmZmZHZmZmZmZmZkdmZmZmZmZmR0RERERERERHQ==",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "modernHouseTile15",
+        "id": "myTiles.modernHouseTile15",
+        "namespace": "myTiles.",
+        "dataEncoding": "base64"
+    },
+    "myTiles.modernHouseTile16": {
+        "data": "hwQQABAAAACZmZmZmZmZHZmZmZmZmZkdmZmZmZmZmR2ZmZmZmZmZHZmZmZmZmZkdmZmZmZmZmR2ZmZmZmZmZHZmZmZmZmZkdmZmZmZmZmR2ZmZmZmZmZHZmZmZmZmZkdmZmZmZmZmR2ZmZmZmZmZHZmZmZmZmZkd3d3d3d3d3R0REREREREREQ==",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "modernHouseTile16",
+        "id": "myTiles.modernHouseTile16",
+        "namespace": "myTiles.",
+        "dataEncoding": "base64"
+    },
+    "myTiles.modernHouseTile17": {
+        "data": "hwQQABAAAAAREREREREREXd3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3dw==",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "modernHouseTile17",
+        "id": "myTiles.modernHouseTile17",
+        "namespace": "myTiles.",
+        "dataEncoding": "base64"
+    },
+    "myTiles.modernHouseTile18": {
+        "data": "hwQQABAAAADd3d3d3d3u7t3d3d3d3e7u3d3d3d3d7u7d3d3d3d3u7t3d3d3d3e7u3d3d3d3d7u7d3d3d3d3u7t3d3d3d3e7u3d3d3d3d7u7d3d3d3d3u7t3d3d3d3e7u3d3d3d3d7u7d3d3d3d3u7t3d3d3d3e7u3d3d3d3d7u7d3d3d3d3u7g==",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "modernHouseTile18",
+        "id": "myTiles.modernHouseTile18",
+        "namespace": "myTiles.",
+        "dataEncoding": "base64"
+    },
+    "myTiles.modernHouseTile19": {
+        "data": "hwQQABAAAADd3d3d3d3u7t3d3d3d3e7u3d3d3d3d7u7d3d3d3d3u7t3d3d3t7u7u3d3d3e3u7u7d3d3d7e7u7t3d3d3t7u7u/////+3u7t3/////7e7u3f/////t7u7d/////+3u7t3d3f//7e7u3f/f///t7u7d/9///+3u7t3/3///7e7u3Q==",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "modernHouseTile19",
+        "id": "myTiles.modernHouseTile19",
+        "namespace": "myTiles.",
+        "dataEncoding": "base64"
+    },
+    "myTiles.modernHouseTile20": {
+        "data": "hwQQABAAAAD/3///7e7u3f/f///t7u7d/9///+3u7t3/3///7e7u3f/f///t7u7d/9///+3u7t3/3///7e7u3f/f///t7u7d/9///+3u7t3/3///7e7u3f/f///t7u7d/9///+3u7t3/3///7e7u3f/f///t7u7d/9///+3u7t3/3///7e7u3Q==",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "modernHouseTile20",
+        "id": "myTiles.modernHouseTile20",
+        "namespace": "myTiles.",
+        "dataEncoding": "base64"
+    },
+    "myTiles.modernHouseTile21": {
+        "data": "hwQQABAAAAD/3///7e7u3f/f///t7u7d/9///+3u7t3/3///7e7u3f/f///t7u7u/9///+3u7u7/3///7e7u7v/f///t7u7u/9///+3u7u7/3///7e7u7v/f///t7u7u/9///+3u7u7/3///7e7u3f/f///t7u7d/9///+3u7t3/3///7e7u3Q==",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "modernHouseTile21",
+        "id": "myTiles.modernHouseTile21",
+        "namespace": "myTiles.",
+        "dataEncoding": "base64"
+    },
+    "myTiles.modernHouseTile22": {
+        "data": "hwQQABAAAAD/3///7e7u3f/f///t7u7d/9///+3u7t3d3f//7e7u3f/////t7u7d/////+3u7t3/////7e7u3f/////t7u7d3d3d3e3u7u7d3d3d7e7u7t3d3d3t7u7u3d3d3e3u7u7d3d3d3d3u7t3d3d3d3e7u3d3d3d3d7u7d3d3d3d3u7g==",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "modernHouseTile22",
+        "id": "myTiles.modernHouseTile22",
+        "namespace": "myTiles.",
+        "dataEncoding": "base64"
+    },
+    "myTiles.modernHouseTile23": {
+        "data": "hwQQABAAAADu7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u3d3d3e7u7u7d3d3d7u7u7t3d3d3u7u7u3d3d3e7u7u7d3d3d7u7u7t3d3d3u7u7u3d3d3e7u7u7d3d3d7u7u7g==",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "modernHouseTile23",
+        "id": "myTiles.modernHouseTile23",
+        "namespace": "myTiles.",
+        "dataEncoding": "base64"
+    },
+    "myTiles.modernHouseTile24": {
+        "data": "hwQQABAAAADd3d3d7u7u7t3d3d3u7u7u3d3d3e7u7u7d3d3d7u7u7t3/3d3u7u7u3f/d3e7u7u7d/93d7u7u7t3/3d3u7u7u3d3d3e7u7u7d3d3d7u7u7t3d3d3u7u7u3d3d3e7u7u7d3d3d7u7u7t3d3d3u7u7u3d3d3e7u7u7d3d3d7u7u7g==",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "modernHouseTile24",
+        "id": "myTiles.modernHouseTile24",
+        "namespace": "myTiles.",
+        "dataEncoding": "base64"
+    },
+    "myTiles.modernHouseTile25": {
+        "data": "hwQQABAAAADd3d3d7u7u7t3d3d3u7u7u3d3d3e7u7u7d3d3d7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7d3d3d7u7u7t3d3d3u7u7u3d3d3e7u7u7d3d3d7u7u7g==",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "modernHouseTile25",
+        "id": "myTiles.modernHouseTile25",
+        "namespace": "myTiles.",
+        "dataEncoding": "base64"
+    },
+    "myTiles.modernHouseTile26": {
+        "data": "hwQQABAAAADd3d3d7u7u7t3d3d3u7u7u3d3d3e7u7u7d3d3d7u7u7t3d3d3u7u7u3d3d3e7u7u7d3d3d7u7u7t3d3d3u7u7u3f/d3e7u7u7d/93d7u7u7t3/3d3u7u7u3f/d3e7u7u7d3d3d7u7u7t3d3d3u7u7u3d3d3e7u7u7d3d3d7u7u7g==",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "modernHouseTile26",
+        "id": "myTiles.modernHouseTile26",
+        "namespace": "myTiles.",
+        "dataEncoding": "base64"
+    },
+    "myTiles.modernHouseTile27": {
+        "data": "hwQQABAAAADd3d3d7u7u7t3d3d3u7u7u3d3d3e7u7u7d3d3d7u7u7t3d3d3u7u7u3d3d3e7u7u7d3d3d7u7u7t3d3d3u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7g==",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "modernHouseTile27",
+        "id": "myTiles.modernHouseTile27",
+        "namespace": "myTiles.",
+        "dataEncoding": "base64"
+    },
+    "myTiles.modernHouseTile28": {
+        "data": "hwQQABAAAADu7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7uqqqqqqqqqqo6MzMzMzMzMzozMzMzMzMzOjMzMzMzMzM6MyIiIiIiIjozMjMzMzMzOjMyMzMzMzM6MzIzMzMzMw==",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "modernHouseTile28",
+        "id": "myTiles.modernHouseTile28",
+        "namespace": "myTiles.",
+        "dataEncoding": "base64"
+    },
+    "myTiles.modernHouseTile29": {
+        "data": "hwQQABAAAAA6MzIzMzMzMzozMjMzMzMzOjMyMzMzVVU6MzIzMzNVVTozMjMzM1VVOjMyMzMzVVU6MzIzMzNVVTozMjMzM1VVOjMyMzMzVVU6MzIzMzNVVTozMjMzM1VVOjMyMzMzVVU6MzIzMzNVVTozMjMzM1VVOjMyMzMzMzM6MzIzMzMzMw==",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "modernHouseTile29",
+        "id": "myTiles.modernHouseTile29",
+        "namespace": "myTiles.",
+        "dataEncoding": "base64"
+    },
+    "myTiles.modernHouseTile30": {
+        "data": "hwQQABAAAAA6MzIzMzMzMzozMjMzMzMzOjMyMzMzMzM6MzIzMzMzMzozMjMzMzMzOjMyMzMzMzM6MzIzMzMzMzozMjMzMzMzOjMyM+3u7u46MzIz7e7u7jozMjPt7u7uOjMyM+3u7u46MzIz7e7u7jozMjPt7u7uOjMyM+3u7u46MzIz7e7u7g==",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "modernHouseTile30",
+        "id": "myTiles.modernHouseTile30",
+        "namespace": "myTiles.",
+        "dataEncoding": "base64"
+    },
+    "myTiles.modernHouseTile31": {
+        "data": "hwQQABAAAAA6MzIz7e7u7jozMjPt7u7uOjMyM+3u7u46MzIz7e7u7joz///t7u7uOjP//+3u7u46M///7e7u7joz///t7u7uOjP//+3u7u46M///7e7u7joz///t7u7uOjP//+3u7u46M///7e7u7joz///t7u7uOjP//+3u7u46M///7e7u7g==",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "modernHouseTile31",
+        "id": "myTiles.modernHouseTile31",
+        "namespace": "myTiles.",
+        "dataEncoding": "base64"
+    },
+    "myTiles.modernHouseTile32": {
+        "data": "hwQQABAAAAA6MzIz7e7u7jozMjPt7u7uOjMyM+3u7u46MzIz7e7u7jozMjPt7u7uOjMyM+3u7u46MzIz7e7u7jozMjPt7u7uOjMyM+3u7u46MzIz7e7u7joRERHt7u7uOhEREe3u7u46ERER7e7u7joRERHt7u7uOhEREe3u7u46ERER7e7u7g==",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "modernHouseTile32",
+        "id": "myTiles.modernHouseTile32",
+        "namespace": "myTiles.",
+        "dataEncoding": "base64"
+    },
+    "myTiles.modernHouseTile33": {
+        "data": "hwQQABAAAAA6MxEz7e7u7jozETPt7u7uOjMyM+3u7u46MzIz7e7u7jozMjPt7u7uOjMyM+3u7u46MzIz7e7u7jozMjPt7u7uOjMyM+3u7u46MzIz7e7u7jozMjPt7u7uOjMyM+3u7u46MzIz7e7u7jozMjPt7u7uOjMyM+3u7u46MzIz7e7u7g==",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "modernHouseTile33",
+        "id": "myTiles.modernHouseTile33",
+        "namespace": "myTiles.",
+        "dataEncoding": "base64"
+    },
+    "myTiles.modernHouseTile34": {
+        "data": "hwQQABAAAAA6MzIzMzMzMzozMjMzMzMzOjMyMzMzMzM6MzIzMzMzMzozMjMzMzMzOjMyMzMzMzM6MzIzMzMzMzozMjMzMzMzOjMyMzMzMzM6MzIzMzMzMzozMjMzMzMzOjMyMzMzMzM6MzIzMzMzMzozMjMzMzMzOjMyMzMzMzM6MyIiIiIiIg==",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "modernHouseTile34",
+        "id": "myTiles.modernHouseTile34",
+        "namespace": "myTiles.",
+        "dataEncoding": "base64"
+    },
+    "myTiles.modernHouseTile35": {
+        "data": "hwQQABAAAAA6MzMzMzMzMzozMzMzMzMzOjMzMzMzMzOqqqqqqqqqqu7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7g==",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "modernHouseTile35",
+        "id": "myTiles.modernHouseTile35",
+        "namespace": "myTiles.",
+        "dataEncoding": "base64"
+    },
+    "myTiles.modernHouseTile36": {
+        "data": "hwQQABAAAADu7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7uqqqqqqqqqqozMzMzMzMzozMzMzMzMzOjMzMzMzMzM6MiIiIiIiIzozMzMzMzIzOjMzMzMzMjM6MzMzMzMyMzow==",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "modernHouseTile36",
+        "id": "myTiles.modernHouseTile36",
+        "namespace": "myTiles.",
+        "dataEncoding": "base64"
+    },
+    "myTiles.modernHouseTile37": {
+        "data": "hwQQABAAAAAzMzMzMyMzozMzMzMzIzOjVVUzMzMjM6NVVTMzMyMzo1VVMzMzIzOjVVUzMzMjM6NVVTMzMyMzo1VVMzMzIzOjVVUzMzMjM6NVVTMzMyMzo1VVMzMzIzOjVVUzMzMjM6NVVTMzMyMzo1VVMzMzIzOjMzMzMzMjM6MzMzMzMyMzow==",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "modernHouseTile37",
+        "id": "myTiles.modernHouseTile37",
+        "namespace": "myTiles.",
+        "dataEncoding": "base64"
+    },
+    "myTiles.modernHouseTile38": {
+        "data": "hwQQABAAAAAzMzMzMyMzozMzMzMzIzOjMzMzMzMjM6MzMzMzMyMzozMzMzMzIzOjMzMzMzMjM6MzMzMzMyMzozMzMzMzIzOjMzMzMzMjM6MzMzMzMyMzozMzMzMzIzOjMzMzMzMjM6Pu7u7uMyMzo+7u7u4zIzOj7u7u7jMjM6Pu7u7uMyMzow==",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "modernHouseTile38",
+        "id": "myTiles.modernHouseTile38",
+        "namespace": "myTiles.",
+        "dataEncoding": "base64"
+    },
+    "myTiles.modernHouseTile39": {
+        "data": "hwQQABAAAADu7u7uMyMzo+7u7u4zIzOjMzMzMzMjM6MzMzMzMyMzozMzMzMzIzOjMzMzMzMjM6MzMzMzMyMzozMzMzMzIzOjMzMzMzMjM6MzMzMzMyMzozMzMzMzIzOjMzMzMzMjM6MzMzMzMyMzozMzMzMzIzOjMzMzMzMjM6MzMzMzMyMzow==",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "modernHouseTile39",
+        "id": "myTiles.modernHouseTile39",
+        "namespace": "myTiles.",
+        "dataEncoding": "base64"
+    },
+    "myTiles.modernHouseTile40": {
+        "data": "hwQQABAAAAAzMzMzMyMzozMzMzMzIzOjMzMzMzMjM6MzMzMzMyMzozMzMzMzIzOjMzMzMzMjM6MzMzMzMyMzozMzMzMzIzOjMzMzMzMjM6MzMzMzMyMzozMzMzMzIzOjMzMzMzMjM6MzMzMzMyMzozMzMzMzIzOjMzMzMzMjM6MzMzMzMyMzow==",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "modernHouseTile40",
+        "id": "myTiles.modernHouseTile40",
+        "namespace": "myTiles.",
+        "dataEncoding": "base64"
+    },
+    "myTiles.modernHouseTile41": {
+        "data": "hwQQABAAAAAzMzMzMyMzozMzMzMzIzOjMzMzMzMjM6MzMzMzMyMzozMzMzMzIzOjMzMzMzMjM6Pu7u7uMyMzo+7u7u4zIzOj7u7u7jMjM6Pu7u7uMyMzo+7u7u4zIzOj7u7u7jMjM6MzMzMzMyMzozMzMzMzIzOjMzMzMzMjM6MzMzMzMyMzow==",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "modernHouseTile41",
+        "id": "myTiles.modernHouseTile41",
+        "namespace": "myTiles.",
+        "dataEncoding": "base64"
+    },
+    "myTiles.modernHouseTile42": {
+        "data": "hwQQABAAAAAzMzMzMyMzozMzMzMzIzOjMzMzMzMjM6MzMzMzMyMzozMzMzMzIzOjMzMzMzMjM6MzMzMzMyMzozMzMzMzIzOjMzMzMzMjM6MzMzMzMyMzozMzMzMzIzOjMzMzMzMjM6MzMzMzMyMzozMzMzMzIzOjMzMzMzMjM6MiIiIiIiIzow==",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "modernHouseTile42",
+        "id": "myTiles.modernHouseTile42",
+        "namespace": "myTiles.",
+        "dataEncoding": "base64"
+    },
+    "myTiles.modernHouseTile43": {
+        "data": "hwQQABAAAAAzMzMzMzMzozMzMzMzMzOjMzMzMzMzM6Oqqqqqqqqqqu7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7g==",
+        "mimeType": "image/x-mkcd-f4",
+        "tilemapTile": true,
+        "displayName": "modernHouseTile43",
+        "id": "myTiles.modernHouseTile43",
+        "namespace": "myTiles.",
+        "dataEncoding": "base64"
+    },
+    "modernHouse": {
+        "id": "modernHouse",
+        "mimeType": "application/mkcd-tilemap",
+        "data": "MTAwYTAwMDgwMDAxMDEwMjAzMDMwMzA0MDEwMTA1MDEwNjA3MDgwOTBhMGIwYzBkMDEwMTAxMDcwZTBmMGYwYjEwMTEwMTAxMDEwNzEyMTMxMzBiMDEwMTAxMTQxNDE1MTYxNzE2MTgxNDE0MTQxOTE5MWExYjFjMWQxZTE5MTkxOTE5MWYyMDIxMjIyMzI0MjUyNjE5MTkyNzI4MjkyYTJiMmMyZDJlMTkwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMA==",
+        "tileset": [
+            "myTiles.transparency16",
+            "myTiles.modernHouseTile0",
+            "myTiles.modernHouseTile1",
+            "myTiles.modernHouseTile2",
+            "myTiles.modernHouseTile3",
+            "myTiles.modernHouseTile4",
+            "myTiles.modernHouseTile5",
+            "myTiles.modernHouseTile6",
+            "myTiles.modernHouseTile7",
+            "myTiles.modernHouseTile8",
+            "myTiles.modernHouseTile9",
+            "myTiles.modernHouseTile10",
+            "myTiles.modernHouseTile11",
+            "myTiles.modernHouseTile12",
+            "myTiles.modernHouseTile13",
+            "myTiles.modernHouseTile14",
+            "myTiles.modernHouseTile15",
+            "myTiles.modernHouseTile16",
+            "myTiles.modernHouseTile17",
+            "myTiles.tile29",
+            "myTiles.modernHouseTile18",
+            "myTiles.modernHouseTile19",
+            "myTiles.modernHouseTile20",
+            "myTiles.modernHouseTile21",
+            "myTiles.modernHouseTile22",
+            "myTiles.tile7",
+            "myTiles.modernHouseTile23",
+            "myTiles.modernHouseTile24",
+            "myTiles.modernHouseTile25",
+            "myTiles.modernHouseTile26",
+            "myTiles.modernHouseTile27",
+            "myTiles.modernHouseTile28",
+            "myTiles.modernHouseTile29",
+            "myTiles.modernHouseTile30",
+            "myTiles.modernHouseTile31",
+            "myTiles.modernHouseTile32",
+            "myTiles.modernHouseTile33",
+            "myTiles.modernHouseTile34",
+            "myTiles.modernHouseTile35",
+            "myTiles.modernHouseTile36",
+            "myTiles.modernHouseTile37",
+            "myTiles.modernHouseTile38",
+            "myTiles.modernHouseTile39",
+            "myTiles.modernHouseTile40",
+            "myTiles.modernHouseTile41",
+            "myTiles.modernHouseTile42",
+            "myTiles.modernHouseTile43"
+        ],
+        "displayName": "modernHouse"
+    },
+    "*": {
+        "mimeType": "image/x-mkcd-f4",
+        "dataEncoding": "base64",
+        "namespace": "myTiles"
     }
 }
