@@ -24,7 +24,7 @@ Bugfix TODO:
 1. Exit-at-gate has no clear prompt
 */
 
-// deprecated
+// deprecated, but still used in code
 let moveLeftHandler: () => void = function() {};
 let moveRightHandler: () => void = function() {};
 
@@ -36,7 +36,8 @@ namespace Debug {
     export const isDebugParaderDestroy: boolean = false;
     export const isDebugLocSel: boolean = false;
     export const isDebugMovement: boolean = false;
-    export const isDebugPickup: boolean = true;
+    export const isDebugPickup: boolean = false;
+    export const showTargetScene: boolean = true;
 }
 
 // This class does NOT take over the control of users.
@@ -1468,22 +1469,30 @@ function showPages(pageName: string) {
 
             const goingHome = () => {
                 // TODO: DEBUG: ALREADY CALLED THIS, BUT NO ACTION
+                
+                // Since the default follow always has the bug of blocked by walls...
                 const daughterMove = new SpriteActions.WallAvoidingMovementTask(paintings.goingHomeTarget.x, paintings.goingHomeTarget.y, 5, paintings.daughterSpeed, daughter);
-                introFollower.speed = paintings.daughterSpeed - 2;
+                const introMove = new SpriteActions.WallAvoidingMovementTask(paintings.goingHomeTarget.x, paintings.goingHomeTarget.y, 5, paintings.daughterSpeed - 2, introSprite);
+                // let catchPenaltyAt: number;
+                introFollower.unfollow();   // Cease following and let mover hand over
+
                 Equivalent.setInterval(() => {
                     if (distance(daughter.x, daughter.y, introSprite.x, introSprite.y) > 30) {
-                        if (Debug.isDebugPickup) {
-                            daughter.startEffect(effects.coolRadial, 500);
-                        }
+                        introFollower.speed = paintings.daughterSpeed + 2;
+                        // if (Debug.isDebugPickup) {
+                            // daughter.startEffect(effects.coolRadial, 500);
+                        // }
                         daughterMove.suppressed = true;
                         daughter.setVelocity(0, 0);
                     } else {
-                        if (Debug.isDebugPickup) {
-                            daughter.startEffect(effects.warmRadial, 500);
-                        }
+                        introFollower.speed = paintings.daughterSpeed - 2;
+                        // catchPenaltyAt = game.runtime();
+                        // if (Debug.isDebugPickup) {
+                            // daughter.startEffect(effects.warmRadial, 500);
+                        // }
                         daughterMove.suppressed = false;
                     }
-                    introFollower.follow();
+                    // introFollower.follow();
                 }, 1);
                 daughterMove.onArrival = () => {
                     daughterMove.onArrival = () => { };

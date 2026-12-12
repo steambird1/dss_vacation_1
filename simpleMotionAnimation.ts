@@ -7,7 +7,7 @@ namespace Debug {
     }
 
     export const debugMotions: boolean = false;
-    export const showFollowState: FollowStateDisplay = FollowStateDisplay.None;
+    export const showFollowState: FollowStateDisplay = FollowStateDisplay.DistanceText;
     export const announceStateChange: boolean = false;
     export const breakEventState: boolean = false;
 }
@@ -140,7 +140,7 @@ namespace CombinedMotions {
             this.myEvent = new EventLoader(() => {
                 const dist = distance(this.sprite.x, this.sprite.y, this.currentFollowing.x, this.currentFollowing.y);
                 if (Debug.showFollowState === Debug.FollowStateDisplay.DistanceText) {
-                    this.sprite.sayText(`Dist: ${dist}`, 1000, false, dist < this.minDistance ? ColorPalette.Red : ColorPalette.Blue);
+                    this.sprite.sayText(`Dist: ${Math.floor(dist)}`, 1000, false, dist < this.minDistance ? ColorPalette.Red : ColorPalette.Blue);
                 }
                 if (dist < this.minDistance) {
                     this.unfollow();

@@ -61,24 +61,42 @@ namespace SpriteActions {
 
     type Point = { x: number, y: number };
 
+    const FRAME_HZ = 30;          // Arcade 约 30fps，用于「每帧位移」换算
+    const CLEAR_STEP_DIV = 8;     // 视线采样步长 = tileSize / 8（16px 格 → 2px）
+
     export class WallAvoidingMovementTask extends MovementTask {
-        walls: Buffer;            // 0 可走 / 1 墙，创建时快照
+        walls: Buffer;
         mapW: number;
         mapH: number;
         tileSize: number;
+        halfW: number;            // 精灵碰撞盒半宽/半高（px），不再按「点」判定
+        halfH: number;
         smooth: boolean;
         waypoints: Point[];
         cursor: number;
         ready: boolean;
-        endExact: boolean;        // 目标格是墙时会被吸附，末点不再用精确坐标
-        onBlocked: () => void;    // 被墙围死 / 无路可走
+        endExact: boolean;
+        onBlocked: () => void;
+
+        // 卡死检测
+        lastX: number;
+        lastY: number;
+        stuckFrames: number;
+        rebuildCount: number;
 
         constructor(targetX: number, targetY: number, threshold: number,
                     moveSpeed: number, sprite: Sprite,
-                    tileSize: number = 16, smooth: boolean = true) {
+                    tileSize: number = 16, smooth: boolean = true,
+                    bodyWidth: number = 0, bodyHeight: number = 0) {
             super(targetX, targetY, threshold, moveSpeed, sprite);
             this.tileSize = tileSize;
             this.smooth = smooth;
+            // 若目标平台不暴露 sprite.width / height，可显式传 bodyWidth / bodyHeight
+            this.halfW = (bodyWidth > 0 ? bodyWidth : sprite.width) / 2;
+            this.halfH = (bodyHeight > 0 ? bodyHeight : sprite.height) / 2;
+            if (this.halfW <= 0) this.halfW = tileSize / 2;
+            if (this.halfH <= 0) this.halfH = tileSize / 2;
+
             this.waypoints = [];
             this.cursor = 0;
             this.ready = false;
@@ -87,14 +105,20 @@ namespace SpriteActions {
             this.mapH = 0;
             this.walls = Buffer.create(1);
             this.onBlocked = () => {};
+
+            this.lastX = sprite.x;
+            this.lastY = sprite.y;
+            this.stuckFrames = 0;
+            this.rebuildCount = 0;
+
             this.buildIfPossible();
         }
 
-        // ---- 快照与寻路 ----
+        // ---- 墙快照（实例级；按你的假设，对象创建后墙不变，故只拍一次）----
 
         buildIfPossible() {
             const tm = game.currentScene().tileMap;
-            if (!tm) return;                       // 首帧再试
+            if (!tm) return;
             const w = tm.areaWidth(), h = tm.areaHeight();
             if (w <= 0 || h <= 0) return;
 
@@ -109,12 +133,12 @@ namespace SpriteActions {
                 }
             }
             this.walls = walls;
-            this.waypoints = this.findPath();
+            this.waypoints = this.findPath();   // 以 sprite 当前位置为起点，天然重锚
             this.cursor = 0;
-            this.ready = true;                    // 空数组 = 明确判定「无路」，不再重试
+            this.ready = true;
         }
 
-        // 按当前假设不需要调用；若以后墙会动态变，改完墙后显式调一次
+        // 墙在 init() 之后发生变化、或想强制重规划时显式调用
         rebuild() {
             this.ready = false;
             this.cursor = 0;
@@ -122,9 +146,24 @@ namespace SpriteActions {
             this.buildIfPossible();
         }
 
+        // 格级判定：地图外一律当墙
         isWallAtTile(c: number, r: number): boolean {
             if (c < 0 || r < 0 || c >= this.mapW || r >= this.mapH) return true;
             return this.walls.getUint8(r * this.mapW + c) === 1;
+        }
+
+        // 体积判定：以 (px,py) 为精灵中心时，AABB 覆盖的所有格是否全可走
+        // 这才是和 Arcade 碰撞系统一致的判据
+        blockedAt(px: number, py: number): boolean {
+            const ts = this.tileSize, e = 0.001;
+            const c0 = Math.floor((px - this.halfW) / ts), c1 = Math.floor((px + this.halfW - e) / ts);
+            const r0 = Math.floor((py - this.halfH) / ts), r1 = Math.floor((py + this.halfH - e) / ts);
+            for (let r = r0; r <= r1; r++) {
+                for (let c = c0; c <= c1; c++) {
+                    if (this.isWallAtTile(c, r)) return true;
+                }
+            }
+            return false;
         }
 
         nearestOpen(c: number, r: number): number {
@@ -140,7 +179,8 @@ namespace SpriteActions {
             return -1;
         }
 
-        // 8 邻 BFS；只允许正交，对角额外检查两个相邻正交格，禁止贴角穿墙
+        // ---- 8 邻 BFS ----
+
         findPath(): Point[] {
             const w = this.mapW, h = this.mapH, ts = this.tileSize;
             const clamp = (v: number, hi: number) => Math.max(0, Math.min(hi - 1, Math.floor(v)));
@@ -151,15 +191,21 @@ namespace SpriteActions {
             this.endExact = true;
             if (this.isWallAtTile(gx, gy)) {
                 const alt = this.nearestOpen(gx, gy);
-                if (alt < 0) return [];           // 目标整块被围死
+                if (alt < 0) return [];
                 goalIdx = alt;
-                this.endExact = false;           // 末点用吸附格中心，不强行冲进墙里
+                this.endExact = false;
             }
+            // 目标点本身贴墙（精灵放上去会擦墙）时也吸附到格中心
+            if (this.endExact && this.blockedAt(this.targetX, this.targetY)) {
+                this.endExact = false;
+            }
+
+            const goalC = goalIdx % w, goalR = Math.floor(goalIdx / w);
             const startIdx = sy * w + sx;
             if (startIdx === goalIdx) {
                 return this.endExact
                     ? [{ x: this.targetX, y: this.targetY }]
-                    : [{ x: (goalIdx % w) * ts + ts / 2, y: Math.floor(goalIdx / w) * ts + ts / 2 }];
+                    : [{ x: goalC * ts + ts / 2, y: goalR * ts + ts / 2 }];
             }
 
             const visited = Buffer.create(w * h);
@@ -179,26 +225,30 @@ namespace SpriteActions {
                     const nx = cx + DX[d], ny = cy + DY[d];
                     if (this.isWallAtTile(nx, ny)) continue;
                     if (DX[d] !== 0 && DY[d] !== 0) {
+                        // 禁切角：两个正交邻格必须可走
                         if (this.isWallAtTile(nx, cy) || this.isWallAtTile(cx, ny)) continue;
+                        // 且精灵在对角中点处不能蹭到墙（体积判据）
+                        const mx = (cx + nx + 1) * ts / 2, my = (cy + ny + 1) * ts / 2;
+                        if (this.blockedAt(mx, my)) continue;
                     }
                     const ni = ny * w + nx;
                     if (visited.getUint8(ni)) continue;
                     visited.setUint8(ni, 1);
-                    prevDir.setUint8(ni, OPPOSITE[d]);   // 存「从 ni 走回父节点」的方向
+                    prevDir.setUint8(ni, OPPOSITE[d]);
                     queue.push(ni);
                 }
             }
             if (!found) return [];
 
-            // 反推：tilesPath = [goal, ..., 第一步]
             const tilesPath: number[] = [];
             let cur = goalIdx;
-            while (cur !== startIdx) {
+            while (cur !== startIdx && tilesPath.length <= w * h) {
                 tilesPath.push(cur);
                 const d = prevDir.getUint8(cur);
                 if (d === 255) return [];
                 cur = cur + DX[d] + DY[d] * w;
             }
+            if (cur !== startIdx) return [];
 
             const pts: Point[] = [];
             for (let i = tilesPath.length - 1; i >= 0; i--) {
@@ -208,12 +258,13 @@ namespace SpriteActions {
                     y: Math.floor(idx / w) * ts + ts / 2
                 });
             }
-            if (this.endExact && pts.length) {
-                pts[pts.length - 1] = { x: this.targetX, y: this.targetY };
+            if (pts.length) {
+                pts[pts.length - 1] = this.endExact
+                    ? { x: this.targetX, y: this.targetY }
+                    : { x: goalC * ts + ts / 2, y: goalR * ts + ts / 2 };
             }
             if (!this.smooth) return pts;
 
-            // 视线平滑：把能直连的中间点全删掉，斜线段自动变成一条长直线
             const all: Point[] = [{ x: this.sprite.x, y: this.sprite.y }];
             for (let i = 0; i < pts.length; i++) all.push(pts[i]);
             const out: Point[] = [];
@@ -227,72 +278,92 @@ namespace SpriteActions {
             return out;
         }
 
-        // 沿线段按 1/4 格采样；跨对角时补检两个正交格，避免从墙角缝里钻过去
+        // 密集采样 + 体积判定；跳过起点自身（允许精灵从已贴墙的状态脱出）
+        // 步长 <= ts/8 时 AABB 覆盖格集合连续变化，切角穿墙会被自动挡下
         clearLine(a: Point, b: Point): boolean {
             const d = distance(a.x, a.y, b.x, b.y);
-            const steps = Math.max(1, Math.ceil(d / (this.tileSize / 4)));
-            let lastC = -1, lastR = -1;
-            for (let s = 0; s <= steps; s++) {
+            const steps = Math.max(1, Math.ceil(d / (this.tileSize / CLEAR_STEP_DIV)));
+            for (let s = 1; s <= steps; s++) {
                 const t = s / steps;
-                const px = a.x + (b.x - a.x) * t, py = a.y + (b.y - a.y) * t;
-                const c = Math.floor(px / this.tileSize), r = Math.floor(py / this.tileSize);
-                if (this.isWallAtTile(c, r)) return false;
-                if (lastC >= 0 && c !== lastC && r !== lastR) {
-                    if (this.isWallAtTile(c, lastR) || this.isWallAtTile(lastC, r)) return false;
-                }
-                lastC = c; lastR = r;
+                if (this.blockedAt(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t)) return false;
             }
             return true;
         }
 
-        // ---- 每帧执行：被父类构造函数注册的 EventLoader 动态调到这里 ----
+        // ---- 每帧执行（由父类构造函数注册的 EventLoader 动态分派）----
 
         execute() {
             if (this.suppressed) {
-                this.sprite.setVelocity(0, 0);   // 父类只 return，旧速度会残留，这里补掉
-                return;
-            }
-            if (!this.ready) {
-                this.buildIfPossible();
-                if (!this.ready) return;         // tilemap 尚未挂载，等下一帧
-            }
-            if (this.waypoints.length === 0) {
                 this.sprite.setVelocity(0, 0);
-                this.eventTarget.enabled = false;   // 让 init() 的循环 splice 掉
-                if (Debug.isShowingMoveStatus) this.sprite.sayText("No path to target");
-                this.onBlocked();
+                this.stuckFrames = 0;
+                this.lastX = this.sprite.x;
+                this.lastY = this.sprite.y;
                 return;
             }
 
-            // 约两帧位移的容差，兼作过冲缓冲；用 while 一次跳过多个已抵达的短点
-            const eps = Math.max(this.threshold, this.moveSpeed / 30);
+            // 卡死检测：发了速度却几乎没动 → 物理层被墙挡住
+            const moved = distance(this.sprite.x, this.sprite.y, this.lastX, this.lastY);
+            this.lastX = this.sprite.x;
+            this.lastY = this.sprite.y;
+            if (moved < this.moveSpeed / (FRAME_HZ * 4)) this.stuckFrames++;
+            else this.stuckFrames = 0;
+
+            if (this.stuckFrames > 12) {          // 约 0.4s
+                this.stuckFrames = 0;
+                this.rebuildCount++;
+                if (this.rebuildCount > 3) {
+                    this.finish(false);           // 多次重锚仍不动，明确报阻塞
+                    return;
+                }
+                this.rebuild();                   // 以当前真实位置重规划，顺带重读墙布局
+                if (!this.ready) return;
+            }
+
+            if (!this.ready) {
+                this.buildIfPossible();
+                if (!this.ready) return;
+            }
+            if (this.waypoints.length === 0) {
+                this.finish(false);
+                return;
+            }
+
+            const eps = Math.max(this.threshold, this.moveSpeed / FRAME_HZ);
             while (this.cursor < this.waypoints.length &&
                    distance(this.sprite.x, this.sprite.y,
                             this.waypoints[this.cursor].x, this.waypoints[this.cursor].y) < eps) {
                 this.cursor++;
             }
             if (this.cursor >= this.waypoints.length) {
-                this.sprite.setVelocity(0, 0);
-                this.eventTarget.enabled = false;
-                if (Debug.isShowingMoveStatus) {
-                    this.sprite.sayText(`Arrived at ${this.targetX},${this.targetY}`);
-                }
-                this.onArrival();
+                this.finish(true);
                 return;
             }
 
             const wp = this.waypoints[this.cursor];
             const dx = wp.x - this.sprite.x, dy = wp.y - this.sprite.y;
-            // 接近时锁掉已对齐的轴，避免 ±speed 在 waypoint 附近来回横跳
-            let vx = Math.abs(dx) < eps ? 0 : sgn(dx) * this.moveSpeed;
-            let vy = Math.abs(dy) < eps ? 0 : sgn(dy) * this.moveSpeed;
-            if (vx === 0 && vy === 0) {          // 两轴都略小于 eps 但合距离仍 >= eps
-                vx = sgn(dx) * this.moveSpeed;
-                vy = sgn(dy) * this.moveSpeed;
-            }
-            this.sprite.setVelocity(vx, vy);
+            const d = distance(this.sprite.x, this.sprite.y, wp.x, wp.y);
+            // 归一化方向：真实轨迹与 clearLine 校验过的线段完全一致，不再走 8 向折线
+            // 同时按剩余距离限速，单帧不越过 waypoint，消除在拐点附近来回横跳
+            const step = Math.min(this.moveSpeed, d * FRAME_HZ);
+            this.sprite.setVelocity(d > 0 ? dx / d * step : 0,
+                                    d > 0 ? dy / d * step : 0);
+            this.rebuildCount = 0;               // 能正常推进就清零失败计数
             if (Debug.isShowingMoveStatus) {
                 this.sprite.sayText(`Waypoint ${this.cursor + 1}/${this.waypoints.length}`);
+            }
+        }
+
+        finish(arrived: boolean) {
+            this.sprite.setVelocity(0, 0);
+            this.eventTarget.enabled = false;    // 沿用完成协议，交给 init() 的 splice 摘除
+            if (arrived) {
+                if (Debug.isShowingMoveStatus) {
+                    this.sprite.sayText(`Arrived at ${this.targetX},${this.targetY}`);
+                }
+                this.onArrival();
+            } else {
+                if (Debug.isShowingMoveStatus) this.sprite.sayText("Blocked by walls");
+                this.onBlocked();
             }
         }
     }
