@@ -12,16 +12,22 @@ namespace SpriteKind {
 /*
 Current status:
 
-Scene 1950:			Written				Tested
-Scene 1970:			Written				Partially Tested
-Scene 1990:			Written				--
+Scene 1950:			Written				Tested (Passed)
+Scene 1970:			Written				Partially Tested (Passed)
+Scene 1990:			Written				Partially Tested (Not passed !!!!)
 Scene 2010:			Written				--
 
 
-Also Major TODO: Music
+Also Major TODO: Music and sound effects !!!
 Bugfix TODO:
 
-1. Exit-at-gate has no clear prompt
+Some minor improvements can be done:
+(These are to be done after the compulsory parts are done)
+- Scene 1970:
+    Add campfire for the gathering-and-performance scene
+
+- Scene 1990:
+    Add metal gate for the school, cars en route, and other pedestrians
 */
 
 // deprecated, but still used in code
