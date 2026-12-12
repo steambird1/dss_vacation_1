@@ -36,7 +36,7 @@ namespace Debug {
     export const isDebugParaderDestroy: boolean = false;
     export const isDebugLocSel: boolean = false;
     export const isDebugMovement: boolean = false;
-    export const isDebugPickup: boolean = false;
+    export const isDebugPickup: boolean = true;
     export const showTargetScene: boolean = true;
 }
 
@@ -319,6 +319,9 @@ function showIntroduction(id: number, content: string, subtitle: string) {
 function transferToPage(pageName: string, transferWork: () => void, sleep: number = 1000) {
     tiles.setCurrentTilemap(emptyTilemap);
     scene.setBackgroundColor(ColorPalette.Black);
+    if (Debug.showTargetScene) {
+        game.showDialog(pageName, "<Page switch>");
+    }
     transferWork();
     Equivalent.setTimeout(() => {
         showPages(pageName);
@@ -1479,17 +1482,10 @@ function showPages(pageName: string) {
                 Equivalent.setInterval(() => {
                     if (distance(daughter.x, daughter.y, introSprite.x, introSprite.y) > 30) {
                         introFollower.speed = paintings.daughterSpeed + 2;
-                        // if (Debug.isDebugPickup) {
-                            // daughter.startEffect(effects.coolRadial, 500);
-                        // }
                         daughterMove.suppressed = true;
                         daughter.setVelocity(0, 0);
                     } else {
                         introFollower.speed = paintings.daughterSpeed - 2;
-                        // catchPenaltyAt = game.runtime();
-                        // if (Debug.isDebugPickup) {
-                            // daughter.startEffect(effects.warmRadial, 500);
-                        // }
                         daughterMove.suppressed = false;
                     }
                     // introFollower.follow();
@@ -1497,6 +1493,9 @@ function showPages(pageName: string) {
                 daughterMove.onArrival = () => {
                     daughterMove.onArrival = () => { };
                     // Move finished, now enter home
+                    if (Debug.isDebugPickup) {
+                        Debug.showDebugText("Transmitting to house!");
+                    }
                     transferToPage("scene1990home", () => { }, 1000);
                 }
             };
@@ -1528,7 +1527,10 @@ function showPages(pageName: string) {
 
 		}
 			break;
-	  case "scene1990home": {
+        case "scene1990home": {
+            if (Debug.isDebugPickup) {
+                Debug.showDebugText("<Prepare to render house!>");
+            }
 	  		const rendered = renderModernHouse();
 
 	  		const paintings = {

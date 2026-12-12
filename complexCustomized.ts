@@ -1005,29 +1005,8 @@ export const result = img`
 
   // Pupil 1 is also used for daughter in scene1990 (which will become mother in scene2010)
   export namespace pupil1 {
+    // Image replaced by the moving image.
     export const steady = img`
-. . . . . . . . . . . . . . . .
-. . . . f f f f f f f f . . . .
-. . . . f f f f f f f f . . . .
-. . . . f f d d d d f f . . . .
-. . . . f d d d d d d f . . . .
-. . . . d d f d d f d d . . . .
-. . . . f 3 d d d d 3 f . . . .
-. . . . . d d 2 2 d d . . . . .
-. . . . . . . d d . . . . . . .
-. . . 8 8 8 1 2 2 1 8 8 8 . . .
-. . . 8 8 8 2 2 2 2 8 8 8 . . .
-. . . 8 8 8 8 2 2 8 8 8 8 . . .
-. . . d 8 e e e e e e 8 d . . .
-. . . . . 8 8 . . 8 8 . . . . .
-. . . . . 8 8 . . 8 8 . . . . .
-. . . . f f f . . f f f . . . .
-`;
-    
-    export namespace movingDown {
-      // --- result 1 ---
-
-      const result1 = img`
       . . . . . . . . . . . . . . . .
       . . . . f f f f f f f f . . . .
       . . . . f f f f f f f f . . . .
@@ -1045,10 +1024,15 @@ export const result = img`
       . . . . . a a . . a a . . . . .
       . . . . f f f . . f f f . . . .
       `;
+    
+    export namespace movingDown {
+      // --- result 1 ---
+
+      export const result1 = steady;
 
       // --- result 2 ---
 
-      const result2 = img`
+      export const result2 = img`
       . . . . . . . . . . . . . . . .
       . . . . f f f f f f f f . . . .
       . . . . f f f f f f f f . . . .
@@ -1069,7 +1053,7 @@ export const result = img`
 
       // --- result 3 ---
 
-      const result3 = img`
+      export const result3 = img`
       . . . . . . . . . . . . . . . .
       . . . . f f f f f f f f . . . .
       . . . . f f f f f f f f . . . .
@@ -1094,28 +1078,11 @@ export const result = img`
     export namespace movingRight {
       // --- result 1 ---
 
-      const result1 = img`
-      . . . . . . . . . . . . . . . .
-      . . . . f f f f f f f f . . . .
-      . . . . f f f f f f f f . . . .
-      . . . . f f d d d d f f . . . .
-      . . . . f d d d d d d f . . . .
-      . . . . d d f d d f d d . . . .
-      . . . . f 3 d d d d 3 f . . . .
-      . . . . . d d 2 2 d d . . . . .
-      . . . . . . . d d . . . . . . .
-      . . . b b b 1 2 2 1 b b b . . .
-      . . . b b b 2 2 2 2 b b b . . .
-      . . . b b b b 2 2 b b b b . . .
-      . . . d b e e e e e e b d . . .
-      . . . . . a a . . a a . . . . .
-      . . . . . a a . . a a . . . . .
-      . . . . f f f . . f f f . . . .
-      `;
+      export const result1 = steady;
 
       // --- result 2 ---
 
-      const result2 = img`
+      export const result2 = img`
       . . . . . . . . . . . . . . . .
       . . . . f f f f f f f f . . . .
       . . . . f f f f f f f f . . . .
@@ -1136,7 +1103,7 @@ export const result = img`
 
       // --- result 3 ---
 
-      const result3 = img`
+      export const result3 = img`
       . . . . . . . . . . . . . . . .
       . . . . f f f f f f f f . . . .
       . . . . f f f f f f f f . . . .
@@ -1158,12 +1125,20 @@ export const result = img`
       export const result = [result1, result2, result3];
     }
 
+    export namespace movingUp {
+      export const result = [movingDown.result3, movingDown.result2, movingDown.result1];
+    }
+
+    export namespace movingLeft {
+      export const result = [movingRight.result3, movingRight.result2, movingRight.result1];
+    }
+
     export const movingConstructor = CombinedMotions.makeConstructor(
       steady,
       [
-        [steady],
+        movingUp.result,
         movingDown.result,
-        [steady],
+        movingLeft.result,
         movingRight.result
       ]
     );
