@@ -44,7 +44,7 @@ namespace Debug {
     export const isDebugParaderDestroy: boolean = false;
     export const isDebugLocSel: boolean = false;
     export const isDebugMovement: boolean = false;
-    export const isDebugPickup: boolean = false;
+    export const isDebugPickup: boolean = true;
     export const showTargetScene: boolean = true;
     export const isSkipModernParader: boolean = false;
     export const isStayingAtHome: boolean = false;
@@ -465,19 +465,28 @@ function renderModernHouse() {
 			);
 			return parader;
 		}], `0 1 0`, paintings.xBase, paintings.yBase, paintings.xFrom, paintings.xTo, 5, 64, paintings.marginCol
-	);
+    );
+    
+    let paraderDestroyed: boolean = false;
+    const paraderDestroyer = () => {
+        if (paraderDestroyed) return;
+        paraderDestroyed = true;
+        paraders.forEach(parader => {
+            parader.deactivate();
+            parader.mover.sprite.destroy();
+		});
+    };
 
 	deferredCleans.push(new EventLoader(() => {
-		paraders.forEach(parader => {
-			parader.deactivate();	
-		});
+        paraderDestroyer();
     }));
 
     tiles.setCurrentTilemap(tilemap`modernHouse`);
 
 	return {
 		paintings: paintings,
-		paraders: paraders	
+        paraders: paraders,
+        paraderDestroy: paraderDestroyer
 	};
 }
 
@@ -1609,7 +1618,15 @@ function showPages(pageName: string) {
             		x: 6 * tileW,
             		y: 4.5 * tileH,
             		exitInt: 3000
-            	}	
+                },
+                introPlace: {
+                    x: 5 * tileW,
+                    y: 5.5 * tileH
+                },
+                playerPlace: {
+                    x: 3.5 * tileW,
+                    y: 5.5 * tileH
+                }
             };
             const dialogs = {
                 inviting: Dialoger.splitMultipart([
@@ -1700,6 +1717,8 @@ function showPages(pageName: string) {
                 ])
             };
 
+            const modernHouse = renderModernHouse();
+
             // Before the conversation is ended, player cannot move freely and has to
             // stay near the entrance.
 
@@ -1719,6 +1738,7 @@ function showPages(pageName: string) {
 				const portal = new Portal(paintings.portal.x, paintings.portal.y);
 				let lastClick: number = -1;
 
+                playerMover.configButtons(true);
 				buttonEvents.buttonB.push(new EventLoader(() => {
 					if (game.runtime() >= lastClick + (paintings.portal.exitInt / 2) &&
 						game.runtime() <= lastClick + paintings.portal.exitInt) {
@@ -1736,12 +1756,28 @@ function showPages(pageName: string) {
 					if (!portal.sprite.overlapsWith(playerSprite)) {
 						backpackDisplay();
 					}
-				}));
+                }));
+        
+                dunyarzad.forEach(item => {
+                    item.loadAsScene(SpriteKind.Pickable);
+                });
+                deferredCleans.push(new EventLoader(() => {
+                    dunyarzad.forEach(item => {
+                        item.unloadAsScene();
+                    })
+                }));
             };
 
+            introSprite.setPosition(paintings.introPlace.x, paintings.introPlace.y);
             introSprite.sayText("请进。");
             Equivalent.setTimeout(() => {
                 introSpeaker.dialog = dialogs.inviting[roles.Introducer];
+                playerSprite.setFlag(SpriteFlag.Invisible, false);
+                playerSprite.setPosition(paintings.playerPlace.x, paintings.playerPlace.y);
+
+                // Must clear up paraders, or the paraders will conceal the dialog
+                modernHouse.paraderDestroy();
+
                 const playerSpeaking = new Dialoger.DialogSprite(playerSprite, [introSprite], dialogs.inviting[roles.Player], 3 * tileW, 10 * tileW);
                 playerSpeaking.onDialogFinish = () => {
                     playerSpeaking.onDialogFinish = () => { };
@@ -1826,6 +1862,7 @@ function init() {
     if (Debug.isDebug) {
         settings.writeNumber("unlocked1", 1);
         settings.writeNumber("unlocked2", 1);
+        settings.writeNumber("unlocked3", 1);
     }
     if (!settings.exists("currentSel")) {
         settings.writeNumber("currentSel", 0);
