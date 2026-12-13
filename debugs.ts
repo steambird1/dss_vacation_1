@@ -27,6 +27,12 @@ namespace Debug {
         }
     }
 
+    export function log(text: string) {
+        if (isDebug) {
+            console.log(text);
+        }
+    }
+
     export function panic(errText: string) {
         game.showLongText(`Oops! Internal fatal error: ${errText}`, DialogLayout.Full);
         game.over(false);

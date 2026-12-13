@@ -7,7 +7,7 @@ namespace Debug {
     }
 
     export const debugMotions: boolean = false;
-    export const showFollowState: FollowStateDisplay = FollowStateDisplay.DistanceText;
+    export const showFollowState: FollowStateDisplay = FollowStateDisplay.None;
     export const announceStateChange: boolean = false;
     export const breakEventState: boolean = false;
 }

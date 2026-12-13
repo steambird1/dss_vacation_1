@@ -14,8 +14,10 @@ Current status:
 
 Scene 1950:			Written				Tested (Passed)
 Scene 1970:			Written				Partially Tested (Passed)
-Scene 1990:			Written				Partially Tested (Not passed !!!!)
-Scene 2010:			Written				--
+Scene 1990:			Written				Tested (Passed)
+Scene 2010:			Written				---
+
+    Scene 2010 can't load !!
 
 
 Also Major TODO: Music and sound effects !!!
@@ -42,8 +44,10 @@ namespace Debug {
     export const isDebugParaderDestroy: boolean = false;
     export const isDebugLocSel: boolean = false;
     export const isDebugMovement: boolean = false;
-    export const isDebugPickup: boolean = true;
+    export const isDebugPickup: boolean = false;
     export const showTargetScene: boolean = true;
+    export const isSkipModernParader: boolean = false;
+    export const isStayingAtHome: boolean = false;
 }
 
 // This class does NOT take over the control of users.
@@ -86,6 +90,10 @@ class ColumnMover {
             this.repaint();
         }
     }
+}
+
+namespace Debug {
+    export const isExplainingParader: boolean = true;
 }
 
 namespace ParadeManager {
@@ -162,6 +170,9 @@ namespace ParadeManager {
 
                 const xCoord = xBase + colMargin * j;
                 const instance = new Parader(templates[parseInt(curChar, 36)](), yCoord, xFrom, xTo, xSpeed);
+                if (Debug.isExplainingParader) {
+                    Debug.log(`Setting parader ${curChar}: y=${Math.floor(yCoord)}, x=${Math.floor(xFrom)}..${Math.floor(xTo)} from ${Math.floor(xCoord)} spd=${Math.floor(xSpeed)}`);
+                }
                 instance.activate(xCoord, true);
                 result.push(instance);
             }
@@ -421,13 +432,14 @@ function renderModernHouse() {
 	const paintings = {
 		// Parader configuration... This is to be adjusted with 
 		xBase: 4 * tileW,
-		xFrom: 4 * tileW,
-		xTo: 5.5 * tileW,
-		yBase: 3.5 * tileH
+		xFrom: 5.5 * tileW,
+		xTo: 4 * tileW,
+        yBase: 3.5 * tileH,
+        marginCol: 8
 	};
 
 	// The main work is about initializing paraders in the television area, in some ways:
-	const paraders = ParadeManager.loadParadeGroup(
+	const paraders = Debug.isSkipModernParader ? [] : ParadeManager.loadParadeGroup(
 		[() => {
 			const parader = new CombinedMotions.SimpleMover(
 				sprites.create(sprites.builtin.villager2WalkFront1), -1
@@ -452,14 +464,16 @@ function renderModernHouse() {
 				], 500, characterAnimations.rule(Predicate.MovingLeft)
 			);
 			return parader;
-		}], `0 1 0`, 0, paintings.xBase, paintings.yBase, paintings.xFrom, paintings.xTo, 5, 5
+		}], `0 1 0`, paintings.xBase, paintings.yBase, paintings.xFrom, paintings.xTo, 5, 64, paintings.marginCol
 	);
 
 	deferredCleans.push(new EventLoader(() => {
 		paraders.forEach(parader => {
 			parader.deactivate();	
 		});
-	}));
+    }));
+
+    tiles.setCurrentTilemap(tilemap`modernHouse`);
 
 	return {
 		paintings: paintings,
@@ -1439,8 +1453,8 @@ function showPages(pageName: string) {
                 pupilCount: 6,
                 goingHomeTarget: {
                     // To be adjusted in accordance with the actual scene configuration
-                    x: 20 * tileW,
-                    y: 7.5 * tileH
+                    x: 26.5 * tileW,
+                    y: 10 * tileH
                 },
                 daughterSpeed: 16
             };
@@ -1456,13 +1470,19 @@ function showPages(pageName: string) {
             
             tiles.setTilemap(assets.tilemap`schoolScene`);
 
-            const pupilList = [];
+            const pupilList: Sprite[] = [];
             for (let i = 0; i < paintings.pupilCount; i++) {
                 const pupil = sprites.create(Customized.pupil2.steady, SpriteKind.ParadeWalker);
                 const pupilLoc = paintings.pupilDistArea.pickRandom(1);
                 pupil.setPosition(pupilLoc.x, pupilLoc.y);
                 pupilList.push(pupil);
             }
+
+            deferredCleans.push(new EventLoader(() => {
+                pupilList.forEach(spr => {
+                    sprites.destroy(spr);
+                })
+            }));
 
             // Add the special pupil
             // TODO: Require frames for daughter's move
@@ -1524,13 +1544,13 @@ function showPages(pageName: string) {
                     }
                 };
             }, 1500);
-            
+            /*
             if (Debug.isDebugPickup) {
                 Equivalent.setInterval(() => {
                     introSprite.sayText(Math.floor(distance(introSprite.x, introSprite.y, daughter.x, daughter.y)));
                 }, 1);
             }
-
+            */
 		}
 			break;
         case "scene1990home": {
@@ -1561,14 +1581,17 @@ function showPages(pageName: string) {
 					[3000, 2500, 4200],
 					[]
 				)	
-			};
-
+            };
+            
 			introSpeaker.dialog = dialogs.main;
-			introSprite.setPosition(paintings.speakerLoc.x, paintings.speakerLoc.y);
+            introSprite.setPosition(paintings.speakerLoc.x, paintings.speakerLoc.y);
+            playerSprite.setPosition(introSprite.x, introSprite.y); // Player is hidden right away
 			introSpeaker.onDialogFinish = () => {
 				introSpeaker.onDialogFinish = () => {};
-				settings.writeNumber("unlocked3", 1);
-				transferToPage("timeline", () => {}, 1500);
+                settings.writeNumber("unlocked3", 1);
+                if (!Debug.isStayingAtHome) {
+                    transferToPage("timeline", () => {}, 1500);
+                }
 			};
 
 			const daughter = sprites.create(Customized.pupil1.steady, SpriteKind.Introducer);

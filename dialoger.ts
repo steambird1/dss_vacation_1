@@ -28,8 +28,8 @@ namespace Dialoger {
             this.intervalTotal = intervalTotal;
             this.color = color;
             this.bgColor = [];
-            this.defaultColor = ColorPalette.White;
-            this.defaultBgColor = ColorPalette.Black;
+            this.defaultColor = ColorPalette.Black;
+            this.defaultBgColor = ColorPalette.White;
             this.currentId = 0;
         }
 
