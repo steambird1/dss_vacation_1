@@ -60,6 +60,7 @@ namespace Backpack {
 
 		loadAsScene(kind: number): Sprite {
 			this.sprite = sprites.create(this.image, kind);
+			this.sprite.setPosition(this.location.x, this.location.y);
 			return this.sprite;
 		}
 
@@ -149,11 +150,14 @@ namespace Backpack {
 			}
 			// Initialize static components
             if (!this.dynamicInfoSprite) {
-                this.dynamicInfoSprite = sprites.create(img`.`, SpriteKind.Indicator);
+				this.dynamicInfoSprite = sprites.create(img`.`, SpriteKind.Indicator);
             }
             if (!this.staticInfoSprite) {
-                this.staticInfoSprite = sprites.create(img`.`, SpriteKind.Indicator);
+				this.staticInfoSprite = sprites.create(img`.`, SpriteKind.Indicator);
             }
+
+			this.dynamicInfoSprite.setPosition(screen.width * 0.3, screen.height * 0.75);
+			this.staticInfoSprite.setPosition(screen.width * 0.7, screen.height * 0.75);
 
 			const resetDisplay = () => {
 				this.staticInfoSprite.sayText(this.config.staticText);

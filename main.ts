@@ -1739,10 +1739,12 @@ function showPages(pageName: string) {
 				let lastClick: number = -1;
 
                 playerMover.configButtons(true);
-				buttonEvents.buttonB.push(new EventLoader(() => {
+                buttonEvents.buttonB.push(new EventLoader(() => {
 					if (game.runtime() >= lastClick + (paintings.portal.exitInt / 2) &&
 						game.runtime() <= lastClick + paintings.portal.exitInt) {
 						finishTeleport();
+					} else if (!portal.sprite.overlapsWith(playerSprite)) {
+						backpackDisplay();
 					}
 				}));
 				buttonEvents.buttonA.push(portal.load(() => {
@@ -1752,10 +1754,13 @@ function showPages(pageName: string) {
 						portal.sprite.sayText("按 [B] 启动传送。", 1500, undefined, ColorPalette.Blue);
 					}, 1500);
 				}));
-				buttonEvents.buttonA.push(new EventLoader(() => {
-					if (!portal.sprite.overlapsWith(playerSprite)) {
-						backpackDisplay();
-					}
+                buttonEvents.buttonA.push(new EventLoader(() => {
+                    // Collecting items:
+                    dunyarzad.forEach(item => {
+                        if (item.sprite && item.sprite.overlapsWith(playerSprite)) {
+                            item.pick();
+                       } 
+                    });
                 }));
         
                 dunyarzad.forEach(item => {
