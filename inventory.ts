@@ -1,5 +1,5 @@
 namespace Debug {
-	export const isShowingBackpackButtons: boolean = true;
+	export const isShowingBackpackButtons: boolean = false;
 	export const isExplainingInventory: boolean = true;
 }
 
@@ -110,19 +110,19 @@ namespace Backpack {
 			this.currFocusItem = 0;
 			
 			const defaultConfig: ConfigType = {
-				beginX: 3,
+				beginX: 2,
 				endX: 7,
-				beginY: 3,
+				beginY: 1,
 				splitX: 2,
 				splitY: 2,
 				indicateX: -1,
 				indicateY: 0,
-                indicateR: 0,
+                indicateR: 90,
                 /* Beware of the content width. */
                 staticText: "按 [A] 查看，按 [B] 返回",
 				detailText: "按 [A] 返回，按 [B] 丢弃",
-				noStatic: false,
-				noDynamic: true,
+				noStatic: true,
+				noDynamic: false,
                 stepX: undefined
 			};
 			this.config = defaultConfig;
@@ -136,7 +136,7 @@ namespace Backpack {
 
 		configure(config: ConfigType) {
 			this.config = config;
-			this.config.stepX = Math.floor((config.endX - config.beginX) / config.splitX);
+			this.config.stepX = Math.floor((config.endX - config.beginX + 1) / config.splitX);
 		}
 
 		showStaticText(text: string) {
@@ -193,8 +193,8 @@ namespace Backpack {
 				this.dynamicInfoSprite.setFlag(SpriteFlag.Invisible, true);
 			}
 
-			this.dynamicInfoSprite.setPosition(screen.width * 0.5, screen.height * 0.5);
-			this.staticInfoSprite.setPosition(screen.width * 0.5, screen.height * 0.75);
+			this.dynamicInfoSprite.setPosition(screen.width * 0.5, screen.height * 0.75);
+			this.staticInfoSprite.setPosition(screen.width * 0.5, screen.height * 0.5);
 
 			const resetDisplay = () => {
 				this.showStaticText(this.config.staticText);
@@ -202,7 +202,7 @@ namespace Backpack {
 			};
             
             resetDisplay();
-            this.changeFocus(this.currFocusItem);
+            this.changeFocus(this.currFocusItem, true);
             
             // Register buttons for moving
 			if (Debug.isShowingBackpackButtons) {
@@ -227,11 +227,11 @@ namespace Backpack {
 					Debug.panic("No button support while button is requested in inventory system");
 				}
 				buttons.buttonA.push(new EventLoader(() => {
-					Debug.showDebugText("Button A pressed");
+					// Debug.showDebugText("Button A pressed");
             		this.buttonACallback();
             	}));
 				buttons.buttonB.push(new EventLoader(() => {
-					Debug.showDebugText("Button B pressed");
+					// Debug.showDebugText("Button B pressed");
             		this.buttonBCallback();
 				}));
 				
@@ -266,13 +266,19 @@ namespace Backpack {
             }
 		}
 
-		protected calculateLocation(itemId: number) {
+		protected calculateLocation(itemId: number, asIndicator: boolean = false) {
 			const config = this.config;
-			return tiles.getTileLocation(config.beginX + config.splitX * (itemId % config.stepX), config.beginY + config.splitY * Math.floor(itemId / config.stepX));
+			const baseX = config.beginX + config.splitX * (itemId % config.stepX);
+			const baseY = config.beginY + config.splitY * Math.floor(itemId / config.stepX);
+			if (Debug.isExplainingInventory) {
+				Debug.log(`Calculating location for item ${itemId}: (${baseX}, ${baseY})`);
+			}
+			return tiles.getTileLocation(baseX + (asIndicator ? config.indicateX : 0),
+				baseY + (asIndicator ? config.indicateY : 0));
 		}
 
-        changeFocus(itemId: number) {
-            if (itemId < 0 || itemId >= this.items.length) {
+        changeFocus(itemId: number, forcedRefresh: boolean = false) {
+            if (!forcedRefresh && (itemId < 0 || itemId >= this.items.length)) {
                 return;
 			}
 			if (Debug.isExplainingInventory) {
@@ -280,8 +286,8 @@ namespace Backpack {
 			}
             if (this.currFocusItem !== itemId) {
             	const indicateImage = moveIndicator(this.config.indicateR);
-   				tiles.setTileAt(this.calculateLocation(this.currFocusItem), emptyTile);
-				tiles.setTileAt(this.calculateLocation(itemId), indicateImage);
+   				tiles.setTileAt(this.calculateLocation(this.currFocusItem, true), emptyTile);
+				tiles.setTileAt(this.calculateLocation(itemId, true), indicateImage);
             	this.currFocusItem = itemId;
             }
 
