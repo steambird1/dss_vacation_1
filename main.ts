@@ -1729,6 +1729,10 @@ function showPages(pageName: string) {
 			};
 
             const backpackDisplay = () => {
+                // Instead of use static content, we use introductions now
+                showIntroduction(1 << 7, "在背包中移动手柄可以选择物品。", "背包教程");
+                showIntroduction(1 << 8, "选定物品后，按 [A] 查看具体信息，然后可以按 [A] 返回或按 [B] 丢弃。", "背包教程");
+                showIntroduction(1 << 9, "在背包界面按 [B] 退出。", "背包教程");
 				inventory.showInventory();
             };
 
@@ -1736,14 +1740,21 @@ function showPages(pageName: string) {
                 showIntroduction(1 << 5, "靠近可记忆的物品，按 [A] 收集。", "");
                 showIntroduction(1 << 6, "按 [B] 打开回忆背包，查看已收集的物品。", "");
 				const portal = new Portal(paintings.portal.x, paintings.portal.y);
-				let lastClick: number = -1;
+                let lastClick: number = -1;
+                let lastInventoryQuit: number = -1;
 
+                introSpeaker.dialog = emptySpeaker;
                 playerMover.configButtons(true);
+
+                inventory.onQuit = () => {
+                    lastInventoryQuit = game.runtime();
+                };
                 buttonEvents.buttonB.push(new EventLoader(() => {
 					if (game.runtime() >= lastClick + (paintings.portal.exitInt / 2) &&
 						game.runtime() <= lastClick + paintings.portal.exitInt) {
 						finishTeleport();
-					} else if (!portal.sprite.overlapsWith(playerSprite)) {
+                    } else if ((!portal.sprite.overlapsWith(playerSprite))
+                        && game.runtime() >= lastInventoryQuit + 1500) {
 						backpackDisplay();
 					}
 				}));
@@ -1758,6 +1769,7 @@ function showPages(pageName: string) {
                     // Collecting items:
                     dunyarzad.forEach(item => {
                         if (item.sprite && item.sprite.overlapsWith(playerSprite)) {
+                            displayText(`获得了 ${item.name}。`, 0, 7.5 * tileH, ColorPalette.Blue, true);
                             item.pick();
                        } 
                     });

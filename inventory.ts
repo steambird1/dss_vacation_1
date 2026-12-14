@@ -1,3 +1,8 @@
+namespace Debug {
+	export const isShowingBackpackButtons: boolean = true;
+	export const isExplainingInventory: boolean = true;
+}
+
 namespace Backpack {
 
 	let buttons: ButtonManager.Manager | undefined = undefined;
@@ -75,6 +80,7 @@ namespace Backpack {
         splitX: number, splitY: number,
         indicateX: number, indicateY: number, indicateR: number,
         staticText: string, detailText: string,
+		noStatic: boolean, noDynamic: boolean,
         stepX: number | undefined
     };
 
@@ -92,6 +98,7 @@ namespace Backpack {
 		// Static shall be placed in front.
 		dynamicInfoSprite: Sprite | null;
 		staticInfoSprite: Sprite | null;
+		onQuit: () => void;
 
 		protected buttonACallback: () => void;
 		protected buttonBCallback: () => void;
@@ -113,7 +120,9 @@ namespace Backpack {
                 indicateR: 0,
                 /* Beware of the content width. */
                 staticText: "按 [A] 查看，按 [B] 返回",
-                detailText: "按 [A] 返回，按 [B] 丢弃",
+				detailText: "按 [A] 返回，按 [B] 丢弃",
+				noStatic: false,
+				noDynamic: true,
                 stepX: undefined
 			};
 			this.config = defaultConfig;
@@ -121,6 +130,7 @@ namespace Backpack {
 			this.staticInfoSprite = null;
 			this.buttonACallback = () => {};
 			this.buttonBCallback = () => {};
+			this.onQuit = () => { };
 			this.configure(defaultConfig);
 		}
 
@@ -129,18 +139,39 @@ namespace Backpack {
 			this.config.stepX = Math.floor((config.endX - config.beginX) / config.splitX);
 		}
 
+		showStaticText(text: string) {
+			if (!this.config.noStatic && this.staticInfoSprite) {
+				this.staticInfoSprite.sayText(text);
+			}
+		}
+
+		showDynamicText(text: string) {
+			if (!this.config.noDynamic && this.dynamicInfoSprite) {
+				this.dynamicInfoSprite.sayText(text);
+			}
+		}
+
 		showInventory(registerButtons: number = 2) {
 
 			const config = this.config;
 		
 			game.pushScene();
 			scene.setBackgroundColor(ColorPalette.Blonde);
+			tiles.setCurrentTilemap(tilemap`emptyTilemap`);
 
 			let currentX = config.beginX, currentY = config.beginY;
 			
 			for (let i = 0; i < this.items.length; i++) {
 				const item = this.items[i];
-				tiles.setTileAt(tiles.getTileLocation(currentX, currentY), item.image);
+				const tileLoc = tiles.getTileLocation(currentX, currentY);
+				tiles.setTileAt(tileLoc, item.image);
+				if (Debug.isExplainingInventory) {
+					Debug.log(`Item ${i} at (${currentX}, ${currentY})`);
+					Debug.log(tileLoc ? "ok" : "err");
+					// const debugSprite = sprites.create(item.image, SpriteKind.Indicator);
+					// debugSprite.setPosition(currentX * 16, currentY * 16);
+					// debugSprite.startEffect(effects.warmRadial);
+				}
 				if (currentX + config.splitX > config.endX) {
 					currentX = config.beginX;
 					currentY += config.splitY;
@@ -154,20 +185,29 @@ namespace Backpack {
             }
             if (!this.staticInfoSprite) {
 				this.staticInfoSprite = sprites.create(img`.`, SpriteKind.Indicator);
-            }
+			}
+			if (this.config.noStatic) {
+				this.staticInfoSprite.setFlag(SpriteFlag.Invisible, true);
+			}
+			if (this.config.noDynamic) {
+				this.dynamicInfoSprite.setFlag(SpriteFlag.Invisible, true);
+			}
 
-			this.dynamicInfoSprite.setPosition(screen.width * 0.3, screen.height * 0.75);
-			this.staticInfoSprite.setPosition(screen.width * 0.7, screen.height * 0.75);
+			this.dynamicInfoSprite.setPosition(screen.width * 0.5, screen.height * 0.5);
+			this.staticInfoSprite.setPosition(screen.width * 0.5, screen.height * 0.75);
 
 			const resetDisplay = () => {
-				this.staticInfoSprite.sayText(this.config.staticText);
-				this.dynamicInfoSprite.sayText("");
+				this.showStaticText(this.config.staticText);
+				this.showDynamicText("");
 			};
             
             resetDisplay();
             this.changeFocus(this.currFocusItem);
             
             // Register buttons for moving
+			if (Debug.isShowingBackpackButtons) {
+				Debug.showDebugText(`Register buttons ${registerButtons}`);
+			}
             if (registerButtons !== 0) {
                 buttonEvents.pressHandler[ButtonManager.ButtonIds.up].push(new EventLoader(() => {
                     this.changeFocus(this.currFocusItem - this.config.stepX);
@@ -186,10 +226,12 @@ namespace Backpack {
 				if (!buttons) {
 					Debug.panic("No button support while button is requested in inventory system");
 				}
-            	buttons.buttonA.push(new EventLoader(() => {
+				buttons.buttonA.push(new EventLoader(() => {
+					Debug.showDebugText("Button A pressed");
             		this.buttonACallback();
             	}));
-            	buttons.buttonB.push(new EventLoader(() => {
+				buttons.buttonB.push(new EventLoader(() => {
+					Debug.showDebugText("Button B pressed");
             		this.buttonBCallback();
 				}));
 				
@@ -197,12 +239,20 @@ namespace Backpack {
 
             	const resetButtons = () => {
             		this.buttonACallback = showDetail;
-					this.buttonBCallback = () => { this.quitInventory(); };
+					this.buttonBCallback = () => {
+						if (Debug.isShowingBackpackButtons) {
+							Debug.showDebugText(`Quit inventory`);
+						}
+						this.quitInventory();
+					};
             	};
 
-            	showDetail = () => {
-            		this.staticInfoSprite.sayText(this.config.detailText);
-            		this.dynamicInfoSprite.sayText(this.detailGen(this.items[this.currFocusItem]));
+				showDetail = () => {
+					if (Debug.isShowingBackpackButtons) {
+						Debug.showDebugText(`Show detail for item ${this.currFocusItem}`);
+					}
+            		this.showStaticText(this.config.detailText);
+            		this.showDynamicText(this.detailGen(this.items[this.currFocusItem]));
             		this.buttonACallback = () => {
             			resetDisplay();
             			resetButtons();
@@ -224,7 +274,10 @@ namespace Backpack {
         changeFocus(itemId: number) {
             if (itemId < 0 || itemId >= this.items.length) {
                 return;
-            }
+			}
+			if (Debug.isExplainingInventory) {
+				Debug.showDebugText(`Change focus to item ${itemId}`);
+			}
             if (this.currFocusItem !== itemId) {
             	const indicateImage = moveIndicator(this.config.indicateR);
    				tiles.setTileAt(this.calculateLocation(this.currFocusItem), emptyTile);
@@ -234,7 +287,7 @@ namespace Backpack {
 
 			// Show focus information
 			if (this.dynamicInfoSprite) {
-				this.dynamicInfoSprite.sayText(this.infoGen(this.items[itemId]));
+				this.showDynamicText(this.infoGen(this.items[itemId]));
 			}
 		}
 
@@ -249,6 +302,7 @@ namespace Backpack {
 				this.staticInfoSprite = null;
             }
             game.popScene();
+			this.onQuit();	// Called AFTER scene is popped so that old scene can handle something
 		}
 
 		get currItem() {

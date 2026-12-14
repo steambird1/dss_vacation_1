@@ -25,16 +25,35 @@ namespace ButtonManager {
 			this.controllers.forEach((ctrl, idx) => {
 				this.pressHandler.push(new EventLoaders<EventLoader>());
 				this.releaseHandler.push(new EventLoaders<EventLoader>());
+			});
+			this.buttonA = this.pressHandler[0];
+			this.buttonB = this.pressHandler[1];
+			this.register();
+		}
+
+		register() {
+			this.controllers.forEach((ctrl, idx) => {
 				ctrl.onEvent(ControllerButtonEvent.Pressed, () => {
-					// Debug.showDebugFloating(`Ready for ${idx} pressed`, 60, 60);
 					this.pressHandler[idx].run();
 				});
 				ctrl.onEvent(ControllerButtonEvent.Released, () => {
 					this.releaseHandler[idx].run();
 				});
-			})
-			this.buttonA = this.pressHandler[0];
-			this.buttonB = this.pressHandler[1];
+			});
+		}
+
+		pushEvents() {
+			this.controllers.forEach((ctrl, idx) => {
+				this.pressHandler[idx].pushEvents();
+				this.releaseHandler[idx].pushEvents();
+			});
+		}
+
+		popEvents() {
+			this.controllers.forEach((ctrl, idx) => {
+				this.pressHandler[idx].popEvents();
+				this.releaseHandler[idx].popEvents();
+			});
 		}
 
 		reset() {
@@ -49,12 +68,21 @@ namespace ButtonManager {
 
 	export function init() {
 		const ret = new Manager();
+		game.addScenePushHandler(() => {
+			ret.pushEvents();
+			ret.register();
+		});
+		game.addScenePopHandler(() => {
+			ret.popEvents();
+		});
+		/*
 		controller.A.onEvent(ControllerButtonEvent.Pressed, () => {
 			ret.buttonA.run();
 		});
 		controller.B.onEvent(ControllerButtonEvent.Pressed, () => {
 			ret.buttonB.run();
 		});
+		*/
 		return ret;
 	}
 }
