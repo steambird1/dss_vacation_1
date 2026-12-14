@@ -1626,6 +1626,10 @@ function showPages(pageName: string) {
                 playerPlace: {
                     x: 3.5 * tileW,
                     y: 5.5 * tileH
+                },
+                textDisplay: {
+                    x: 1.5 * tileW,
+                    y: 7.5 * tileH
                 }
             };
             const dialogs = {
@@ -1805,6 +1809,7 @@ function showPages(pageName: string) {
         }
             break;
         case "terminate": {
+
             normalPlayerConfig(false);
             scene.setBackgroundColor(ColorPalette.Black);
             // Use the time tunnel background...
@@ -1851,7 +1856,10 @@ function showPages(pageName: string) {
                 dialog = dialogs.moreModern;
             }
 
+            // Debug.showDebugText(`Dialog ready, trad = ${trad}, modern = ${modern}`);
+
             const speaker = new Dialoger.DialogSpriteBase(speakerSprite, dialog);
+            speaker.isActive = true;
             speaker.onDialogFinish = () => {
                 speaker.onDialogFinish = () => { };
                 // Terminate the game

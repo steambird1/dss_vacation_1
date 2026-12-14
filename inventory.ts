@@ -1,6 +1,6 @@
 namespace Debug {
 	export const isShowingBackpackButtons: boolean = false;
-	export const isExplainingInventory: boolean = true;
+	export const isExplainingInventory: boolean = false;
 }
 
 namespace Backpack {
@@ -69,7 +69,10 @@ namespace Backpack {
 			return this.sprite;
 		}
 
-		unloadAsScene() {
+		unloadAsScene(destroySprite: boolean = true) {
+			if (destroySprite) {
+				sprites.destroy(this.sprite);
+			}
 			this.sprite = null;
 		}
     }
